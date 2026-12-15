@@ -520,3 +520,16 @@ details.legal summary{font-size:14px;color:var(--muted)}
 .policy p{font-size:14.5px;color:#3E4943;line-height:1.6;margin:0}
 div.legal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px}
 div.legal h2{font-size:18px;margin:0 0 2px}
+/* comparison */
+.cmp{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(6,64,42,.07);margin-top:14px}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp thead th{padding:12px 8px;font-size:12.5px;font-weight:800;text-align:left}
+.cmp thead th.y{background:linear-gradient(135deg,#0E8A58,#06402A);color:#fff}
+.cmp thead th.n{background:#EEF0EE;color:#6B746F}
+.cmp tbody th{text-align:left;font-weight:600;color:#5B6660;padding:10px 8px;width:28%;vertical-align:top;font-size:12.5px}
+.cmp td{padding:10px 8px;vertical-align:top;border-top:1px solid var(--line);line-height:1.35}
+.cmp tbody th{border-top:1px solid var(--line)}
+.cmp td.y{background:#F3FAF6;color:#0F1A15;font-weight:600}
+.cmp td.n{color:#7A837E}
+.cmp td i{font-style:normal;font-weight:800;margin-right:5px}
+.cmp td.y i{color:#0A8F4D}.cmp td.n i{color:#C24B4B}
