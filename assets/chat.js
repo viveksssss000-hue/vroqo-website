@@ -355,8 +355,8 @@
   function open() {
     if (!box) {
       box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">V</div><div class="cht"><b>VROQO Assistant</b><span><i></i>Replies instantly · any Indian language</span></div><button type="button" class="chb" data-a="hist" aria-label="Chat history" title="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="chb" data-a="new" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
-        '<div class="clog" aria-live="polite"></div>' +
+      box.innerHTML = '<div class="chd"><div class="cav">V</div><div class="cht"><b>VROQO Assistant</b><span><i></i>Replies instantly · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+        '<div class="ctools"><button type="button" class="ctool" data-a="hist">🕘 Previous chats</button><button type="button" class="ctool" data-a="new">＋ New chat</button></div><div class="clog" aria-live="polite"></div>' +
         '<form class="cin"><input type="text" placeholder="Type your car or question…" aria-label="Message" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
       box.querySelector('.ccl').onclick = close;
