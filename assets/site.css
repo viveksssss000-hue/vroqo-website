@@ -452,3 +452,20 @@ header.scrolled{box-shadow:0 6px 20px rgba(6,64,42,.10)}
 #vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(26,58,168,.7),rgba(26,58,168,.95))}
 #vwarp .vw-logo{box-shadow:0 10px 30px rgba(6,64,42,.25)}
 #vwarp .vw-txt{color:#0F1A15;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:20px;font-size:14px}
+/* Amazon-recognisable Buy button: Amazon yellow pill + "amazon" wordmark w/ smile */
+.amzb{display:inline-flex;align-items:center;gap:7px;line-height:1}
+.amzt{font-family:"Amazon Ember",Arial,sans-serif;font-weight:400;font-size:15px;color:#0F1111}
+.amzl{position:relative;display:inline-block;font-family:Arial,"Helvetica Neue",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.6px;color:#111;padding-bottom:6px;transform:translateY(2px)}
+.amzl svg{position:absolute;left:1px;bottom:-2px;width:88%;height:10px}
+.buybar .btn .amzt{font-size:13.5px}.buybar .btn .amzl{font-size:18px}
+.btn.amz,.buybar .btn{height:48px}
+.buybar .btn{height:44px;padding:0 18px}
+.rv{transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
+#s-go[hidden]{display:none}
+.pick .orsearch{margin-top:12px}
+/* Amazon brand-theme Buy button: Amazon navy + white wordmark + orange smile */
+.btn.amz,.buybar .btn{background:#232F3E;background-image:linear-gradient(180deg,#37475A 0%,#232F3E 55%,#131921 100%);border:1px solid #131921;color:#fff;box-shadow:0 4px 12px rgba(19,25,33,.28)}
+.btn.amz:hover,.buybar .btn:hover{background:#131921;background-image:linear-gradient(180deg,#3E5068,#232F3E 60%,#131921);border-color:#000;box-shadow:0 6px 16px rgba(19,25,33,.35)}
+.btn.amz:active,.buybar .btn:active{background:#131921;box-shadow:0 0 0 3px rgba(255,153,0,.45);border-color:#FF9900}
+.amzt{color:#fff}
+.amzl{color:#fff}
