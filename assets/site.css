@@ -217,3 +217,9 @@ footer .logo img{display:block}
 .lcard .limg img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .lcard .lbody{padding:14px 16px 16px}
 @media(min-width:880px){.lcard{display:grid;grid-template-columns:1fr 1fr;align-items:center}.lcard .limg{border-bottom:0;border-right:1px solid var(--line)}.lcard .limg img{aspect-ratio:1/1}.lcard .lbody{padding:30px}.lhero h1{font-size:40px}}
+/* v6: never crop product photos; hide hero photo on mobile */
+.hero .heroimg{display:none}
+.hero .heroimg img{aspect-ratio:auto;object-fit:contain}
+.lcard .limg img{aspect-ratio:1/1;object-fit:contain;max-height:none}
+.result .ri img,.pcard .pim img{object-fit:contain}
+@media(min-width:880px){.hero .heroimg{display:block}}
