@@ -904,3 +904,8 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 /* "Premium frameless" star: solid gold */
 .ticons>div:nth-child(4) svg{fill:url(#none);fill:#E0AE45;stroke:#B8892F}
 .ticons>div:nth-child(4) svg path{fill:#E0AE45;stroke:#B8892F;filter:drop-shadow(0 1px 2px rgba(184,137,47,.35))}
+/* minimal VROQO on each car windshield (overlay, image untouched) */
+.wsw{position:relative;display:block;container-type:inline-size;flex:0 0 100%;scroll-snap-align:center}
+.wsw>img{display:block;width:100%}
+.wsm{position:absolute;left:var(--wx);top:var(--wy);transform:translate(-50%,-50%) rotate(-4deg) skewX(-10deg);font:600 2.1cqw/1 Montserrat,Inter,sans-serif;letter-spacing:.34em;padding-left:.34em;color:rgba(255,255,255,.5);text-shadow:0 0 1px rgba(0,0,0,.18);pointer-events:none;font-style:normal;white-space:nowrap}
+.gtrack>.wsw>img{aspect-ratio:1/1;object-fit:contain;background:#fff}
