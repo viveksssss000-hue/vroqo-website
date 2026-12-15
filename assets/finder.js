@@ -73,3 +73,5 @@ sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filt
 
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(/^\/cars\/[^#]+\/$/.test(h)){e.preventDefault();vgo(h,(a.querySelector('b,h3')||a).textContent.trim().split('\n')[0])}});
 window.addEventListener('pageshow',function(e){var o=document.getElementById('vwarp');if(o)o.classList.remove('go')});
+(function(){var h=document.querySelector('header');if(h){var f=function(){h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
+document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),d=g.querySelectorAll('.gdots i'),c=g.querySelector('.gcount');t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(x,j){x.classList.toggle('on',j===i)});if(c)c.textContent=(i+1)+'/'+d.length},{passive:true})})})();

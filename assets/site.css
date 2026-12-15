@@ -348,3 +348,41 @@ footer h4{color:#F2C766}
 /* arrival: page slides in like it came from the warp */
 html.v-arrive body{animation:varrive .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes varrive{0%{opacity:0;transform:translateX(24px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
+/* ===== v9 UX audit fixes ===== */
+/* car gallery: swipe */
+.lcard .limg.gal{position:relative}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.gdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.gdots i{width:6px;height:6px;border-radius:6px;background:rgba(19,43,122,.25);transition:all .25s}
+.gdots i.on{width:18px;background:var(--em)}
+.gcount{position:absolute;top:10px;right:10px;background:rgba(10,26,69,.7);color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px}
+/* WhatsApp button: smaller, out of the way */
+.fab{width:46px;height:46px;right:12px;bottom:18px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.fab svg{width:25px;height:25px}
+body:has(.buybar.show) .fab{bottom:82px}
+/* home what-you-get image tidy */
+.wyg .wim{background:#fff;display:flex;justify-content:center;padding:14px 14px 0}
+.wyg .wim img{width:100%;max-width:320px;height:auto;max-height:280px;object-fit:contain}
+/* single chips */
+.sizes a{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sizes em{font-style:normal;font-weight:800;font-size:13px;color:#F2C766}
+.sizes a:not(#blades a) em{color:var(--ink)}
+/* footer layout */
+footer .cols>div:last-child{grid-column:1/-1}
+footer .copy{padding-right:56px}
+@media(min-width:880px){footer .cols>div:last-child{grid-column:auto}footer .copy{padding-right:0}}
+footer h4{letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+/* header gets depth on scroll */
+header{transition:box-shadow .25s}
+header.scrolled{box-shadow:0 6px 20px rgba(10,26,69,.10)}
+/* disabled main button readable */
+.btn:disabled{background:#E3E9FB;color:#7E8DB8}
+/* keyboard focus */
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #F2C766;outline-offset:2px;border-radius:8px}
+/* FAQ open state */
+details[open]{border-color:#C9D6FF;box-shadow:0 6px 18px rgba(19,43,122,.08)}
+details[open] summary{color:var(--em)}
+/* spacing rhythm */
+main section{margin-top:34px}
