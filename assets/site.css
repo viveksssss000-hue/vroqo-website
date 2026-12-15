@@ -386,3 +386,45 @@ details[open]{border-color:#C9D6FF;box-shadow:0 6px 18px rgba(19,43,122,.08)}
 details[open] summary{color:var(--em)}
 /* spacing rhythm */
 main section{margin-top:34px}
+/* Amazon-style Buy button (matches amazon.in Add to Cart pill) */
+.btn.amz,.buybar .btn{background:#FFD814;background-image:none;color:#0F1111;border:1px solid #FCD200;border-radius:100px;box-shadow:0 2px 5px 0 rgba(213,217,217,.5);font-family:"Amazon Ember",Arial,sans-serif;font-weight:500;letter-spacing:0;filter:none;transition:background .15s,border-color .15s,transform .1s}
+.btn.amz:hover,.buybar .btn:hover{background:#F7CA00;border-color:#F2C200;box-shadow:0 2px 5px 0 rgba(213,217,217,.5);filter:none}
+.btn.amz:active,.buybar .btn:active{background:#F0B800;border-color:#008296;box-shadow:0 0 0 3px #C8F3FA,0 1px 2px rgba(15,17,17,.15);transform:none}
+.btn.amz:after,.buybar .btn:after{display:none}
+.btn.amz{font-size:16px;padding:13px 18px}
+.buybar .btn{font-size:14.5px;padding:10px 20px}
+/* ===== v10 BALANCED: emerald + ivory + gold main, royal blue only as accent ===== */
+:root{--em:#0A7A4E;--em-d:#06402A;--em-l:#E7F5EE;--royal:#1A3AA8;--gold:#D9A843;--bg:#FAF8F3;--line:#E8E4DA}
+body{background:var(--bg)}
+.trust{background:linear-gradient(90deg,#06402A,#0A5E3C)}
+.trust span:before{color:#F2C766}
+.hero{background:radial-gradient(110% 80% at 90% 0%,rgba(242,199,102,.22) 0%,rgba(242,199,102,0) 55%),radial-gradient(90% 70% at 0% 100%,rgba(26,58,168,.28) 0%,rgba(26,58,168,0) 60%),linear-gradient(160deg,#052E1F 0%,#06402A 45%,#0A6B45 100%)}
+.hero p.lead{color:#CFE3D8}
+.sel:focus-within{border-color:var(--em);box-shadow:0 0 0 4px rgba(10,122,78,.14)}
+.sel span{background:linear-gradient(135deg,#0E9A62,#06402A)}
+.btn{background:linear-gradient(135deg,#0E8A58 0%,#06402A 100%);box-shadow:0 8px 20px rgba(6,64,42,.28)}
+.btn:hover{box-shadow:0 10px 26px rgba(6,64,42,.36)}
+.btn:disabled{background:#E6EEE9;color:#86A194;box-shadow:none}
+.btn.line{background:#fff;color:var(--em);border:1.5px solid var(--em)}
+.hcta{background:linear-gradient(135deg,#0E8A58,#06402A);box-shadow:0 6px 16px rgba(6,64,42,.25)}
+.ticons svg,.ben svg{stroke:var(--em)}
+.pcard:hover,.ben div:hover{box-shadow:0 12px 28px rgba(6,64,42,.10)}
+.steps div:before{background:linear-gradient(135deg,#0E9A62,#06402A)}
+.slbl span{background:var(--em)}
+.schip.on{background:linear-gradient(135deg,#0E8A58,#06402A);box-shadow:0 8px 18px rgba(6,64,42,.3)}
+.sizecta{background:linear-gradient(135deg,#FFF8E6,#F1F7F3);border:1.5px solid #EBD9A8}
+.sizecta em{color:var(--em)}
+.lhero{background:linear-gradient(180deg,#fff 0%,#F4F1E8 100%)}
+.lcard{box-shadow:0 10px 30px rgba(6,64,42,.10)}
+.gdots i{background:rgba(6,64,42,.22)}.gdots i.on{background:var(--em)}
+.gcount{background:rgba(6,64,42,.75)}
+details[open]{border-color:#BFE0CF;box-shadow:0 6px 18px rgba(6,64,42,.07)}
+footer{background:linear-gradient(160deg,#04261A,#06402A)}
+footer h4{color:#F2C766}
+header.scrolled{box-shadow:0 6px 20px rgba(6,64,42,.10)}
+/* the ONE royal-blue accent: single-wiper box (kept) */
+#blades{background:radial-gradient(100% 120% at 100% 0%,rgba(242,199,102,.25),rgba(242,199,102,0) 55%),linear-gradient(150deg,#0A1A45,#1A3AA8)}
+/* transition: emerald warp with gold + blue streaks */
+#vwarp{background:radial-gradient(120% 90% at 50% 50%,#0A6B45 0%,#06402A 55%,#021A11 100%)}
+#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(110,150,255,.85),#fff)}
+#vwarp .vw-logo{box-shadow:0 0 40px rgba(242,199,102,.45)}
