@@ -285,7 +285,7 @@
     if (c.url && location.pathname !== c.url) btns.push({ t: BTN.view, href: c.url });
     var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
     var sideO = { en: 'Other side', hn: 'Doosri side', hi: 'दूसरी साइड', ta: 'மறுபக்கம்', te: 'మరో వైపు', kn: 'ಇನ್ನೊಂದು ಬದಿ', ml: 'മറുവശം', bn: 'অন্য সাইড', gu: 'બીજી સાઇડ', pa: 'ਦੂਜੀ ਸਾਈਡ' };
-    var card = { img: c.img || '/assets/m/vroqo-wiper-set-2pc-main.jpg', title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [[sideD[lg] || sideD.en, c.d + '″', MM[c.d] + ' mm'], [sideO[lg] || sideO.en, c.p + '″', MM[c.p] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
+    var card = { img: c.img || '/assets/m/vroqo-wiper-set-2pc-main.jpg', title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
     return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns };
   }
   function answer(t) {
@@ -338,7 +338,7 @@
   function render(m, animate) {
     var d = document.createElement('div'); d.className = 'cm ' + (m.me ? 'me' : 'bot') + (animate ? ' in' : '');
     var h = '<div class="cb">' + esc(m.text).replace(/\n/g, '<br>') + '</div>';
-    if (m.card) { var k = m.card; h += '<div class="ccard"><div class="ccimg"><img src="' + esc(k.img) + '" width="800" height="800" alt="' + esc(k.title) + '" loading="lazy"><span class="ccok">✓ Exact fit</span></div><div class="ccb"><b>' + esc(k.title) + '</b>' + k.rows.map(function (r) { return '<div class="ccr"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong><em>' + esc(r[2]) + '</em></div>'; }).join('') + '<div class="ccp"><strong>' + esc(k.price) + '</strong><s>' + esc(k.mrp) + '</s><em>' + esc(k.off) + '</em></div></div></div>'; }
+    if (m.card) { var k = m.card; h += '<div class="ccard"><div class="ccimg"><img src="' + esc(k.img) + '" width="800" height="800" alt="' + esc(k.title) + '" loading="lazy"><span class="ccok">✓ Exact fit</span></div><div class="ccb"><b>' + esc(k.title) + '</b>' + '<div class="ccrs">' + k.rows.map(function (r) { return '<div class="ccr"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div><div class="ccp"><strong>' + esc(k.price) + '</strong><s>' + esc(k.mrp) + '</s><em>' + esc(k.off) + '</em></div></div></div>'; }
     if (m.btns && m.btns.length) h += '<div class="cbtns">' + m.btns.map(function (b) { return '<a class="cbtn' + (b.amz ? ' amz' : '') + (b.wa ? ' wa' : '') + '" href="' + esc(b.href) + '"' + (/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(b.t) + '</a>'; }).join('') + '</div>';
     if (m.chips && m.chips.length) h += '<div class="cchips">' + m.chips.map(function (c) { return c.href ? '<a class="cchip" href="' + esc(c.href) + '">' + esc(c.t) + '</a>' : '<button type="button" class="cchip" data-q="' + esc(c.q) + '">' + esc(c.t) + '</button>'; }).join('') + '</div>';
     d.innerHTML = h; log.appendChild(d); log.scrollTop = log.scrollHeight;
@@ -355,11 +355,13 @@
   function open() {
     if (!box) {
       box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">V</div><div class="cht"><b>VROQO Assistant</b><span><i></i>Replies instantly · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+      box.innerHTML = '<div class="chd"><div class="cav">V</div><div class="cht"><b>VROQO Assistant</b><span><i></i>Replies instantly · any Indian language</span></div><button type="button" class="chb" data-a="hist" aria-label="Chat history" title="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></button><button type="button" class="chb" data-a="new" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
         '<div class="clog" aria-live="polite"></div>' +
         '<form class="cin"><input type="text" placeholder="Type your car or question…" aria-label="Message" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
       box.querySelector('.ccl').onclick = close;
+      box.querySelector('[data-a=new]').onclick = newChat;
+      box.querySelector('[data-a=hist]').onclick = showHist;
       box.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; send(v); };
       log.addEventListener('click', function (e) { var c = e.target.closest('button.cchip'); if (c) send(c.getAttribute('data-q'), c.textContent); });
       if (hist.length) hist.forEach(function (m) { render(m, false); });
@@ -367,6 +369,26 @@
     }
     document.documentElement.classList.add('chat-open'); box.classList.add('show'); fab.classList.add('hide');
     setTimeout(function () { if (matchMedia('(min-width:700px)').matches) inp.focus(); }, 250);
+  }
+
+  /* ---------- new chat + history (local to this phone) ---------- */
+  function archive() { try { if (!hist.some(function (m) { return m.me })) return; var A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); A.unshift({ ts: Date.now(), msgs: hist.slice(-40) }); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A.slice(0, 15))); } catch (e) { } }
+  function greet() { var g = { text: tx('hello', 0, lang), chips: QUICK() }; hist = [g]; save(); log.innerHTML = ''; render(g, true); }
+  function toast(msg, act, fn) { var o = box.querySelector('.ctoast'); if (o) o.remove(); var t = document.createElement('div'); t.className = 'ctoast'; t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button type="button">' + esc(act) + '</button>' : ''); box.appendChild(t); if (act) t.querySelector('button').onclick = function () { fn(); t.remove(); }; setTimeout(function () { t.classList.add('show') }, 10); setTimeout(function () { t.remove() }, 6000); }
+  function newChat() {
+    var had = hist.some(function (m) { return m.me }); var prev = hist.slice();
+    archive(); greet();
+    if (had) toast('New chat started', 'Undo', function () { try { var A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); A.shift(); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A)); } catch (e) { } hist = prev; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); });
+    inp.focus();
+  }
+  function showHist() {
+    var A = []; try { A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); } catch (e) { }
+    var p = document.createElement('div'); p.className = 'chist';
+    var fmt = function (ts) { var d = new Date(ts); return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); };
+    p.innerHTML = '<div class="chh"><b>Previous chats</b><button type="button" aria-label="Close history">✕</button></div>' + (A.length ? A.map(function (c, i) { var first = (c.msgs.filter(function (m) { return m.me })[0] || {}).text || 'Chat'; return '<button type="button" class="chi" data-i="' + i + '"><b>' + esc(first.slice(0, 48)) + '</b><span>' + fmt(c.ts) + ' · ' + c.msgs.length + ' messages</span></button>'; }).join('') : '<p class="che">No previous chats yet. When you start a new chat, the old one is saved here.</p>');
+    box.appendChild(p); setTimeout(function () { p.classList.add('show') }, 10);
+    p.querySelector('.chh button').onclick = function () { p.remove() };
+    p.querySelectorAll('.chi').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'), c = A[i]; A.splice(i, 1); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A)); archive(); hist = c.msgs; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); p.remove(); toast('Chat restored'); }; });
   }
   function close() { box.classList.remove('show'); fab.classList.remove('hide'); document.documentElement.classList.remove('chat-open'); }
   fab.onclick = open;
