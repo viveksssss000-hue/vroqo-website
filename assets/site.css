@@ -267,3 +267,84 @@ header .logo{flex-direction:row;justify-content:flex-start;align-items:center}
 .sizecta b{display:block;font-size:16px;font-weight:800}.sizecta span{font-size:13px;color:var(--muted)}
 .sizecta em{font-style:normal;font-weight:800;color:var(--em);white-space:nowrap}
 @media(min-width:880px){.schips{grid-template-columns:repeat(9,1fr)}.sbuild{max-width:760px}}
+/* ===== v8 ROYAL THEME ===== */
+:root{--em:#2347D9;--em-d:#0A1A45;--em-l:#EAF0FF;--gold:#D9A843;--royal:#132B7A;--off:#0A8F4D;--bg:#F4F6FB;--line:#E2E7F2}
+body{background:var(--bg)}
+.trust{background:linear-gradient(90deg,#0A1A45,#132B7A)}
+.trust span:before{color:#F2C766}
+/* hero: deep royal with glow */
+.hero{background:radial-gradient(120% 80% at 85% 0%,rgba(84,120,255,.55) 0%,rgba(84,120,255,0) 55%),radial-gradient(90% 70% at 0% 100%,rgba(217,168,67,.22) 0%,rgba(217,168,67,0) 60%),linear-gradient(160deg,#07122F 0%,#0E2266 55%,#1A3AA8 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.hero .grid{position:relative;z-index:1}
+.hero h1 span{background:linear-gradient(90deg,#F7D58A,#D9A843);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#C9D4F5}
+.badge{background:linear-gradient(90deg,#F7D58A,#D9A843);color:#1A1405;box-shadow:0 4px 14px rgba(217,168,67,.35)}
+.pick{border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 40px rgba(3,10,40,.45),0 0 0 6px rgba(255,255,255,.06)}
+.sel{transition:border-color .2s,box-shadow .2s}
+.sel:focus-within{border-color:var(--em);box-shadow:0 0 0 4px rgba(35,71,217,.15)}
+.sel span{background:linear-gradient(135deg,#2347D9,#132B7A)}
+/* buttons: royal gradient + press + shine */
+.btn{background:linear-gradient(135deg,#2B55F0 0%,#1A36B8 100%);box-shadow:0 8px 20px rgba(35,71,217,.32);transition:transform .15s ease,box-shadow .2s ease,filter .2s;position:relative;overflow:hidden}
+.btn:hover{filter:brightness(1.07);box-shadow:0 10px 26px rgba(35,71,217,.42)}
+.btn:active{transform:scale(.97)}
+.btn:not(:disabled):after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:disabled{background:#AFC0F5;box-shadow:none}
+.btn.line{background:#fff;color:var(--em);border:1.5px solid var(--em);box-shadow:none}
+.btn.amz,.buybar .btn{background:linear-gradient(180deg,#FFE04D,#FFC928);color:#111;border:1px solid #F2B705;box-shadow:0 8px 20px rgba(255,190,0,.35)}
+.hcta{background:linear-gradient(135deg,#2B55F0,#1A36B8);box-shadow:0 6px 16px rgba(35,71,217,.3);transition:transform .15s}
+.hcta:active{transform:scale(.96)}
+/* icons, chips, cards */
+.ticons svg,.ben svg{stroke:var(--em)}
+.ticons{background:#fff}
+.eyebrow,.sechead a,.chips a:hover,.bchip:hover{color:var(--em)}
+.bchip,.chips a,.pcard,.ben div,.steps div,details,.sizes a,.schip{transition:transform .18s ease,box-shadow .2s ease,border-color .2s}
+.bchip:active,.chips a:active,.pcard:active,.schip:active{transform:scale(.96)}
+.pcard:hover,.ben div:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(19,43,122,.12)}
+.steps div:before{background:linear-gradient(135deg,#2B55F0,#132B7A)}
+.schip.on{background:linear-gradient(135deg,#2B55F0,#132B7A);border-color:transparent;box-shadow:0 8px 18px rgba(35,71,217,.35);animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.sizecta{background:linear-gradient(135deg,#EAF0FF,#F6F1E4);border:1.5px solid #C9D6FF}
+.sizecta em{color:var(--em)}
+.recent a,.orsearch a,.crumbs a{color:var(--em)}
+/* ROYAL panel: Need only one wiper */
+#blades{background:radial-gradient(100% 120% at 100% 0%,rgba(84,120,255,.5),rgba(84,120,255,0) 60%),linear-gradient(150deg,#0A1A45,#1A3AA8);color:#fff;border-radius:22px;padding:26px 18px;margin:18px 0;border-top:0;box-shadow:0 18px 40px rgba(10,26,69,.25)}
+#blades h2{color:#fff}#blades .sub{color:#C9D4F5}
+#blades .sizes a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+#blades .sizes a:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+#blades .sizes b{color:#fff}#blades .sizes span{color:#C9D4F5}
+#blades .sizes a:active{transform:scale(.95)}
+/* footer royal */
+footer{background:linear-gradient(160deg,#07122F,#0E2266)}
+footer h4{color:#F2C766}
+/* car landing */
+.lhero{background:linear-gradient(180deg,#fff 0%,#EEF2FD 100%)}
+.lcard{box-shadow:0 10px 30px rgba(19,43,122,.12)}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn:after{display:none}.schip.on{animation:none}}
+/* page warp transition (logo speed passes) */
+#vwarp{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#1A3AA8 0%,#0A1A45 55%,#050B22 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#vwarp.go{opacity:1;pointer-events:auto;transition:opacity .18s ease}
+#vwarp .vw-lines{position:absolute;inset:0}
+#vwarp .vw-lines i{position:absolute;left:-40%;height:2px;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(242,199,102,.9),#fff);opacity:0}
+#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(140,170,255,.9),#fff)}
+#vwarp.go .vw-lines i{animation:vstreak .55s cubic-bezier(.5,0,.2,1) forwards}
+#vwarp .vw-lines i:nth-child(1){top:12%;animation-delay:0s}#vwarp .vw-lines i:nth-child(2){top:20%;animation-delay:.06s;width:26%}
+#vwarp .vw-lines i:nth-child(3){top:28%;animation-delay:.02s}#vwarp .vw-lines i:nth-child(4){top:36%;animation-delay:.1s;width:30%}
+#vwarp .vw-lines i:nth-child(5){top:44%;animation-delay:.04s;height:3px}#vwarp .vw-lines i:nth-child(6){top:52%;animation-delay:.12s}
+#vwarp .vw-lines i:nth-child(7){top:58%;animation-delay:0s;height:3px;width:45%}#vwarp .vw-lines i:nth-child(8){top:64%;animation-delay:.08s}
+#vwarp .vw-lines i:nth-child(9){top:70%;animation-delay:.03s;width:24%}#vwarp .vw-lines i:nth-child(10){top:77%;animation-delay:.11s}
+#vwarp .vw-lines i:nth-child(11){top:84%;animation-delay:.05s}#vwarp .vw-lines i:nth-child(12){top:90%;animation-delay:.09s;width:28%}
+#vwarp .vw-lines i:nth-child(13){top:6%;animation-delay:.07s;width:22%}
+@keyframes vstreak{0%{left:-40%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
+#vwarp .vw-logo{position:relative;width:min(62vw,300px);height:auto;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 0 40px rgba(120,160,255,.5);transform:translateX(-120vw) skewX(-12deg)}
+#vwarp.go .vw-logo{animation:vlogo .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes vlogo{0%{transform:translateX(-120vw) skewX(-18deg);filter:blur(6px)}55%{transform:translateX(4%) skewX(-6deg);filter:blur(0)}75%{transform:translateX(-1%) skewX(2deg)}100%{transform:none}}
+#vwarp .vw-txt{position:relative;color:#DCE5FF;font-weight:600;font-size:15px;margin-top:16px;opacity:0}
+#vwarp.go .vw-txt{animation:vfade .3s ease .25s forwards}
+@keyframes vfade{to{opacity:1}}
+/* arrival: page slides in like it came from the warp */
+html.v-arrive body{animation:varrive .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes varrive{0%{opacity:0;transform:translateX(24px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}

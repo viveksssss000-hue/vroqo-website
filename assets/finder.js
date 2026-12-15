@@ -1,3 +1,14 @@
+
+window.vgo=function(url,label){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){location.href=url;return}
+ var o=document.getElementById('vwarp');
+ if(!o){o=document.createElement('div');o.id='vwarp';o.innerHTML='<div class="vw-lines">'+Array(14).join('<i></i>')+'</div><img class="vw-logo" src="/assets/vroqo-logo-trim.png" width="792" height="151" alt=""><p class="vw-txt"></p>';document.body.appendChild(o)}
+ o.querySelector('.vw-txt').textContent=label?('Finding wipers for '+label+'…'):'';
+ o.classList.remove('go');void o.offsetWidth;o.classList.add('go');
+ try{sessionStorage.setItem('vwarp','1')}catch(e){}
+ setTimeout(function(){location.href=url},620);
+};
+(function(){try{if(sessionStorage.getItem('vwarp')){sessionStorage.removeItem('vwarp');document.documentElement.classList.add('v-arrive')}}catch(e){}})();
 (function(){
 var CARS=window.CARS||[],MM={"12":300,"14":350,"16":400,"17":425,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
 var root=document.documentElement,body=document.body,curBrand=null;
@@ -32,7 +43,7 @@ if(fm)fm.onclick=function(){open(curBrand)};
 function setFld(c){if(fb&&curBrand){fb.textContent=curBrand;fb.style.color='var(--ink)';fb.style.fontWeight='600'}
  if(fm){if(c){fm.textContent=c.m;fm.style.color='var(--ink)';fm.style.fontWeight='600'}else{fm.textContent='Select model';fm.style.color='';fm.style.fontWeight=''}}}
 function choose(c){curBrand=c.b;try{localStorage.setItem('vroqo_car',c.url)}catch(e){}
- if(window.VROQO_MODE==='car'){location.href=c.url;return}
+ if(window.VROQO_MODE==='car'){vgo(c.url,c.b.replace('Maruti Suzuki','Maruti')+' '+c.m);return}
  setFld(c);render(c,true)}
 var R=document.getElementById('result'),bar=document.getElementById('buybar'),mc=document.getElementById('mycar'),fit=document.getElementById('fit');
 function buyUrl(c){return 'https://www.amazon.in/dp/'+c.a}
@@ -54,7 +65,11 @@ var CARS=window.CARS||[],sb=document.getElementById('s-brand'),sm=document.getEl
 if(!sb)return;
 function fill(b){sm.innerHTML='<option value="">Model</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
 sb.onchange=function(){fill(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
-sm.onchange=function(){go.disabled=!sm.value;if(sm.value)location.href=sm.value};
-go.onclick=function(){if(sm.value)location.href=sm.value};
+sm.onchange=function(){go.disabled=!sm.value;if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
+go.onclick=function(){if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='Recently viewed: <a href="'+c.url+'">'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m+' &rarr;</a>';rv.style.display='block'}}catch(e){}
 })();
+(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main section, .ticons, .lcard');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('rv');io.observe(el)})})();
+
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(/^\/cars\/[^#]+\/$/.test(h)){e.preventDefault();vgo(h,(a.querySelector('b,h3')||a).textContent.trim().split('\n')[0])}});
+window.addEventListener('pageshow',function(e){var o=document.getElementById('vwarp');if(o)o.classList.remove('go')});
