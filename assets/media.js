@@ -20,7 +20,24 @@
       })
     }, { threshold: .35 });
     io.observe(v);
+    var pg = box.querySelector('.vprog'), pi = pg && pg.firstChild;
+    if (pg) { v.addEventListener('timeupdate', function () { if (v.duration) pi.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; });
+      pg.addEventListener('click', function (e) { var r = pg.getBoundingClientRect(); if (v.duration) v.currentTime = (e.clientX - r.left) / r.width * v.duration; }); }
     if (snd) snd.onclick = function () { v.muted = !v.muted; snd.textContent = v.muted ? '🔇' : '🔊'; snd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); if (!v.muted) v.play() };
+  });
+
+
+  /* ---------- premium real-photo before/after (wiper divider) ---------- */
+  document.querySelectorAll('.ba').forEach(function (el) {
+    var set = function (p) { p = Math.max(0, Math.min(100, p)); el.style.setProperty('--x', p + '%'); };
+    var played = false, drag = false, raf;
+    function auto() { if (played || RM) { set(50); return } played = true; var t0 = performance.now(), D = 1700, E = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
+      (function f(n) { var t = Math.min(1, (n - t0) / D); set(100 - E(t) * 100); if (t < 1 && !drag) raf = requestAnimationFrame(f); else if (!drag) setTimeout(function () { var s0 = performance.now(); (function g(m) { var u = Math.min(1, (m - s0) / 700); set(E(u) * 50); if (u < 1 && !drag) requestAnimationFrame(g); else el.classList.add('ready') })(s0) }, 350) })(t0) }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) auto() }) }, { threshold: .55 }).observe(el);
+    function pos(e) { var r = el.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; set(x / r.width * 100); }
+    el.addEventListener('pointerdown', function (e) { drag = true; cancelAnimationFrame(raf); el.classList.add('ready', 'drag'); el.setPointerCapture && el.setPointerCapture(e.pointerId); pos(e) });
+    el.addEventListener('pointermove', function (e) { if (drag) pos(e) });
+    var up = function () { drag = false; el.classList.remove('drag') }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   });
 
   /* ---------- free code-built demo ---------- */

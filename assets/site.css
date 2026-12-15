@@ -837,3 +837,25 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .hvid.on{opacity:.55}
 .hvid-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,12,.55),rgba(11,13,12,.85));z-index:0;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
+/* ===== premium before/after slider with wiper divider ===== */
+.vbox.ba{aspect-ratio:5/4;background:#0b0d0c;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ba-img{position:absolute;inset:0;background:url(/assets/m/gallery/vroqo-wiper-02-clear-view.jpg) 8% 46%/165% auto no-repeat}
+.ba-after{filter:saturate(1.08) contrast(1.05)}
+.ba-before{clip-path:inset(0 calc(100% - var(--x)) 0 0);filter:blur(5px) saturate(.55) brightness(.78) contrast(.9)}
+.ba-before:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,0) 0 18px,rgba(235,240,245,.16) 19px 21px,rgba(255,255,255,0) 22px 34px),linear-gradient(180deg,rgba(150,160,170,.22),rgba(120,130,140,.12))}
+.ba-drops{position:absolute;inset:0;background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.75) 0 2px,rgba(255,255,255,0) 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.6) 0 1.4px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.45) 0 3px,rgba(255,255,255,0) 4.2px);background-size:23px 27px,17px 19px,41px 47px;filter:blur(.4px)}
+.ba-bar{position:absolute;top:-4%;bottom:-4%;left:var(--x);width:16px;margin-left:-8px;border-radius:10px;background:linear-gradient(90deg,#030404 0%,#2e3330 30%,#7a817c 47%,#1a1c1b 62%,#000 100%);box-shadow:0 0 0 1px rgba(255,255,255,.25),6px 0 18px rgba(0,0,0,.45),-14px 0 26px rgba(255,255,255,.18);pointer-events:none}
+.ba-bar i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#3a3f3c,#0d0f0e 70%);box-shadow:0 0 0 2px #D9A843,0 6px 16px rgba(0,0,0,.45)}
+.ba-bar i:before,.ba-bar i:after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
+.ba-bar i:before{left:5px;border-right-color:#F2C766}.ba-bar i:after{right:5px;border-left-color:#F2C766}
+.ba-lab{position:absolute;top:12px;padding:6px 11px;border-radius:16px;font:700 12px Inter,sans-serif;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.ba-lab.l{left:12px;background:rgba(150,40,40,.78)}.ba-lab.r{right:12px;background:rgba(10,122,78,.9)}
+.ba-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;font:600 11.5px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}
+.ba.ready .ba-hint{opacity:1}.ba.drag .ba-hint{opacity:0}
+.ba-note{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+.vprog{position:absolute;left:0;right:0;bottom:0;height:14px;cursor:pointer;display:flex;align-items:flex-end}
+.vprog:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.vprog i{position:relative;display:block;width:100%;height:3px;background:linear-gradient(90deg,#F7D58A,#D9A843);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
+.vbox .vsnd{bottom:20px}.vcap span{bottom:22px}
+.ba-before{filter:blur(3.2px) saturate(.6) brightness(.8) contrast(.9)}
+.ba-drops{background-size:23px 27px,17px 21px,43px 49px;opacity:.85}
