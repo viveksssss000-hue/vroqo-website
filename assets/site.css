@@ -593,3 +593,22 @@ html.v-arrive header .logo img{visibility:visible!important}
 #vwipe .vw-cover{-webkit-mask-image:none!important;mask-image:none!important}
 #vwipe .vw-arm{transform:rotate(-90deg)}
 /* in-mode starts fully covered until first frame */
+/* ===== single-wiper section: clean graphite/gold (no blue) ===== */
+#blades{background:#fff!important;color:var(--ink);border-radius:22px;padding:24px 16px 18px;box-shadow:0 8px 30px rgba(15,20,18,.07);border:1px solid #EEE9DC}
+#blades h2{color:var(--ink)!important}#blades .sub{color:var(--muted)!important}
+.eyebrow-s{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B8892F;margin:0 0 4px}
+#blades .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#blades .sizes a{background:#FBFAF6!important;border:1px solid #ECE6D6!important;backdrop-filter:none!important;border-radius:14px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .15s,box-shadow .2s,border-color .2s}
+#blades .sizes a:hover{transform:translateY(-2px);border-color:#D9B66A!important;box-shadow:0 8px 18px rgba(15,20,18,.08)}
+#blades .sizes a:active{transform:scale(.97)}
+#blades .sizes b{color:#0F1412!important;font-size:21px;font-weight:800;line-height:1}
+#blades .sizes span{color:#7A817D!important;font-size:11px}
+#blades .sizes .bl{display:block;width:84%;height:6px;margin:6px 0 4px;position:relative}
+#blades .sizes .bl i{display:block;height:5px;margin:0 auto;border-radius:6px;background:linear-gradient(180deg,#3B403D,#0F1412);box-shadow:0 1px 2px rgba(0,0,0,.25);position:relative}
+#blades .sizes .bl i:after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:5px;margin-left:-4px;border-radius:2px 2px 0 0;background:#2A2E2C}
+#blades .sizes em{font-style:normal;font-weight:800;font-size:15px;color:#0F1412!important}
+#blades .sizes small{font-size:11px;font-weight:700;color:#B8892F;letter-spacing:.02em}
+/* ===== landing intro: logo speeds in + sand dust ===== */
+html.v-intro header .logo img{animation:vintro .7s cubic-bezier(.15,.85,.25,1) both}
+@keyframes vintro{0%{transform:translateX(-105vw) skewX(-18deg);filter:blur(6px)}62%{transform:translateX(10px) skewX(-4deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}
+#vdust{position:fixed;left:0;top:0;pointer-events:none;z-index:60}
