@@ -27,6 +27,21 @@
   });
 
 
+
+  /* ---------- "Inside the blade" hotspot explorer ---------- */
+  document.querySelectorAll('.hsx').forEach(function (el) {
+    var dots = el.querySelectorAll('.hs-dot'), cards = el.querySelectorAll('.hs-card'), pg = el.querySelectorAll('.hs-pager i'), n = dots.length, cur = -1, timer = null, user = false;
+    function show(i) { cur = (i + n) % n; [dots, cards, pg].forEach(function (L) { L.forEach(function (x, k) { x.classList.toggle('on', k === cur) }) }); }
+    function tour() { clearInterval(timer); timer = setInterval(function () { if (!user) show(cur + 1) }, 2800); }
+    dots.forEach(function (d, k) { d.onclick = function () { user = true; clearInterval(timer); show(k) } });
+    pg.forEach(function (d, k) { d.onclick = function () { user = true; clearInterval(timer); show(k) } });
+    var sx = null, box = el.querySelector('.hs-cards');
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { user = true; clearInterval(timer); show(cur + (dx < 0 ? 1 : -1)) } sx = null });
+    show(0);
+    if (!RM) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !user) tour(); else clearInterval(timer) }) }, { threshold: .4 }).observe(el);
+  });
+
   /* ---------- premium real-photo before/after (wiper divider) ---------- */
   document.querySelectorAll('.ba').forEach(function (el) {
     var set = function (p) { p = Math.max(0, Math.min(100, p)); el.style.setProperty('--x', p + '%'); };
