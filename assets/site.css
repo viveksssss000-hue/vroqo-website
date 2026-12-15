@@ -575,3 +575,21 @@ footer h4{color:#E8BE5C}
 .cmp thead th.y{background:linear-gradient(135deg,#232A27,#0F1412);color:#F2C766}
 .htag span{color:#1A1F1D}
 /* keep the ONE coloured box (single wiper) royal blue as user asked */
+/* ===== wiper-sweep page transition ===== */
+html.v-arrive header .logo img{visibility:visible!important}
+@property --wa{syntax:'<angle>';inherits:true;initial-value:0deg}
+#vwipe{position:fixed;inset:0;z-index:9999;pointer-events:none;--wa:0deg}
+#vwipe.out{animation:vwa .5s cubic-bezier(.45,0,.25,1) forwards}
+#vwipe.in{--wa:0deg;animation:vwa .62s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes vwa{from{--wa:0deg}to{--wa:180deg}}
+#vwipe .vw-cover{position:absolute;inset:0;background:#F4F2EC}
+#vwipe.out .vw-cover{-webkit-mask-image:conic-gradient(from -90deg at 50% 100%,#000 var(--wa),transparent 0);mask-image:conic-gradient(from -90deg at 50% 100%,#000 var(--wa),transparent 0)}
+#vwipe.in .vw-cover{-webkit-mask-image:conic-gradient(from -90deg at 50% 100%,transparent var(--wa),#000 0);mask-image:conic-gradient(from -90deg at 50% 100%,transparent var(--wa),#000 0)}
+#vwipe .vw-arm{position:absolute;left:50%;bottom:0;width:4px;margin-left:-2px;transform-origin:50% 100%;transform:rotate(calc(var(--wa) - 90deg));background:linear-gradient(90deg,#2A2D2C,#5A5F5C,#2A2D2C);border-radius:3px;box-shadow:0 0 18px rgba(0,0,0,.25)}
+#vwipe .vw-blade{position:absolute;left:50%;top:0;width:12px;margin-left:-6px;height:78%;border-radius:8px;background:linear-gradient(90deg,#0B0C0C 0%,#3B3F3D 45%,#121413 55%,#000 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,4px 0 14px rgba(0,0,0,.35)}
+#vwipe .vw-blade:after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(232,190,92,.85),transparent);border-radius:2px}
+#vwipe .vw-pivot{position:absolute;left:50%;bottom:-14px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6B706D,#1A1C1B 70%);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#vwipe{animation:none!important}
+#vwipe .vw-cover{-webkit-mask-image:none!important;mask-image:none!important}
+#vwipe .vw-arm{transform:rotate(-90deg)}
+/* in-mode starts fully covered until first frame */
