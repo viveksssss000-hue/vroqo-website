@@ -39,11 +39,11 @@ function buyUrl(c){return 'https://www.amazon.in/dp/'+c.a}
 function render(c,scroll){if(!R)return;
  var name=c.b+' '+c.m;
  var rows=c.single?'<tr><td>Front wiper (only one)</td><td>'+c.d+'″<small>'+MM[c.d]+' mm</small></td></tr>':'<tr><td>Driver side (right)</td><td>'+c.d+'″<small>'+MM[c.d]+' mm</small></td></tr><tr><td>Other side (left)</td><td>'+c.p+'″<small>'+MM[c.p]+' mm</small></td></tr>';
- var buy=c.a?'<div class="price"><b>'+(c.single?'₹559':'₹768')+'</b>'+(c.single?'<span style="color:var(--muted);font-size:13px">1 wiper</span>':'<s>₹1,398</s><em>45% off</em><span style="color:var(--muted);font-size:13px;width:100%">for both wipers</span>')+'</div><a class="btn block amz" href="'+buyUrl(c)+'" target="_blank" rel="noopener">Buy on Amazon</a><p class="small">Fast delivery by Amazon · Easy returns</p>':'<p class="small">This car is coming soon. WhatsApp us and we will help you.</p>';
+ var buy=c.a?'<div class="price"><b>'+(c.single?'₹558':'₹768')+'</b>'+(c.single?'<span style="color:var(--muted);font-size:13px">1 wiper</span>':'<s>₹1,398</s><em>45% off</em><span style="color:var(--muted);font-size:13px;width:100%">for both wipers</span>')+'</div><a class="btn block amz" href="'+buyUrl(c)+'" target="_blank" rel="noopener">Buy on Amazon</a><p class="small">Fast delivery by Amazon · Easy returns</p>':'<p class="small">This car is coming soon. WhatsApp us and we will help you.</p>';
  R.innerHTML=(c.img?'<div class="ri"><img src="'+c.img+'" width="1600" height="1600" alt="VROQO wipers for '+esc(name)+'"></div>':'')+'<div class="rb"><div class="fit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Perfect fit for your car</div><h3>'+esc(name)+'</h3><table class="spec">'+rows+'</table>'+buy+'</div>';
  R.classList.add('show');if(fit)fit.style.display='block';
  if(mc){mc.style.display='flex';mc.querySelector('b').textContent=name}
- if(bar&&c.a){bar.querySelector('b').textContent=name;bar.querySelector('span').textContent=(c.single?'₹559':'₹768 · 45% off');bar.querySelector('a').href=buyUrl(c);bar.classList.add('show')}
+ if(bar&&c.a){bar.querySelector('b').textContent=name;bar.querySelector('span').textContent=(c.single?'₹558':'₹768 · 45% off');bar.querySelector('a').href=buyUrl(c);bar.classList.add('show')}
  if(scroll&&fit)fit.scrollIntoView({behavior:'smooth',block:'start'})}
 
 if(window.VROQO_MODE==='car'){try{var cu=location.pathname;if(CARS.some(function(x){return x.url===cu}))localStorage.setItem('vroqo_car',cu)}catch(e){}}
