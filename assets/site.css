@@ -690,3 +690,27 @@ html.v-first::after{content:"";position:fixed;inset:0;z-index:9990;pointer-event
 html.v-first header .logo img,html.v-first .htag *{animation:none!important}
 @media (prefers-reduced-motion:reduce){html.v-first::after,#vintro{display:none}}
 #vintro .vi-card p{white-space:nowrap;letter-spacing:.2em;font-size:11.5px;text-align:center}
+/* ===== v20 smooth sweep: fog = rotating half-plane (compositor transform), no per-frame clip-path ===== */
+html.v-fogjs::after{display:none!important}
+#vintro{display:none!important}
+#vfog{position:fixed;z-index:9990;overflow:hidden;will-change:transform;pointer-events:auto;
+ -webkit-backdrop-filter:blur(7px) saturate(.75) brightness(1.04);backdrop-filter:blur(7px) saturate(.75) brightness(1.04);
+ background-color:rgba(236,238,236,.28);
+ background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.55) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.45) 0 1.1px,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.35) 0 2.4px,rgba(255,255,255,0) 3.4px);
+ background-size:37px 41px,23px 29px,61px 67px}
+#vfog.vfog-night{-webkit-backdrop-filter:blur(9px) saturate(.6) brightness(.62);backdrop-filter:blur(9px) saturate(.6) brightness(.62);background-color:rgba(8,12,10,.42);
+ background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.16) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 1.1px,rgba(255,255,255,0) 1.9px);background-size:37px 41px,23px 29px;cursor:pointer}
+#vfog .vfog-in{position:absolute;will-change:transform}
+#vfog .vi-wrap,#vfog .vi-wrap canvas{position:absolute;inset:0}
+#vfog .vi-card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;animation:vicard 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
+#vfog .vi-card img{width:min(64vw,300px);height:auto;background:rgba(255,255,255,.94);border-radius:18px;padding:14px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(232,190,92,.5)}
+#vfog .vi-card p{margin:0;font:800 11.5px/1 Montserrat,Inter,sans-serif;letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;color:#F2C766;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.vi-skip{position:fixed;z-index:10000;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 14px;font:600 12px Inter,sans-serif;letter-spacing:.04em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#vwipe .vw-arm.vw-real{transition:none}
+/* ===== v21 perf: no live blur by default (frosted milky glass); light blur only on strong devices ===== */
+html.v-arrive::after,#vfog{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(240,241,238,.86)!important}
+html.v-first::after,#vfog.vfog-night{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(10,13,12,.86)!important}
+html.v-hq.v-arrive::after,html.v-hq #vfog{-webkit-backdrop-filter:blur(4px) saturate(.8)!important;backdrop-filter:blur(4px) saturate(.8)!important;background-color:rgba(238,240,237,.55)!important}
+html.v-hq.v-first::after,html.v-hq #vfog.vfog-night{-webkit-backdrop-filter:blur(4px) brightness(.6)!important;backdrop-filter:blur(4px) brightness(.6)!important;background-color:rgba(8,12,10,.6)!important}
+#vwipe .vw-arm.vw-real{filter:none!important}
+#vwipe .vw-arm.vw-real:after{content:"";position:absolute;inset:0;box-shadow:none}
