@@ -32,16 +32,16 @@
       pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ VROQO ਸਹਾਇਕ ਹਾਂ 👋 ਆਪਣੀ ਗੱਡੀ ਦਾ ਨਾਮ ਦੱਸੋ (ਜਿਵੇਂ \"Swift 2019\"), ਮੈਂ ਸਹੀ ਵਾਈਪਰ ਸਾਈਜ਼ ਤੇ ਕੀਮਤ ਦੱਸਾਂਗਾ।"
     },
     car: {
-      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Other side (left): {p}″ ({pm} mm)\nPair price ₹768 (MRP ₹1,398, 45% off).",
-      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Doosri side (left): {p}″ ({pm} mm)\nPair ka price ₹768 (MRP ₹1,398, 45% off).",
-      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• दूसरी साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹768 (MRP ₹1,398, 45% छूट)।",
-      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• மறுபக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹768 (MRP ₹1,398, 45% தள்ளுபடி).",
-      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• మరో వైపు: {p}″ ({pm} mm)\nజత ధర ₹768 (MRP ₹1,398, 45% తగ్గింపు).",
-      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಇನ್ನೊಂದು ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ).",
-      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• മറുവശം: {p}″ ({pm} mm)\nജോഡി വില ₹768 (MRP ₹1,398, 45% കിഴിവ്).",
-      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• অন্য সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹768 (MRP ₹1,398, 45% ছাড়)।",
-      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• બીજી સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹768 (MRP ₹1,398, 45% છૂટ).",
-      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਦੂਜੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹768 (MRP ₹1,398, 45% ਛੋਟ)।"
+      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair price ₹768 (MRP ₹1,398, 45% off).",
+      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair ka price ₹768 (MRP ₹1,398, 45% off).",
+      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• पैसेंजर साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹768 (MRP ₹1,398, 45% छूट)।",
+      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• பயணி பக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹768 (MRP ₹1,398, 45% தள்ளுபடி).",
+      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• ప్యాసెంజర్ వైపు: {p}″ ({pm} mm)\nజత ధర ₹768 (MRP ₹1,398, 45% తగ్గింపు).",
+      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಪ್ರಯಾಣಿಕರ ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ).",
+      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• പാസഞ്ചർ സൈഡ്: {p}″ ({pm} mm)\nജോഡി വില ₹768 (MRP ₹1,398, 45% കിഴിവ്).",
+      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• যাত্রী সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹768 (MRP ₹1,398, 45% ছাড়)।",
+      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• પેસેન્જર સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹768 (MRP ₹1,398, 45% છૂટ).",
+      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਯਾਤਰੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹768 (MRP ₹1,398, 45% ਛੋਟ)।"
     },
     carSingle: {
       en: "{car} uses a single wiper: {d}″ ({dm} mm). Price ₹558 (MRP ₹699).",
@@ -171,9 +171,9 @@
       pa: "VROQO ਫ੍ਰੇਮਲੈੱਸ ਬਲੇਡ ਦੀ ਮੁੜੀ ਹੋਈ ਇੱਕ-ਪੀਸ ਸਪਾਈਨ ਰਬੜ ਨੂੰ ਪੂਰੇ ਸ਼ੀਸ਼ੇ ਤੇ ਬਰਾਬਰ ਦਬਾਉਂਦੀ ਹੈ — ਭਾਰੀ ਮੀਂਹ ਵਿੱਚ ਵੀ ਸਾਫ਼, ਬਿਨਾਂ ਆਵਾਜ਼। ਹਰ 6–12 ਮਹੀਨੇ ਬਦਲੋ।"
     },
     side: {
-      en: "In India the driver sits on the right, so the driver-side wiper is the right one — usually the longer blade. The other (left/passenger) side is shorter. Our car pages list both sizes for you.",
-      hn: "India mein driver right side baithta hai, isliye driver side wiper right wala hota hai — aam taur par lamba. Doosri (left) side wala chhota hota hai.",
-      hi: "भारत में ड्राइवर दाईं ओर बैठता है, इसलिए ड्राइवर साइड वाइपर दायाँ होता है — आमतौर पर लंबा। दूसरी (बाईं) साइड छोटी होती है।",
+      en: "In India the driver sits on the right, so the driver-side wiper is the right one — usually the longer blade. The passenger (left) side is shorter. Our car pages list both sizes for you.",
+      hn: "India mein driver right side baithta hai, isliye driver side wiper right wala hota hai — aam taur par lamba. Passenger (left) side wala chhota hota hai.",
+      hi: "भारत में ड्राइवर दाईं ओर बैठता है, इसलिए ड्राइवर साइड वाइपर दायाँ होता है — आमतौर पर लंबा। पैसेंजर (बाईं) साइड छोटी होती है।",
       ta: "இந்தியாவில் டிரைவர் வலது பக்கம் அமர்வதால் டிரைவர் பக்க வைப்பர் வலதுபுறம் — பொதுவாக நீளமானது.", te: "భారతదేశంలో డ్రైవర్ కుడివైపు కూర్చుంటారు, కాబట్టి డ్రైవర్ వైపు వైపర్ కుడివైపు — సాధారణంగా పొడవైనది.",
       kn: "ಭಾರತದಲ್ಲಿ ಚಾಲಕ ಬಲಬದಿ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ, ಹಾಗಾಗಿ ಚಾಲಕನ ಬದಿಯ ವೈಪರ್ ಬಲಬದಿ — ಸಾಮಾನ್ಯವಾಗಿ ಉದ್ದ.", ml: "ഇന്ത്യയിൽ ഡ്രൈവർ വലതുവശത്ത് ഇരിക്കുന്നതിനാൽ ഡ്രൈവർ സൈഡ് വൈപ്പർ വലതുവശത്താണ് — സാധാരണയായി നീളമുള്ളത്.",
       bn: "ভারতে ড্রাইভার ডানদিকে বসেন, তাই ড্রাইভার সাইড ওয়াইপার ডানদিকেরটা — সাধারণত লম্বা।", gu: "ભારતમાં ડ્રાઇવર જમણી બાજુ બેસે છે, તેથી ડ્રાઇવર સાઇડ વાઇપર જમણી બાજુનું — સામાન્ય રીતે લાંબું.",
@@ -284,7 +284,7 @@
     var btns = [{ t: BTN.buy, href: AMZ(c.a), amz: 1 }];
     if (c.url && location.pathname !== c.url) btns.push({ t: BTN.view, href: c.url });
     var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
-    var sideO = { en: 'Other side', hn: 'Doosri side', hi: 'दूसरी साइड', ta: 'மறுபக்கம்', te: 'మరో వైపు', kn: 'ಇನ್ನೊಂದು ಬದಿ', ml: 'മറുവശം', bn: 'অন্য সাইড', gu: 'બીજી સાઇડ', pa: 'ਦੂਜੀ ਸਾਈਡ' };
+    var sideO = { en: 'Passenger side', hn: 'Passenger side', hi: 'पैसेंजर साइड', ta: 'பயணி பக்கம்', te: 'ప్యాసెంజర్ వైపు', kn: 'ಪ್ರಯಾಣಿಕರ ಬದಿ', ml: 'പാസഞ്ചർ സൈഡ്', bn: 'যাত্রী সাইড', gu: 'પેસેન્જર સાઇડ', pa: 'ਯਾਤਰੀ ਸਾਈਡ' };
     var card = { img: c.img || '/assets/m/vroqo-wiper-set-2pc-main.jpg', title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
     return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns };
   }

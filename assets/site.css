@@ -901,3 +901,6 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
  .lcard .lbody{display:flex;flex-direction:column;justify-content:flex-start;padding:32px 30px}
  .lrg>div{padding:14px 10px}.lrg>div b{font-size:26px}
 }
+/* "Premium frameless" star: solid gold */
+.ticons>div:nth-child(4) svg{fill:url(#none);fill:#E0AE45;stroke:#B8892F}
+.ticons>div:nth-child(4) svg path{fill:#E0AE45;stroke:#B8892F;filter:drop-shadow(0 1px 2px rgba(184,137,47,.35))}
