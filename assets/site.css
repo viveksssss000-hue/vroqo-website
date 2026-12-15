@@ -537,3 +537,12 @@ div.legal h2{font-size:18px;margin:0 0 2px}
 #vwarp,#vwarp.go{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #vwarp .vw-lines,#vwarp .vw-txt{display:none!important}
 #vwarp .vw-logo{background:transparent;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+/* logo-only transition: header logo drives off, then drives in on the next page */
+html.v-arrive body{animation:none}
+header .logo{will-change:transform}
+header .logo.v-out img{animation:vdrive-out .43s cubic-bezier(.55,0,.85,.35) forwards}
+@keyframes vdrive-out{0%{transform:translateX(0) skewX(0);filter:blur(0)}18%{transform:translateX(-6px) skewX(4deg)}100%{transform:translateX(110vw) skewX(-16deg);filter:blur(5px)}}
+html.v-arrive header .logo img{animation:vdrive-in .65s cubic-bezier(.2,.9,.25,1) both}
+@keyframes vdrive-in{0%{transform:translateX(-110vw) skewX(-16deg);filter:blur(5px)}60%{transform:translateX(8px) skewX(-3deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}
+@media(min-width:880px){@keyframes vdrive-in{0%{transform:translateX(-110vw) skewX(-16deg);filter:blur(5px)}60%{transform:translateX(8px) skewX(-3deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}}
+header{overflow:hidden}header .hcta{position:relative;z-index:2}

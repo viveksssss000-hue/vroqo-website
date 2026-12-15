@@ -1,12 +1,11 @@
 
 window.vgo=function(url,label){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){location.href=url;return}
- var o=document.getElementById('vwarp');
- if(!o){o=document.createElement('div');o.id='vwarp';o.innerHTML='<div class="vw-lines">'+Array(14).join('<i></i>')+'</div><img class="vw-logo" src="/assets/vroqo-logo-trim.png" width="792" height="151" alt=""><p class="vw-txt"></p>';document.body.appendChild(o)}
- o.querySelector('.vw-txt').textContent=label?('Finding wipers for '+label+'…'):'';
- o.classList.remove('go');void o.offsetWidth;o.classList.add('go');
+ var l=document.querySelector('header .logo');
+ if(!l){location.href=url;return}
+ l.classList.remove('v-out');void l.offsetWidth;l.classList.add('v-out');
  try{sessionStorage.setItem('vwarp','1')}catch(e){}
- setTimeout(function(){location.href=url},620);
+ setTimeout(function(){location.href=url},430);
 };
 (function(){try{if(sessionStorage.getItem('vwarp')){sessionStorage.removeItem('vwarp');document.documentElement.classList.add('v-arrive')}}catch(e){}})();
 (function(){
@@ -72,7 +71,7 @@ sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filt
 (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main section, .ticons, .lcard');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('rv');io.observe(el)})})();
 
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(/^\/cars\/[^#]+\/$/.test(h)){e.preventDefault();vgo(h,(a.querySelector('b,h3')||a).textContent.trim().split('\n')[0])}});
-window.addEventListener('pageshow',function(e){var o=document.getElementById('vwarp');if(o)o.classList.remove('go')});
+window.addEventListener('pageshow',function(){var l=document.querySelector('header .logo');if(l)l.classList.remove('v-out')});
 (function(){var h=document.querySelector('header');if(h){var f=function(){h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
 document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),d=g.querySelectorAll('.gdots i'),c=g.querySelector('.gcount');t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(x,j){x.classList.toggle('on',j===i)});if(c)c.textContent=(i+1)+'/'+d.length},{passive:true})})})();
 (function(){
