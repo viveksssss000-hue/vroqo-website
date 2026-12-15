@@ -13,7 +13,7 @@ function vsweep(o){var H=document.documentElement,W=innerWidth,Ht=innerHeight,px
  var inr=document.createElement('div');inr.className='vfog-in';inr.style.cssText='left:'+(-px)+'px;top:'+(L-py)+'px;width:'+W+'px;height:'+Ht+'px;transform-origin:'+px+'px '+py+'px;transform:rotate(90deg)';
  if(o.content)inr.appendChild(o.content);f.appendChild(inr);document.body.appendChild(f);
  o.before&&o.before();
- var w=document.createElement('div');w.id='vwipe';w.innerHTML='<div class="vw-arm vw-real" style="height:'+R+'px;transform:rotate(-90deg)"></div><b class="vw-pivot"></b><i class="vw-spark">✦</i>';document.body.appendChild(w);
+ var w=document.createElement('div');w.id='vwipe';w.innerHTML='<div class="vw-arm vw-real" style="height:'+R+'px;transform:rotate(-90deg)"><i class="vw-sheen"></i></div><b class="vw-pivot"></b><i class="vw-spark">✦</i>';document.body.appendChild(w);
  var arm=w.firstChild,go=function(){var opt={duration:D,easing:EZ,fill:'forwards'};
   var a1=arm.animate([{transform:'rotate(-90deg)'},{transform:'rotate(90deg)'}],opt);
   f.animate([{transform:'rotate(-90deg)'},{transform:'rotate(90deg)'}],opt);
@@ -22,7 +22,7 @@ function vsweep(o){var H=document.documentElement,W=innerWidth,Ht=innerHeight,px
  if(o.delay){var tm=setTimeout(go,o.delay);o.skip&&o.skip(function(){clearTimeout(tm);D=480;go();o.skip=null})}else requestAnimationFrame(go);
  setTimeout(function(){f.remove();w.remove();o.done&&o.done()},D+(o.delay||0)+2500)}
 function vclean(){var H=document.documentElement;if(!H.classList.contains('v-arrive'))return;
- vsweep({D:900,before:function(){H.classList.add('v-fogjs')},done:function(){H.classList.remove('v-arrive','v-fogjs')}})}
+ vsweep({D:650,cls:'vfog-lite',before:function(){H.classList.add('v-fogjs')},done:function(){H.classList.remove('v-arrive','v-fogjs')}})}
 vclean();
 function vfirst(){var H=document.documentElement;if(!H.classList.contains('v-first'))return;try{localStorage.setItem('vroqo_seen','1')}catch(e){}
  var W=innerWidth,Ht=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
@@ -38,10 +38,10 @@ function vfirst(){var H=document.documentElement;if(!H.classList.contains('v-fir
  requestAnimationFrame(rain);
  var sk=document.createElement('button');sk.className='vi-skip';sk.type='button';sk.textContent='Skip';document.body.appendChild(sk);
  var skipFn=null;
- vsweep({D:950,delay:1250,cls:'vfog-night',content:c,before:function(){H.classList.add('v-fogjs')},
+ vsweep({D:1045,delay:1375,cls:'vfog-night',content:c,before:function(){H.classList.add('v-fogjs')},
   skip:function(fn){skipFn=fn},done:function(){run=false;H.classList.remove('v-first','v-fogjs');sk.remove()}});
  var onTap=function(){if(skipFn){var f=skipFn;skipFn=null;f()}};sk.addEventListener('click',onTap);document.getElementById('vfog').addEventListener('pointerdown',onTap);
- setTimeout(function(){run=false},1250)}
+ setTimeout(function(){run=false},1375)}
 vfirst();
 function varrive(){}
 

@@ -781,3 +781,15 @@ html.chat-open .buybar{transform:translateY(120%)}
 .cchip{border-color:#CFE3D8;color:#0B5A3A}
 .cbtn{border-color:#CFE3D8}
 .cin{border-top-color:#DDEBE3}
+/* intro +10% */
+#vfog .vi-card{animation-duration:1.21s}
+html.v-intro header .logo img{animation-duration:.77s}
+/* page transition: lighter drizzle mist + wet sheen trailing the blade */
+#vfog.vfog-lite{background-color:rgba(242,243,240,.72)!important;
+ background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.9) 0 1.3px,rgba(255,255,255,0) 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.75) 0 .9px,rgba(255,255,255,0) 1.6px),radial-gradient(circle at 50% 50%,rgba(180,195,190,.35) 0 2px,rgba(180,195,190,0) 3px);
+ background-size:31px 37px,19px 23px,53px 59px}
+html.v-hq #vfog.vfog-lite{background-color:rgba(242,243,240,.42)!important}
+html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
+#vwipe .vw-sheen{position:absolute;top:0;bottom:0;right:100%;width:min(46vw,190px);pointer-events:none;
+ background:linear-gradient(to left,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 18%,rgba(255,255,255,.06) 55%,rgba(255,255,255,0) 100%);
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 70%,transparent 100%)}
