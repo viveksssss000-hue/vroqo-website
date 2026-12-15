@@ -428,3 +428,27 @@ header.scrolled{box-shadow:0 6px 20px rgba(6,64,42,.10)}
 #vwarp{background:radial-gradient(120% 90% at 50% 50%,#0A6B45 0%,#06402A 55%,#021A11 100%)}
 #vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(110,150,255,.85),#fff)}
 #vwarp .vw-logo{box-shadow:0 0 40px rgba(242,199,102,.45)}
+/* hero tabs */
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);background:#F1EEE5;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.ptabs button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font:600 13px/1.1 inherit;font-family:inherit;color:#5B6660;cursor:pointer;transition:all .2s}
+.ptabs button.on{background:#fff;color:var(--em-d);box-shadow:0 2px 8px rgba(6,64,42,.12)}
+.selrow.one{grid-template-columns:1fr}
+.zres{margin-top:2px}
+.zhint{font-size:13px;color:var(--muted);text-align:center;padding:8px 0 2px}.zhint a{color:var(--em);font-weight:700}
+.zcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F6FAF8;border:1px solid #D8EBE1;border-radius:12px;padding:10px 12px;margin-bottom:10px;animation:pop .25s ease}
+.zcard b{display:block;font-size:15.5px}.zcard span{font-size:12px;color:var(--muted)}
+.zp{text-align:right}.zp b{font-size:19px}.zp s{font-size:12px;color:var(--muted)}
+/* gallery thumbnails */
+.gdots{display:none}
+.gthumbs{display:flex;gap:8px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
+.gthumbs::-webkit-scrollbar{display:none}
+.gthumbs button{flex:0 0 58px;height:58px;padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;opacity:.75;transition:all .2s}
+.gthumbs button img{width:100%;height:100%;object-fit:cover}
+.gthumbs button.on{border-color:var(--em);opacity:1;box-shadow:0 3px 10px rgba(6,64,42,.18)}
+.ptabs{grid-template-columns:1fr 1fr}
+/* lighter transition: page stays visible, light tint, logo + streaks move */
+#vwarp{background:rgba(26,58,168,.16);backdrop-filter:blur(3px) saturate(1.1);-webkit-backdrop-filter:blur(3px) saturate(1.1)}
+#vwarp .vw-lines i{background:linear-gradient(90deg,transparent,rgba(217,168,67,.9),rgba(10,122,78,.9))}
+#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(26,58,168,.7),rgba(26,58,168,.95))}
+#vwarp .vw-logo{box-shadow:0 10px 30px rgba(6,64,42,.25)}
+#vwarp .vw-txt{color:#0F1A15;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:20px;font-size:14px}

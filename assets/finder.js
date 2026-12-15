@@ -75,3 +75,16 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a|
 window.addEventListener('pageshow',function(e){var o=document.getElementById('vwarp');if(o)o.classList.remove('go')});
 (function(){var h=document.querySelector('header');if(h){var f=function(){h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
 document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),d=g.querySelectorAll('.gdots i'),c=g.querySelector('.gcount');t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(x,j){x.classList.toggle('on',j===i)});if(c)c.textContent=(i+1)+'/'+d.length},{passive:true})})})();
+(function(){
+/* hero tabs */
+var tabs=document.querySelectorAll('.ptabs button');tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.classList.toggle('on',x===t)});document.querySelectorAll('.pick .pane').forEach(function(p){p.hidden=p.dataset.p!==t.dataset.t})}});
+var MMx={"14":350,"16":400,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
+function res(el,title,sub,price,asin,mrp){el.innerHTML='<div class="zcard"><div><b>'+title+'</b><span>'+sub+'</span></div><div class="zp"><b>'+price+'</b>'+(mrp?'<s>'+mrp+'</s>':'')+'</div></div><a class="btn block amz" href="https://www.amazon.in/dp/'+asin+'" target="_blank" rel="noopener">Buy on Amazon</a>'}
+var zd=document.getElementById('z-d'),zp=document.getElementById('z-p'),zr=document.getElementById('z-res'),zh=zr?zr.innerHTML:'';
+if(zd&&window.VSP){zd.value='';zd.onchange=function(){var d=zd.value;zp.innerHTML='<option value="">Other side</option>'+VSP.filter(function(x){return x[0]===d}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<option value="'+x[1]+'">'+x[1]+'″</option>'}).join('');zp.disabled=!d;zr.innerHTML=zh};
+zp.onchange=function(){var m=VSP.filter(function(x){return x[0]===zd.value&&x[1]===zp.value})[0];if(!m){zr.innerHTML=zh;return}res(zr,zd.value+'″ + '+zp.value+'″ pair',MMx[zd.value]+' mm + '+MMx[zp.value]+' mm · Set of 2','₹768',m[2],'₹1,398')}}
+var os=document.getElementById('o-s'),orr=document.getElementById('o-res'),oh=orr?orr.innerHTML:'';
+if(os&&window.VSG){os.value='';os.onchange=function(){var a=VSG[os.value];if(!a){orr.innerHTML=oh;return}res(orr,os.value+'″ single wiper',MMx[os.value]+' mm · 1 blade','₹558',a,'₹699')}}
+/* gallery thumbs */
+document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),th=g.querySelectorAll('.gthumbs button');th.forEach(function(b,i){b.onclick=function(){t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}});t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);th.forEach(function(b,j){b.classList.toggle('on',j===i)})},{passive:true})});
+})();
