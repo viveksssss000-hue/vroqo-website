@@ -863,3 +863,5 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .ctool{flex:1;border:1px solid #BFE0CF;background:#fff;color:#0B5A3A;border-radius:18px;padding:7px 10px;font:700 12.5px Inter,sans-serif;cursor:pointer}
 .ctool:active{transform:scale(.97)}
 .chist{top:108px}
+.lrg>div{padding:9px 8px;gap:3px}
+.lrg>div b{font-size:21px}
