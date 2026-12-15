@@ -45,7 +45,7 @@ function render(c,scroll){if(!R)return;
  if(mc){mc.style.display='flex';mc.querySelector('b').textContent=name}
  if(bar&&c.a){bar.querySelector('b').textContent=name;bar.querySelector('span').textContent=(c.single?'₹559':'₹768 · 45% off');bar.querySelector('a').href=buyUrl(c);bar.classList.add('show')}
  if(scroll&&fit)fit.scrollIntoView({behavior:'smooth',block:'start'})}
-if(window.VROQO_MODE!=='car'){try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];if(c){curBrand=c.b;setFld(c);render(c,false)}}catch(e){}}
+
 if(window.VROQO_MODE==='car'){try{var cu=location.pathname;if(CARS.some(function(x){return x.url===cu}))localStorage.setItem('vroqo_car',cu)}catch(e){}}
 if(window.VROQO_MODE==='car'&&bar&&bar.querySelector('a').getAttribute('href')!=='#'){var obs=document.getElementById('buy-main');if(obs&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){bar.classList.toggle('show',!e.isIntersecting)})}).observe(obs)}else bar.classList.add('show')}
 })();
@@ -56,5 +56,5 @@ function fill(b){sm.innerHTML='<option value="">Select model</option>'+CARS.filt
 sb.onchange=function(){fill(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)location.href=sm.value};
 go.onclick=function(){if(sm.value)location.href=sm.value};
-try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];if(c){sb.value=c.b;fill(c.b);sm.value=c.url;go.disabled=false}}catch(e){}
+sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='Recently viewed: <a href="'+c.url+'">'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m+' &rarr;</a>';rv.style.display='block'}}catch(e){}
 })();

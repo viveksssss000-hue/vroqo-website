@@ -225,3 +225,12 @@ footer .logo img{display:block}
 @media(min-width:880px){.hero .heroimg{display:block}}
 header .logo img{height:30px;width:auto}
 @media(min-width:880px){header .logo img{height:36px}}
+/* v7 header balance + recent link */
+header .wrap{height:60px}
+header .logo{display:flex;align-items:center;height:60px}
+header .logo img{height:32px;width:auto;transform:translateY(-2px)}
+.hcta{padding:10px 16px}
+.recent{text-align:center;font-size:13px;color:var(--muted);margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.recent a{color:var(--em);font-weight:700}
+@media(min-width:880px){header .logo img{height:38px}}
+header .logo{flex-direction:row;justify-content:flex-start;align-items:center}
