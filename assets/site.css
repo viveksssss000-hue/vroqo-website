@@ -476,3 +476,15 @@ details.legal summary{font-size:14px;color:var(--muted)}
 .ltab{width:100%;border-collapse:collapse;font-size:13px}
 .ltab th{text-align:left;font-weight:600;color:var(--muted);padding:7px 10px 7px 0;vertical-align:top;width:38%;border-top:1px solid var(--line)}
 .ltab td{padding:7px 0;border-top:1px solid var(--line);color:var(--ink)}
+/* v13 Buy button: real button look (Amazon yellow) + Amazon app icon + chevron */
+.btn.amz,.buybar .btn{background:#FFD814;background-image:linear-gradient(180deg,#FFE15A 0%,#FFD814 45%,#F7C600 100%);border:1px solid #E8B800;color:#0F1111;border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 0 #D9A900,0 6px 14px rgba(180,130,0,.28);transform:translateY(0);transition:transform .08s,box-shadow .08s,background .15s}
+.btn.amz:hover,.buybar .btn:hover{background-image:linear-gradient(180deg,#FFE15A,#F7CA00 60%,#F0BE00);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 3px 0 #D9A900,0 8px 18px rgba(180,130,0,.32);border-color:#E0B000}
+.btn.amz:active,.buybar .btn:active{transform:translateY(3px);box-shadow:0 0 0 #D9A900,0 2px 6px rgba(180,130,0,.25);border-color:#E0B000;background:#F7CA00}
+.amzb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.amzi{width:28px;height:28px;flex:0 0 28px;border-radius:7px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.amzt{font-family:"Amazon Ember",Arial,sans-serif;font-weight:700;font-size:16.5px;color:#0F1111;letter-spacing:-.1px}
+.amzc{width:9px;height:14px;color:#0F1111;margin-left:2px}
+.btn.amz{height:52px}
+.buybar .btn{height:46px;padding:0 14px;border-radius:11px}
+.buybar .btn .amzt{font-size:14px}.buybar .btn .amzi{width:24px;height:24px;flex-basis:24px}
+.buybar .btn .amzb{gap:7px}
