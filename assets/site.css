@@ -890,3 +890,14 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .hs-cards{min-height:172px}
 @media(min-width:880px){.hsx{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}.hs-cards{border-top:0;border-left:1px solid #F0EBDD;min-height:220px}.hs-pager{grid-column:1/-1}}
 .hs-img img{top:0;transform:translateY(-22%)}
+/* iOS: inputs/selects >=16px to prevent auto-zoom on tap */
+.sel select,.cin input,.selrow .sel select,#z-d,#z-p,#s-brand,#s-model{font-size:16px}
+/* bigger tap targets on hotspots */
+.hs-dot:after{content:"";position:absolute;inset:-8px}
+/* desktop polish */
+@media(min-width:880px){
+ .hero .pick,.hero .hprod{width:100%;max-width:470px;box-sizing:border-box}
+ .lcard{align-items:stretch}
+ .lcard .lbody{display:flex;flex-direction:column;justify-content:flex-start;padding:32px 30px}
+ .lrg>div{padding:14px 10px}.lrg>div b{font-size:26px}
+}

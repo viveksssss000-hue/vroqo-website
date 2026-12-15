@@ -246,7 +246,7 @@
     price: /\b(price|cost|rate|kitna|kitne|kitni|daam|dam|kimat|keemat|offer|discount|mrp|rs|rupees|paise)\b|कीमत|दाम|रुपये|விலை|ధర|ಬೆಲೆ|വില|দাম|કિંમત|ਕੀਮਤ/i,
     quality: /\b(quality|noise|noisy|squeak|streak|rubber|frameless|monsoon|rain|baarish|barish|durable|life|last|warranty|guarantee|good|best)\b|बारिश|आवाज़|मज़बूत|மழை|వర్షం|ಮಳೆ|മഴ|বৃষ্টি|વરસાદ|ਮੀਂਹ/i,
     single: /\b(single|one wiper|1 wiper|ek wiper|only one|sirf ek)\b|एक वाइपर|सिंगल|ஒரு வைப்பர்|ఒక వైపర్|ಒಂದು ವೈಪರ್|ഒരു വൈപ്പർ|একটা ওয়াইপার|એક વાઇપર|ਇੱਕ ਵਾਈਪਰ/i,
-    hello: /^\s*(hi+|hello|hey|hii+|namaste|namaskar|vanakkam|sat sri akal|good (morning|evening|afternoon))\b|नमस्ते|नमस्कार|வணக்கம்|నమస్తే|ನಮಸ್ಕಾರ|നമസ്കാരം|নমস্কার|નમસ્તે|ਸਤ ਸ੍ਰੀ/i
+    hello: /^\s*(hi+|hello|helo|hlo|hy|hey+|hii+|hai|namaste|namaskar|vanakkam|sat sri akal|good (morning|evening|afternoon))\b|नमस्ते|नमस्कार|வணக்கம்|నమస్తే|ನಮಸ್ಕಾರ|നമസ്കാരം|নমস্কার|નમસ્તે|ਸਤ ਸ੍ਰੀ/i
   };
 
   /* ---------- car matching ---------- */
