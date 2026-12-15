@@ -755,3 +755,29 @@ body:has(.buybar.show) .cfab{bottom:calc(82px + env(safe-area-inset-bottom))}
 .cin button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,#F7D58A,#D9A843);color:#0F1412;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cin button svg{width:20px;height:20px}
 html.chat-open .buybar{transform:translateY(120%)}
+/* chat: car card */
+.cm.bot:has(.ccard){max-width:92%}
+.ccard{margin-top:8px;background:#fff;border:1px solid #DDEBE3;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(6,64,42,.10);width:270px;max-width:100%}
+.ccimg{position:relative;background:#fff}
+.ccimg img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.ccok{position:absolute;left:8px;top:8px;background:rgba(10,122,78,.92);color:#fff;font:700 11px Inter,sans-serif;padding:4px 9px;border-radius:12px}
+.ccb{padding:10px 12px 12px}
+.ccb b{display:block;font-size:14.5px;color:#0F1A15;margin-bottom:6px}
+.ccr{display:flex;align-items:baseline;gap:6px;background:#F3F8F5;border-radius:9px;padding:6px 9px;margin-top:5px;font-size:12.5px}
+.ccr span{flex:1;color:#5B6660}.ccr strong{font-size:15px;color:#0F1A15}.ccr em{font-style:normal;color:#7A837E;font-size:11px}
+.ccp{display:flex;align-items:baseline;gap:6px;margin-top:9px}
+.ccp strong{font-size:19px;color:#0F1A15}.ccp s{font-size:12px;color:#8A938E}.ccp em{font-style:normal;font-weight:800;color:#0A8F4D;font-size:12.5px}
+/* chat: green theme */
+.cfab{background:linear-gradient(135deg,#0E8A58,#06402A);color:#fff;box-shadow:0 10px 26px rgba(6,64,42,.38),0 0 0 1px rgba(232,190,92,.45)}
+.cfab:after{background:#F2C766;box-shadow:0 0 0 2px #06402A}
+.chd{background:linear-gradient(135deg,#0E8A58,#06402A)}
+.cht span{color:#CFE9DC}.cht span i{background:#7CF0B0}
+.cbox{background:#F4FAF6}
+.cm.me .cb{background:linear-gradient(135deg,#0E8A58,#06402A)}
+.cm.bot .cb{border-color:#DDEBE3}
+.cin input{border-color:#CFE3D8;background:#F4FAF6}
+.cin input:focus{border-color:#0A7A4E;box-shadow:0 0 0 3px rgba(10,122,78,.15)}
+.cin button{background:linear-gradient(135deg,#0E8A58,#06402A);color:#fff}
+.cchip{border-color:#CFE3D8;color:#0B5A3A}
+.cbtn{border-color:#CFE3D8}
+.cin{border-top-color:#DDEBE3}

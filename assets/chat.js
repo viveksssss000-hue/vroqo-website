@@ -283,7 +283,10 @@
     var c = e.c, v = { car: e.label, d: c.d, p: c.p, dm: MM[c.d], pm: MM[c.p] };
     var btns = [{ t: BTN.buy, href: AMZ(c.a), amz: 1 }];
     if (c.url && location.pathname !== c.url) btns.push({ t: BTN.view, href: c.url });
-    return { text: tx(c.single ? 'carSingle' : 'car', v, lg), btns: btns };
+    var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
+    var sideO = { en: 'Other side', hn: 'Doosri side', hi: 'दूसरी साइड', ta: 'மறுபக்கம்', te: 'మరో వైపు', kn: 'ಇನ್ನೊಂದು ಬದಿ', ml: 'മറുവശം', bn: 'অন্য সাইড', gu: 'બીજી સાઇડ', pa: 'ਦੂਜੀ ਸਾਈਡ' };
+    var card = { img: c.img || '/assets/m/vroqo-wiper-set-2pc-main.jpg', title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [[sideD[lg] || sideD.en, c.d + '″', MM[c.d] + ' mm'], [sideO[lg] || sideO.en, c.p + '″', MM[c.p] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
+    return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns };
   }
   function answer(t) {
     var lg = detect(t); lang = lg;
@@ -335,6 +338,7 @@
   function render(m, animate) {
     var d = document.createElement('div'); d.className = 'cm ' + (m.me ? 'me' : 'bot') + (animate ? ' in' : '');
     var h = '<div class="cb">' + esc(m.text).replace(/\n/g, '<br>') + '</div>';
+    if (m.card) { var k = m.card; h += '<div class="ccard"><div class="ccimg"><img src="' + esc(k.img) + '" width="800" height="800" alt="' + esc(k.title) + '" loading="lazy"><span class="ccok">✓ Exact fit</span></div><div class="ccb"><b>' + esc(k.title) + '</b>' + k.rows.map(function (r) { return '<div class="ccr"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong><em>' + esc(r[2]) + '</em></div>'; }).join('') + '<div class="ccp"><strong>' + esc(k.price) + '</strong><s>' + esc(k.mrp) + '</s><em>' + esc(k.off) + '</em></div></div></div>'; }
     if (m.btns && m.btns.length) h += '<div class="cbtns">' + m.btns.map(function (b) { return '<a class="cbtn' + (b.amz ? ' amz' : '') + (b.wa ? ' wa' : '') + '" href="' + esc(b.href) + '"' + (/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(b.t) + '</a>'; }).join('') + '</div>';
     if (m.chips && m.chips.length) h += '<div class="cchips">' + m.chips.map(function (c) { return c.href ? '<a class="cchip" href="' + esc(c.href) + '">' + esc(c.t) + '</a>' : '<button type="button" class="cchip" data-q="' + esc(c.q) + '">' + esc(c.t) + '</button>'; }).join('') + '</div>';
     d.innerHTML = h; log.appendChild(d); log.scrollTop = log.scrollHeight;
