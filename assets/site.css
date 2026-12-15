@@ -556,3 +556,22 @@ header .wrap{justify-content:space-between}
 .htag span{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--em-d);margin-top:3px}
 @media(min-width:880px){.htag{margin-right:18px}}
 @media(max-width:340px){.htag b{font-size:11px;letter-spacing:.16em}.htag span{font-size:9.5px}}
+/* ===== v16 GRAPHITE + GOLD (no green-on-green) ===== */
+.trust{background:#0B0D0C}
+.trust span:before{color:#E8BE5C}
+.hero{background:radial-gradient(90% 70% at 85% 0%,rgba(232,190,92,.20) 0%,rgba(232,190,92,0) 60%),radial-gradient(80% 60% at 0% 100%,rgba(232,190,92,.08) 0%,rgba(232,190,92,0) 60%),linear-gradient(165deg,#0B0D0C 0%,#151917 55%,#1E2421 100%)}
+.hero:after{background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px)}
+.hero p.lead{color:#C9CDCB}
+.hero h1 span{background:linear-gradient(90deg,#F7D58A,#D9A843);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pick{border:1px solid rgba(232,190,92,.35);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.hprod{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 1px rgba(232,190,92,.5)}
+.ptabs button.on{color:#0F1412}
+.sel span,.slbl span,.steps div:before{background:linear-gradient(135deg,#2A302D,#0F1412)}
+.btn{background:linear-gradient(135deg,#232A27 0%,#0F1412 100%);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn:hover{box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.schip.on{background:linear-gradient(135deg,#232A27,#0F1412);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+footer{background:linear-gradient(165deg,#0B0D0C,#171B19)}
+footer h4{color:#E8BE5C}
+.cmp thead th.y{background:linear-gradient(135deg,#232A27,#0F1412);color:#F2C766}
+.htag span{color:#1A1F1D}
+/* keep the ONE coloured box (single wiper) royal blue as user asked */
