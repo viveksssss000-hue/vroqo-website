@@ -52,7 +52,7 @@ if(window.VROQO_MODE==='car'&&bar&&bar.querySelector('a').getAttribute('href')!=
 (function(){
 var CARS=window.CARS||[],sb=document.getElementById('s-brand'),sm=document.getElementById('s-model'),go=document.getElementById('s-go');
 if(!sb)return;
-function fill(b){sm.innerHTML='<option value="">Select model</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
+function fill(b){sm.innerHTML='<option value="">Model</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
 sb.onchange=function(){fill(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)location.href=sm.value};
 go.onclick=function(){if(sm.value)location.href=sm.value};

@@ -234,3 +234,15 @@ header .logo img{height:32px;width:auto;transform:translateY(-2px)}
 .recent a{color:var(--em);font-weight:700}
 @media(min-width:880px){header .logo img{height:38px}}
 header .logo{flex-direction:row;justify-content:flex-start;align-items:center}
+/* side-by-side picker */
+.selrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.selrow .sel{margin-bottom:0;padding:0 8px;gap:6px}
+.selrow .sel span{flex:0 0 20px;height:20px;font-size:11px}
+.selrow .sel select{font-size:15px;padding-right:16px;min-width:0;text-overflow:ellipsis}
+.selrow .sel:after{right:10px;width:7px;height:7px}
+.selrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.selrow .sel{min-width:0;overflow:hidden}
+.selrow .sel select{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick{overflow:hidden}
+.hcta{white-space:nowrap}
+@media(max-width:359px){header .logo img{height:26px}.hcta{padding:9px 12px;font-size:12.5px}}
