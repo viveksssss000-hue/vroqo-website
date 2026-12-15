@@ -518,3 +518,5 @@ details.legal summary{font-size:14px;color:var(--muted)}
 .policy{background:#fff;border-radius:18px;padding:6px 18px 18px;margin:18px 0 30px;box-shadow:0 4px 16px rgba(6,64,42,.06)}
 .policy h2{font-size:17px;margin:18px 0 6px}
 .policy p{font-size:14.5px;color:#3E4943;line-height:1.6;margin:0}
+div.legal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px}
+div.legal h2{font-size:18px;margin:0 0 2px}
