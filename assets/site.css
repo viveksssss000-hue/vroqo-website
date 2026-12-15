@@ -547,3 +547,12 @@ html.v-arrive header .logo img{animation:vdrive-in .65s cubic-bezier(.2,.9,.25,1
 @media(min-width:880px){@keyframes vdrive-in{0%{transform:translateX(-110vw) skewX(-16deg);filter:blur(5px)}60%{transform:translateX(8px) skewX(-3deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}}
 header{overflow:hidden}header .hcta{position:relative;z-index:2}
 header .wrap{justify-content:flex-start}
+header .logo.v-out img,html.v-arrive header .logo img{animation:none!important}
+html.v-arrive header .logo img{visibility:hidden}
+/* header tagline */
+header .wrap{justify-content:space-between}
+.htag{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;margin-left:auto;padding-left:12px;border-left:1.5px solid #E8DFC6}
+.htag b{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;background:linear-gradient(90deg,#C9962E,#E8BE5C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.htag span{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--em-d);margin-top:3px}
+@media(min-width:880px){.htag{margin-right:18px}}
+@media(max-width:340px){.htag b{font-size:11px;letter-spacing:.16em}.htag span{font-size:9.5px}}
