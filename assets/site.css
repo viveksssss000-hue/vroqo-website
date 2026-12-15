@@ -246,3 +246,24 @@ header .logo{flex-direction:row;justify-content:flex-start;align-items:center}
 .pick{overflow:hidden}
 .hcta{white-space:nowrap}
 @media(max-width:359px){header .logo img{height:26px}.hcta{padding:9px 12px;font-size:12.5px}}
+/* size builder */
+.sbuild{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(15,26,21,.08);margin-top:12px}
+.slbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 10px}
+.slbl span{width:22px;height:22px;border-radius:50%;background:var(--em);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.schips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.schip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.schip small{font-size:10.5px;font-weight:500;color:var(--muted);margin-top:3px}
+.schip.on{border-color:var(--em);background:var(--em);color:#fff}.schip.on small{color:#D4EDE1}
+.schip:disabled{opacity:.3;cursor:not-allowed}
+.spre{border-top:1px dashed var(--line);padding-top:14px}
+.sph{color:var(--muted);text-align:center;font-size:14px;padding:6px 0}
+.spair{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.spair img{width:86px;height:86px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;flex:0 0 86px}
+.spair b{display:block;font-size:18px;font-weight:800}
+.spair span{display:block;font-size:13px;color:var(--muted)}
+.spair .sfit{color:var(--off);font-weight:600;margin-top:4px;font-size:12.5px}
+.measure{margin-top:12px}
+.sizecta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--em-l);border:1.5px solid #BFE5D2;border-radius:16px;padding:16px}
+.sizecta b{display:block;font-size:16px;font-weight:800}.sizecta span{font-size:13px;color:var(--muted)}
+.sizecta em{font-style:normal;font-weight:800;color:var(--em);white-space:nowrap}
+@media(min-width:880px){.schips{grid-template-columns:repeat(9,1fr)}.sbuild{max-width:760px}}
