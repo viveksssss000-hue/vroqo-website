@@ -196,3 +196,24 @@ footer .copy{margin-top:22px;font-size:12px;color:#86A797}
 .hero .heroimg{display:block;background:#fff;border-radius:18px;overflow:hidden;margin-top:4px}
 .hero .heroimg img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 45%}
 @media(min-width:880px){.pcard{flex:0 0 220px}.prow{margin:0;padding-left:2px}.wyg{grid-template-columns:1fr 1fr;align-items:center}.wyg .wtx{padding:32px}.hero .heroimg img{aspect-ratio:1/1}}
+/* logo image */
+header .logo img{height:34px;width:auto;display:block}
+footer .logo img{display:block}
+/* native selects */
+.sel{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px;background:#fff;position:relative}
+.sel span{flex:0 0 24px;height:24px;border-radius:50%;background:var(--em);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sel select{flex:1;height:52px;border:0;background:transparent;font-size:16px;font-weight:600;color:var(--ink);appearance:none;-webkit-appearance:none;outline:none;font-family:inherit;padding-right:20px}
+.sel select:disabled{color:#9AA5A0}
+.sel:after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.orsearch{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}.orsearch a{color:var(--em);font-weight:700}
+/* car landing */
+.lhero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding-bottom:18px}
+.lhero .crumbs{padding-top:10px}
+.lhero h1{font-size:27px;line-height:1.15;font-weight:800;margin:10px 0 6px;letter-spacing:-.02em}
+.lsub{display:inline-flex;align-items:center;gap:6px;background:var(--em-l);color:var(--off);font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.lcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 12px rgba(15,26,21,.08)}
+.lcard .limg{background:#fff;border-bottom:1px solid var(--line)}
+.lcard .limg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lcard .lbody{padding:14px 16px 16px}
+@media(min-width:880px){.lcard{display:grid;grid-template-columns:1fr 1fr;align-items:center}.lcard .limg{border-bottom:0;border-right:1px solid var(--line)}.lcard .limg img{aspect-ratio:1/1}.lcard .lbody{padding:30px}.lhero h1{font-size:40px}}
