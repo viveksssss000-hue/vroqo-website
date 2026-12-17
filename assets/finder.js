@@ -1,10 +1,21 @@
-window.vgo=function(url){try{sessionStorage.setItem('vwarp','1')}catch(e){}location.href=url};
+/* picker/search -> the product photo on screen becomes the chosen car's photo, then glides into the car page */
+window.vgo=function(url){try{sessionStorage.setItem('vwarp','1')}catch(e){}
+ var gone=false,nav=function(){if(gone)return;gone=true;location.href=url};
+ if(Date.now()-(window.__vcard||0)<200)return nav();
+ document.querySelectorAll('[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
+ var car=(window.CARS||[]).filter(function(c){return c.url===url})[0],im=null;
+ document.querySelectorAll('.heroimg img,.hprod img').forEach(function(x){var r=x.getBoundingClientRect();if(r.width>0&&r.bottom>80&&r.top<innerHeight-40&&(!im||r.width>im.getBoundingClientRect().width))im=x});
+ if(!car||!car.img||!im||!('onpagereveal' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return nav();
+ var p=new Image();p.onload=function(){if(gone)return;if(!im.dataset.src0)im.dataset.src0=im.getAttribute('src');im.src=p.src;im.setAttribute('data-vt','1');im.style.viewTransitionName='carphoto';
+  (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(nav)})})};
+ p.onerror=nav;p.src=car.img;setTimeout(nav,600)};
+window.addEventListener('pageshow',function(e){if(e.persisted)setTimeout(function(){document.querySelectorAll('img[data-src0]').forEach(function(x){x.src=x.dataset.src0;x.removeAttribute('data-src0');x.removeAttribute('data-vt');x.style.viewTransitionName=''})},700)});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/'||h.indexOf('#')===0)return;try{sessionStorage.setItem('vwarp','1')}catch(x){}},true);
 try{sessionStorage.removeItem('vwarp')}catch(e){}
 /* photo glide: give the tapped card's photo the same transition name as the car page's main photo */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/cars/"]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||!/^\/cars\/[^#]+\/$/.test(a.getAttribute('href')))return;
  var im=a.querySelector('img');if(!im)return;document.querySelectorAll('.gtrack>:first-child,[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
- var t=im.closest('.wsw')||im;t.setAttribute('data-vt','1');t.style.viewTransitionName='carphoto'},true);
+ window.__vcard=Date.now();var t=im.closest('.wsw')||im;t.setAttribute('data-vt','1');t.style.viewTransitionName='carphoto'},true);
 (function(){
 var CARS=window.CARS||[],MM={"12":300,"14":350,"16":400,"17":425,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
 var root=document.documentElement,body=document.body,curBrand=null;
