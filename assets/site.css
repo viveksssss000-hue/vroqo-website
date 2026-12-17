@@ -919,17 +919,25 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .htag .hs{animation:none!important;clip-path:none!important}
 .htag .hsp{animation:none!important;opacity:.85;transform:rotate(90deg)}
 
-/* page change: tapped car photo glides into the car page; everything else soft-fades */
-@view-transition{navigation:auto}
-.gtrack>.wsw:first-child,.gtrack>img:first-child{view-transition-name:carphoto}
+/* page change: see vgo() in finder.js. The browser's own transition only does a short soft fade */
 header{view-transition-name:vhdr}
-::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.8,.28,1)}
-::view-transition-old(root){animation:vpo .16s ease-out both}
-::view-transition-new(root){animation:vpi .28s ease-out .04s both}
-::view-transition-old(carphoto),::view-transition-new(carphoto){height:100%;width:100%;object-fit:contain}
-@keyframes vpo{to{opacity:0}}
+.gtrack>.wsw:first-child,.gtrack>img:first-child{view-transition-name:carphoto}
+html.v-go .cfab{z-index:9002}
+.cfab{view-transition-name:vask}
+html.v-go body>header,html.v-go main .gtrack>*{view-transition-name:none!important}
+::view-transition-group(*){animation-duration:.24s;animation-timing-function:ease-out}
+::view-transition-old(*){animation:none;mix-blend-mode:normal}
+::view-transition-new(*){animation:vpi .22s ease-out both;mix-blend-mode:normal}
+::view-transition-new(carphoto),::view-transition-new(vhdr){animation:none}
+::view-transition-old(carphoto),::view-transition-old(vhdr){display:none}
 @keyframes vpi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+#vgo{position:fixed;inset:0;z-index:9000;overflow:hidden;background:var(--bg);contain:layout paint;will-change:opacity}
+#vgo header{position:relative}
+#vgo header *{animation:none!important}
+#vgo .gtrack{overflow:hidden}
+#vfly{position:fixed;z-index:9001;display:flex;transform-origin:0 0;will-change:transform;backface-visibility:hidden;border-radius:18px;overflow:hidden;background:#fff;pointer-events:none}
+#vfly img{width:100%;height:100%;flex:0 0 100%;object-fit:contain;display:block}
 /* landing: logo just fades in */
 html.v-intro header .logo img{animation:vlogofade .45s ease-out both!important}
 @keyframes vlogofade{from{opacity:0}}

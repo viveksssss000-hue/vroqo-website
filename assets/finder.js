@@ -1,21 +1,44 @@
-/* picker/search -> the product photo on screen becomes the chosen car's photo, then glides into the car page */
-window.vgo=function(url){try{sessionStorage.setItem('vwarp','1')}catch(e){}
- var gone=false,nav=function(){if(gone)return;gone=true;location.href=url};
- if(Date.now()-(window.__vcard||0)<200)return nav();
- document.querySelectorAll('[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
- var car=(window.CARS||[]).filter(function(c){return c.url===url})[0],im=null;
- document.querySelectorAll('.heroimg img,.hprod img').forEach(function(x){var r=x.getBoundingClientRect();if(r.width>0&&r.bottom>80&&r.top<innerHeight-40&&(!im||r.width>im.getBoundingClientRect().width))im=x});
- if(!car||!car.img||!im||!('onpagereveal' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return nav();
- var p=new Image();p.onload=function(){if(gone)return;if(!im.dataset.src0)im.dataset.src0=im.getAttribute('src');im.src=p.src;im.setAttribute('data-vt','1');im.style.viewTransitionName='carphoto';
-  (im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){requestAnimationFrame(function(){requestAnimationFrame(nav)})})};
- p.onerror=nav;p.src=car.img;setTimeout(nav,600)};
-window.addEventListener('pageshow',function(e){if(e.persisted)setTimeout(function(){document.querySelectorAll('img[data-src0]').forEach(function(x){x.src=x.dataset.src0;x.removeAttribute('data-src0');x.removeAttribute('data-vt');x.style.viewTransitionName=''})},700)});
+/* ===== go to a car page: the photo starts moving at once, the car page's own layout fades in around it,
+   the real page loads behind and takes over in exactly the same position ===== */
+window.vgo=function(url,label,src){try{sessionStorage.setItem('vwarp','1')}catch(e){}
+ if(window.__vgo)return;
+ var D=document,R=D.documentElement,car=(window.CARS||[]).filter(function(c){return c.url===url})[0],hd=D.querySelector('header'),tr=D.querySelector('.trust');
+ if(!car||!hd||!D.body.animate||!window.Promise||!window.fetch||matchMedia('(prefers-reduced-motion:reduce)').matches){location.href=url;return}
+ window.__vgo=1;var t0=performance.now();
+ var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')},name=car.b+' '+car.m,full=car.img||'/assets/m/gallery/vroqo-wiper-02-clear-view.jpg',low=car.img?car.img.replace('/assets/m/cars/','/assets/t/cars/'):'/assets/t/vroqo-wiper-02-clear-view.jpg';
+ /* what is on screen now that can become the car's photo */
+ var ok=function(x){if(!x)return 0;var r=x.getBoundingClientRect();return r.width>20&&r.bottom>90&&r.top<innerHeight-40&&r.right>20&&r.left<innerWidth-20?r.width:0};
+ if(!ok(src)){src=null;if(!R.classList.contains('open')&&!D.querySelector('.cbox.open'))D.querySelectorAll('.heroimg img,.hprod img').forEach(function(x){if(ok(x)>ok(src))src=x})}
+ if(!car.img)src=null;
+ var pic=function(u){var im='<img src="'+u+'" width="1600" height="1600" alt="">';return car.img&&car.ws?'<span class="wsw" style="--wx:'+car.ws[0]+'%;--wy:'+car.ws[1]+'%">'+im+'<i class="wsm">VROQO</i></span>':im};
+ var tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>';
+ var o=D.createElement('div');o.id='vgo';o.setAttribute('aria-hidden','true');
+ o.innerHTML='<div class="vgo-in">'+(tr?tr.outerHTML:'')+'<div class="lhero"><div class="wrap"><div class="crumbs"><a>Home</a> / <a>All cars</a> / '+esc(car.b)+'</div><h1>Wipers for '+esc(name)+'</h1><div class="lrow"><p class="lsub">'+tick+' Exact fit · '+car.d+(car.single?'″ single wiper':'″ + '+car.p+'″')+'</p><button type="button" class="chg" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>Wrong car? Change</button></div><div class="lcard"><div class="limg gal"><div class="gtrack">'+pic(low)+'</div><div class="gthumbs"></div></div><div class="lbody"></div></div></div></div></div>';
+ var h2=hd.cloneNode(true);h2.classList.remove('scrolled');var inn=o.firstChild;inn.insertBefore(h2,tr?inn.children[1]:inn.firstChild);
+ D.body.appendChild(o);R.classList.add('v-go');
+ var ph=o.querySelector('.gtrack').firstElementChild,pi=o.querySelector('.gtrack img'),to=ph.getBoundingClientRect(),EZ='cubic-bezier(.32,.04,.12,1)',T=460,fly=null,run=[];
+ var add=function(el,k,opt){opt.fill='both';var a=el.animate(k,opt);run.push(a);return a};
+ add(o,[{opacity:0},{opacity:1}],{duration:190,easing:'ease-out'});
+ o.querySelectorAll('.crumbs,.lhero h1,.lrow').forEach(function(x){add(x,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:150,easing:'ease-out'})});
+ if(src){var r=src.getBoundingClientRect(),w=Math.min(r.width,r.height),x=r.left+(r.width-w)/2,y=r.top+(r.height-w)/2,sc=w/to.width;
+  fly=D.createElement('div');fly.id='vfly';fly.style.cssText='left:'+to.left+'px;top:'+to.top+'px;width:'+to.width+'px;height:'+to.height+'px';fly.innerHTML=pic(low);D.body.appendChild(fly);
+  ph.style.visibility='hidden';src.style.visibility='hidden';
+  add(fly,[{transform:'translate3d('+(x-to.left)+'px,'+(y-to.top)+'px,0) scale('+sc+')'},{transform:'translate3d(0,0,0) scale(1)'}],{duration:T,easing:EZ});
+ }else add(ph,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:380,easing:EZ});
+ /* sharp photo replaces the small one as soon as it is ready */
+ var big=new Image(),sharp=new Promise(function(res){big.onload=function(){(big.decode?big.decode():Promise.resolve()).catch(function(){}).then(function(){pi.src=full;if(fly)fly.querySelector('img').src=full;res()})};big.onerror=res});big.src=full;
+ /* load the real page now: its details fill in, and the browser then opens it from cache */
+ var page=fetch(url,{credentials:'same-origin'}).then(function(q){return q.ok?q.text():''}).then(function(t){if(!t)return;var d=new DOMParser().parseFromString(t,'text/html');['.lbody','.gthumbs'].forEach(function(s){var a=d.querySelector('.lcard '+s),b=o.querySelector(s);if(a&&b){b.innerHTML=a.innerHTML;b.querySelectorAll('[id]').forEach(function(z){z.removeAttribute('id')});b.querySelectorAll('img').forEach(function(z){z.loading='eager'});add(b,[{opacity:0},{opacity:1}],{duration:240,delay:Math.max(0,170-(performance.now()-t0)),easing:'ease-out'})}})}).catch(function(){});
+ var wait=function(ms){return new Promise(function(z){setTimeout(z,ms)})};
+ var landed=wait(T+30).then(function(){if(fly){ph.style.visibility='';requestAnimationFrame(function(){requestAnimationFrame(function(){fly&&fly.remove()})})}});
+ landed.then(function(){return Promise.race([Promise.all([page,sharp]),wait(900)])}).then(function(){return wait(60)}).then(function(){location.href=url});
+ window.__vgoClear=function(){window.__vgo=0;R.classList.remove('v-go','open');o.remove();fly&&fly.remove();if(src)src.style.visibility=''};
+ setTimeout(function(){if(window.__vgo&&D.visibilityState==='visible')window.__vgoClear()},12000)};
+window.addEventListener('pageshow',function(e){if(e.persisted&&window.__vgoClear)window.__vgoClear()});
+/* company chosen -> quietly fetch that company's tiny photos, so the next tap is instant */
+window.vwarm=function(b){if(b)['02-clear-view','03-all-weather','04-easy-install','05-why-vroqo'].forEach(function(n){new Image().src='/assets/t/vroqo-wiper-'+n+'.jpg'});(window.CARS||[]).forEach(function(c){if(c.b===b&&c.img){var i=new Image();i.src=c.img.replace('/assets/m/cars/','/assets/t/cars/')}})};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/'||h.indexOf('#')===0)return;try{sessionStorage.setItem('vwarp','1')}catch(x){}},true);
 try{sessionStorage.removeItem('vwarp')}catch(e){}
-/* photo glide: give the tapped card's photo the same transition name as the car page's main photo */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/cars/"]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||!/^\/cars\/[^#]+\/$/.test(a.getAttribute('href')))return;
- var im=a.querySelector('img');if(!im||im.closest('.bmi'))return;document.querySelectorAll('.gtrack>:first-child,[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
- window.__vcard=Date.now();var t=im.closest('.wsw')||im;t.setAttribute('data-vt','1');t.style.viewTransitionName='carphoto'},true);
 (function(){
 var CARS=window.CARS||[],MM={"12":300,"14":350,"16":400,"17":425,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
 var root=document.documentElement,body=document.body,curBrand=null;
@@ -71,15 +94,14 @@ if(window.VROQO_MODE==='car'&&bar&&bar.querySelector('a').getAttribute('href')!=
 var CARS=window.CARS||[],sb=document.getElementById('s-brand'),sm=document.getElementById('s-model'),go=document.getElementById('s-go');
 if(!sb)return;
 function fill(b){sm.innerHTML='<option value="">Select</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
-sb.onchange=function(){fill(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
+sb.onchange=function(){fill(sb.value);vwarm(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 go.onclick=function(){if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='<a href="'+c.url+'">'+(c.img?'<span class="bmi"><img src="'+c.img+'" width="1600" height="1600" alt=""></span>':'')+'<span class="rvt"><small>Recently viewed</small><b>'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m.replace(/&/g,'&amp;')+'</b></span><i aria-hidden="true">&rsaquo;</i></a>';rv.style.display='block'}}catch(e){}
 })();
 (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main section, .ticons, .lcard');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('rv');io.observe(el)})})();
 
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(/^\/cars\/[^#]+\/$/.test(h)){e.preventDefault();vgo(h,(a.querySelector('b,h3')||a).textContent.trim().split('\n')[0])}});
-window.addEventListener('pageshow',function(e){if(e.persisted){document.querySelectorAll('#vwipe').forEach(function(w){w.remove()})}});
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(/^\/cars\/[^#]+\/$/.test(h)){e.preventDefault();var ti=a.querySelector('img');vgo(h,'',ti&&!ti.closest('.bmi')?ti:null)}});
 (function(){var h=document.querySelector('header');if(h){var f=function(){h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
 document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),d=g.querySelectorAll('.gdots i'),c=g.querySelector('.gcount');t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);d.forEach(function(x,j){x.classList.toggle('on',j===i)});if(c)c.textContent=(i+1)+'/'+d.length},{passive:true})})})();
 (function(){
