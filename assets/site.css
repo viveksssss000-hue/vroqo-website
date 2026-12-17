@@ -900,3 +900,4 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 #vgo .htag .hb,#vgo .htag .hwb{display:none!important}
 #vgo .htag .hs{animation:none!important;clip-path:none!important;opacity:1!important}
 #vgo .htag .hsp{animation:none!important;opacity:.85!important;transform:rotate(90deg)!important}
+.recent .bmi:before{content:"";position:absolute;z-index:1;left:0;bottom:0;width:11%;height:26%;background:#fff}
