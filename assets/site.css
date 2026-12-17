@@ -942,3 +942,27 @@ html.v-intro header .logo img{animation:vlogofade .45s ease-out both!important}
 .yourcar b{color:var(--ink);font-size:15px;margin-left:4px}
 .yourcar button{flex:none;background:none;border:0;padding:10px 2px 10px 12px;color:var(--em);font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:400px){.lrow{gap:6px}.lrow .lsub{font-size:12.5px;padding:6px 8px;gap:4px}.chg{font-size:12.5px;padding:6px 8px;gap:4px}}
+/* dropdowns: only the green box highlight, no second gold outline inside */
+.sel select:focus,.sel select:focus-visible{outline:none;border-radius:0}
+/* ===== picker box refresh ===== */
+.selrow .sel.lb{padding:0 10px;gap:9px;border-radius:14px;border-color:#DDD9CC}
+.sel.lb>small{position:absolute;left:43px;top:9px;font-size:11.5px;font-weight:600;color:#5B6660;pointer-events:none;white-space:nowrap}
+.selrow .sel.lb select{height:60px;padding:20px 18px 2px 0;font-weight:700;cursor:pointer}
+.selrow .sel.lb>span{flex:0 0 24px;width:24px;height:24px;font-size:12px}
+.sel.lb.off{background:#FAF9F5}
+.sel.lb.done{border-color:#0A7A4E}
+.sel.lb.done>span{font-size:0;background:#0A7A4E}
+.sel.lb.done>span:before{content:"";width:10px;height:5px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.psearch{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:#F4F2EA;color:#1A1F1D;font-family:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;transition:background .2s}
+.psearch:hover{background:#ECE9DD}
+.psearch svg{width:19px;height:19px;flex:none;fill:none;stroke:#0A7A4E;stroke-width:2.3;stroke-linecap:round}
+.recent{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-align:left}
+.recent a{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.recent .bmi{flex:0 0 76px;width:76px;margin:0}
+.recent .rvt{flex:1;min-width:0}
+.recent small{display:block;font-size:11.5px;font-weight:600;color:#5B6660}
+.recent b{display:block;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent i{font-style:normal;font-size:24px;line-height:1;color:#0A7A4E;padding:0 4px}
+.selrow .sel.lb:focus-within{border-color:#0A7A4E}
+.selrow .sel.lb:after{top:64%}
+@media(max-width:400px){.selrow .sel.lb{padding:0 7px;gap:7px}.selrow .sel.lb>span{flex:0 0 20px;width:20px;height:20px;font-size:11px}.selrow .sel.lb.done>span{font-size:0}.sel.lb>small{left:34px}.selrow .sel.lb select{padding-right:3px;font-weight:600;letter-spacing:-.025em}.selrow .sel.lb:after{right:10px;top:28%}}

@@ -14,7 +14,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 try{sessionStorage.removeItem('vwarp')}catch(e){}
 /* photo glide: give the tapped card's photo the same transition name as the car page's main photo */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/cars/"]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||!/^\/cars\/[^#]+\/$/.test(a.getAttribute('href')))return;
- var im=a.querySelector('img');if(!im)return;document.querySelectorAll('.gtrack>:first-child,[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
+ var im=a.querySelector('img');if(!im||im.closest('.bmi'))return;document.querySelectorAll('.gtrack>:first-child,[data-vt]').forEach(function(x){x.style.viewTransitionName='none';x.removeAttribute('data-vt')});
  window.__vcard=Date.now();var t=im.closest('.wsw')||im;t.setAttribute('data-vt','1');t.style.viewTransitionName='carphoto'},true);
 (function(){
 var CARS=window.CARS||[],MM={"12":300,"14":350,"16":400,"17":425,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
@@ -70,11 +70,11 @@ if(window.VROQO_MODE==='car'&&bar&&bar.querySelector('a').getAttribute('href')!=
 (function(){
 var CARS=window.CARS||[],sb=document.getElementById('s-brand'),sm=document.getElementById('s-model'),go=document.getElementById('s-go');
 if(!sb)return;
-function fill(b){sm.innerHTML='<option value="">Model</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
+function fill(b){sm.innerHTML='<option value="">Select</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
 sb.onchange=function(){fill(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 go.onclick=function(){if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
-sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='Recently viewed: <a href="'+c.url+'">'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m+' &rarr;</a>';rv.style.display='block'}}catch(e){}
+sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='<a href="'+c.url+'">'+(c.img?'<span class="bmi"><img src="'+c.img+'" width="1600" height="1600" alt=""></span>':'')+'<span class="rvt"><small>Recently viewed</small><b>'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m.replace(/&/g,'&amp;')+'</b></span><i aria-hidden="true">&rsaquo;</i></a>';rv.style.display='block'}}catch(e){}
 })();
 (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main section, .ticons, .lcard');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('rv');io.observe(el)})})();
 
@@ -88,10 +88,14 @@ var tabs=document.querySelectorAll('.ptabs button');tabs.forEach(function(t){t.o
 var MMx={"14":350,"16":400,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
 function res(el,title,sub,price,asin,mrp){el.innerHTML='<div class="zcard"><div><b>'+title+'</b><span>'+sub+'</span></div><div class="zp"><b>'+price+'</b>'+(mrp?'<s>'+mrp+'</s>':'')+'</div></div><a class="btn block amz" href="https://www.amazon.in/dp/'+asin+'" target="_blank" rel="noopener" aria-label="Buy on Amazon"><span class="amzb"><svg class="amzi" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><text x="20" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">a</text><path d="M9 28.5c7 4.2 15.5 4.3 22 .6" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/><path d="M27.6 27.2l4 1.8-2.4 3.6" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="amzt">Buy Now on Amazon</span><svg class="amzc" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>'}
 var zd=document.getElementById('z-d'),zp=document.getElementById('z-p'),zr=document.getElementById('z-res'),zh=zr?zr.innerHTML:'';
-if(zd&&window.VSP){zd.value='';zd.onchange=function(){var d=zd.value;zp.innerHTML='<option value="">Passenger</option>'+VSP.filter(function(x){return x[0]===d}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<option value="'+x[1]+'">'+x[1]+'″</option>'}).join('');zp.disabled=!d;zr.innerHTML=zh};
+if(zd&&window.VSP){zd.value='';zd.onchange=function(){var d=zd.value;zp.innerHTML='<option value="">Select</option>'+VSP.filter(function(x){return x[0]===d}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<option value="'+x[1]+'">'+x[1]+'″</option>'}).join('');zp.disabled=!d;zr.innerHTML=zh};
 zp.onchange=function(){var m=VSP.filter(function(x){return x[0]===zd.value&&x[1]===zp.value})[0];if(!m){zr.innerHTML=zh;return}res(zr,zd.value+'″ + '+zp.value+'″ pair',MMx[zd.value]+' mm + '+MMx[zp.value]+' mm · Set of 2','₹768',m[2],'₹1,398')}}
 var os=document.getElementById('o-s'),orr=document.getElementById('o-res'),oh=orr?orr.innerHTML:'';
 if(os&&window.VSG){os.value='';os.onchange=function(){var a=VSG[os.value];if(!a){orr.innerHTML=oh;return}res(orr,os.value+'″ single wiper',MMx[os.value]+' mm · 1 blade','₹558',a,'₹699')}}
 /* gallery thumbs */
 document.querySelectorAll('.gal').forEach(function(g){var t=g.querySelector('.gtrack'),th=g.querySelectorAll('.gthumbs button');th.forEach(function(b,i){b.onclick=function(){t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}});t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);th.forEach(function(b,j){b.classList.toggle('on',j===i)})},{passive:true})});
 })();
+
+/* picker: step number -> green tick once chosen */
+(function(){var up=function(){document.querySelectorAll('.sel.lb').forEach(function(l){var s=l.querySelector('select');l.classList.toggle('done',!!s.value);l.classList.toggle('off',s.disabled)})};
+document.querySelectorAll('.sel.lb select').forEach(function(s){s.addEventListener('change',function(){setTimeout(up,0)})});window.addEventListener('pageshow',up);up()})();
