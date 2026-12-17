@@ -65,14 +65,19 @@ function search(q){q=q.trim().toLowerCase();if(!q){curBrand?showModels(curBrand)
  var k=q.replace(/[^a-z0-9]/g,'');
  var r=CARS.filter(function(c){var s=(c.b+' '+c.m).toLowerCase();return s.indexOf(q)>=0||s.replace(/[^a-z0-9]/g,'').indexOf(k)>=0});
  list.innerHTML=r.length?r.map(function(c){return opt(c,true)}).join(''):'<p class="none">Car not found. Send us your car name on WhatsApp and we will tell you the right size.</p>'}
-function open(brand){root.classList.add('open');inp.value='';if(brand)showModels(brand);else showBrands();setTimeout(function(){if(window.innerWidth>879)inp.focus()},250)}
-function close(){root.classList.remove('open')}
+/* phone: the panel always fits the part of the screen you can see (address bar and keyboard included) */
+var vv=window.visualViewport;
+function fitSheet(){if(!root.classList.contains('open'))return;if(!vv||innerWidth>879){sh.style.height=sh.style.bottom='';sh.classList.remove('kb');return}
+ var full=root.clientHeight,kb=full-vv.height>120&&vv.scale<1.05;sh.classList.toggle('kb',kb);sh.style.bottom=Math.max(0,Math.round(full-vv.offsetTop-vv.height))+'px';sh.style.height=Math.round(kb?vv.height-8:vv.height*.9)+'px'}
+if(vv){vv.addEventListener('resize',fitSheet);vv.addEventListener('scroll',fitSheet)}
+function open(brand){root.classList.add('open');fitSheet();inp.value='';if(brand)showModels(brand);else showBrands();setTimeout(function(){if(window.innerWidth>879)inp.focus()},250)}
+function close(){root.classList.remove('open');inp.blur();sh.classList.remove('kb')}
 bg.onclick=close;sh.querySelector('.x').onclick=close;
 inp.oninput=function(){search(inp.value)};
 list.onclick=function(e){var t=e.target.closest('button');if(!t)return;
  if(t.classList.contains('back')){curBrand=null;showBrands();return}
  if(t.dataset.b){showModels(t.dataset.b);setFld();return}
- if(t.dataset.i){choose(CARS[+t.dataset.i]);close()}};
+ if(t.dataset.i){close();choose(CARS[+t.dataset.i])}};
 document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(e){e.preventDefault();open(null)}});
 document.querySelectorAll('[data-brand]').forEach(function(b){b.onclick=function(e){e.preventDefault();open(b.dataset.brand)}});
 var fb=document.getElementById('f-brand'),fm=document.getElementById('f-model');
@@ -81,7 +86,7 @@ if(fm)fm.onclick=function(){open(curBrand)};
 function setFld(c){if(fb&&curBrand){fb.textContent=curBrand;fb.style.color='var(--ink)';fb.style.fontWeight='600'}
  if(fm){if(c){fm.textContent=c.m;fm.style.color='var(--ink)';fm.style.fontWeight='600'}else{fm.textContent='Select model';fm.style.color='';fm.style.fontWeight=''}}}
 function choose(c){curBrand=c.b;try{localStorage.setItem('vroqo_car',c.url)}catch(e){}
- if(window.VROQO_MODE==='car'){vgo(c.url,c.b.replace('Maruti Suzuki','Maruti')+' '+c.m);return}
+ if(window.VROQO_MODE==='car'||!document.getElementById('result')){vgo(c.url,c.b.replace('Maruti Suzuki','Maruti')+' '+c.m);return}
  setFld(c);render(c,true)}
 var R=document.getElementById('result'),bar=document.getElementById('buybar'),mc=document.getElementById('mycar'),fit=document.getElementById('fit');
 function buyUrl(c){return 'https://www.amazon.in/dp/'+c.a}

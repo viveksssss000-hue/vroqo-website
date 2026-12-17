@@ -129,7 +129,7 @@ footer .copy{margin-top:22px;font-size:12px;color:#86A797}
 .buybar .btn{height:46px;padding:0 18px;font-size:15px;background:var(--amz);color:#0F1111;border:1px solid var(--amz-b)}
 /* sheet */
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg);border-radius:20px 20px 0 0;height:88vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg);border-radius:20px 20px 0 0;height:88vh;height:88dvh;max-width:100vw;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .open .sheet-bg{opacity:1;pointer-events:auto}.open .sheet{transform:none}
 .sheet .grab{width:42px;height:4px;border-radius:4px;background:#C9D1CD;margin:10px auto 4px}
 .sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}
@@ -901,3 +901,15 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 #vgo .htag .hs{animation:none!important;clip-path:none!important;opacity:1!important}
 #vgo .htag .hsp{animation:none!important;opacity:.85!important;transform:rotate(90deg)!important}
 .recent .bmi:before{content:"";position:absolute;z-index:1;left:0;bottom:0;width:11%;height:26%;background:#fff}
+/* search panel: fits the phone, nothing on top of it */
+html.open{overflow:hidden}
+html.open .cfab{opacity:0!important;pointer-events:none!important;visibility:hidden}
+.sheet .body{flex:1 1 auto;min-height:0;overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.sheet .sh,.sheet .search,.sheet .grab{flex:none}
+.sheet .opt{gap:12px;min-height:50px}
+.sheet .opt span{flex:none;white-space:nowrap}
+.sheet.kb .grab{display:none}
+.sheet.kb .sh{padding:8px 16px 4px}.sheet.kb .sh h3{font-size:16px}
+.sheet.kb .search{padding-bottom:8px}.sheet.kb input{height:46px}
+.sheet.kb .opt{padding:11px 14px;min-height:46px;margin-bottom:6px}
+@media(max-width:350px){.sheet input{font-size:16px;padding:0 10px}.sheet input::placeholder{font-size:14px}}
