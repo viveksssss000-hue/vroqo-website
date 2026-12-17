@@ -924,3 +924,6 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 @keyframes bmq{to{transform:translateX(calc(-50% - 7px))}}
 @media(min-width:880px){.bmc{width:200px;padding:20px 14px 16px}}
 @media(prefers-reduced-motion:reduce){.bmq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.bmq-t{animation:none}.bmc[aria-hidden]{display:none}}
+/* wiper-wipe animations removed (page change, first-visit intro, header tagline): tagline is static */
+.htag .hs{animation:none!important;clip-path:none!important}
+.htag .hsp{animation:none!important;opacity:.85;transform:rotate(90deg)}
