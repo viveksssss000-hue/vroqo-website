@@ -325,29 +325,7 @@ footer h4{color:#F2C766}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn:after{display:none}.schip.on{animation:none}}
 /* page warp transition (logo speed passes) */
-#vwarp{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#1A3AA8 0%,#0A1A45 55%,#050B22 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-#vwarp.go{opacity:1;pointer-events:auto;transition:opacity .18s ease}
-#vwarp .vw-lines{position:absolute;inset:0}
-#vwarp .vw-lines i{position:absolute;left:-40%;height:2px;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(242,199,102,.9),#fff);opacity:0}
-#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(140,170,255,.9),#fff)}
-#vwarp.go .vw-lines i{animation:vstreak .55s cubic-bezier(.5,0,.2,1) forwards}
-#vwarp .vw-lines i:nth-child(1){top:12%;animation-delay:0s}#vwarp .vw-lines i:nth-child(2){top:20%;animation-delay:.06s;width:26%}
-#vwarp .vw-lines i:nth-child(3){top:28%;animation-delay:.02s}#vwarp .vw-lines i:nth-child(4){top:36%;animation-delay:.1s;width:30%}
-#vwarp .vw-lines i:nth-child(5){top:44%;animation-delay:.04s;height:3px}#vwarp .vw-lines i:nth-child(6){top:52%;animation-delay:.12s}
-#vwarp .vw-lines i:nth-child(7){top:58%;animation-delay:0s;height:3px;width:45%}#vwarp .vw-lines i:nth-child(8){top:64%;animation-delay:.08s}
-#vwarp .vw-lines i:nth-child(9){top:70%;animation-delay:.03s;width:24%}#vwarp .vw-lines i:nth-child(10){top:77%;animation-delay:.11s}
-#vwarp .vw-lines i:nth-child(11){top:84%;animation-delay:.05s}#vwarp .vw-lines i:nth-child(12){top:90%;animation-delay:.09s;width:28%}
-#vwarp .vw-lines i:nth-child(13){top:6%;animation-delay:.07s;width:22%}
-@keyframes vstreak{0%{left:-40%;opacity:0}20%{opacity:1}100%{left:120%;opacity:0}}
-#vwarp .vw-logo{position:relative;width:min(62vw,300px);height:auto;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 0 40px rgba(120,160,255,.5);transform:translateX(-120vw) skewX(-12deg)}
-#vwarp.go .vw-logo{animation:vlogo .6s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes vlogo{0%{transform:translateX(-120vw) skewX(-18deg);filter:blur(6px)}55%{transform:translateX(4%) skewX(-6deg);filter:blur(0)}75%{transform:translateX(-1%) skewX(2deg)}100%{transform:none}}
-#vwarp .vw-txt{position:relative;color:#DCE5FF;font-weight:600;font-size:15px;margin-top:16px;opacity:0}
-#vwarp.go .vw-txt{animation:vfade .3s ease .25s forwards}
-@keyframes vfade{to{opacity:1}}
 /* arrival: page slides in like it came from the warp */
-html.v-arrive body{animation:varrive .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes varrive{0%{opacity:0;transform:translateX(24px);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
 /* ===== v9 UX audit fixes ===== */
 /* car gallery: swipe */
 .lcard .limg.gal{position:relative}
@@ -425,9 +403,6 @@ header.scrolled{box-shadow:0 6px 20px rgba(6,64,42,.10)}
 /* the ONE royal-blue accent: single-wiper box (kept) */
 #blades{background:radial-gradient(100% 120% at 100% 0%,rgba(242,199,102,.25),rgba(242,199,102,0) 55%),linear-gradient(150deg,#0A1A45,#1A3AA8)}
 /* transition: emerald warp with gold + blue streaks */
-#vwarp{background:radial-gradient(120% 90% at 50% 50%,#0A6B45 0%,#06402A 55%,#021A11 100%)}
-#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(110,150,255,.85),#fff)}
-#vwarp .vw-logo{box-shadow:0 0 40px rgba(242,199,102,.45)}
 /* hero tabs */
 .ptabs{display:grid;grid-template-columns:repeat(3,1fr);background:#F1EEE5;border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
 .ptabs button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font:600 13px/1.1 inherit;font-family:inherit;color:#5B6660;cursor:pointer;transition:all .2s}
@@ -447,11 +422,6 @@ header.scrolled{box-shadow:0 6px 20px rgba(6,64,42,.10)}
 .gthumbs button.on{border-color:var(--em);opacity:1;box-shadow:0 3px 10px rgba(6,64,42,.18)}
 .ptabs{grid-template-columns:1fr 1fr}
 /* lighter transition: page stays visible, light tint, logo + streaks move */
-#vwarp{background:rgba(26,58,168,.16);backdrop-filter:blur(3px) saturate(1.1);-webkit-backdrop-filter:blur(3px) saturate(1.1)}
-#vwarp .vw-lines i{background:linear-gradient(90deg,transparent,rgba(217,168,67,.9),rgba(10,122,78,.9))}
-#vwarp .vw-lines i:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(26,58,168,.7),rgba(26,58,168,.95))}
-#vwarp .vw-logo{box-shadow:0 10px 30px rgba(6,64,42,.25)}
-#vwarp .vw-txt{color:#0F1A15;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:20px;font-size:14px}
 /* Amazon-recognisable Buy button: Amazon yellow pill + "amazon" wordmark w/ smile */
 .amzb{display:inline-flex;align-items:center;gap:7px;line-height:1}
 .amzt{font-family:"Amazon Ember",Arial,sans-serif;font-weight:400;font-size:15px;color:#0F1111}
@@ -534,21 +504,11 @@ div.legal h2{font-size:18px;margin:0 0 2px}
 .cmp td i{font-style:normal;font-weight:800;margin-right:5px}
 .cmp td.y i{color:#0A8F4D}.cmp td.n i{color:#C24B4B}
 /* transition: ONLY the logo (user) */
-#vwarp,#vwarp.go{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#vwarp .vw-lines,#vwarp .vw-txt{display:none!important}
-#vwarp .vw-logo{background:transparent;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
 /* logo-only transition: header logo drives off, then drives in on the next page */
-html.v-arrive body{animation:none}
 header .logo{will-change:transform}
-header .logo.v-out img{animation:vdrive-out .43s cubic-bezier(.55,0,.85,.35) forwards}
-@keyframes vdrive-out{0%{transform:translateX(0) skewX(0);filter:blur(0)}18%{transform:translateX(-6px) skewX(4deg)}100%{transform:translateX(110vw) skewX(-16deg);filter:blur(5px)}}
-html.v-arrive header .logo img{animation:vdrive-in .65s cubic-bezier(.2,.9,.25,1) both}
-@keyframes vdrive-in{0%{transform:translateX(-110vw) skewX(-16deg);filter:blur(5px)}60%{transform:translateX(8px) skewX(-3deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}
 @media(min-width:880px){@keyframes vdrive-in{0%{transform:translateX(-110vw) skewX(-16deg);filter:blur(5px)}60%{transform:translateX(8px) skewX(-3deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}}
 header{overflow:hidden}header .hcta{position:relative;z-index:2}
 header .wrap{justify-content:flex-start}
-header .logo.v-out img,html.v-arrive header .logo img{animation:none!important}
-html.v-arrive header .logo img{visibility:hidden}
 /* header tagline */
 header .wrap{justify-content:space-between}
 .htag{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;margin-left:auto;padding-left:12px;border-left:1.5px solid #E8DFC6}
@@ -576,22 +536,7 @@ footer h4{color:#E8BE5C}
 .htag span{color:#1A1F1D}
 /* keep the ONE coloured box (single wiper) royal blue as user asked */
 /* ===== wiper-sweep page transition ===== */
-html.v-arrive header .logo img{visibility:visible!important}
 @property --wa{syntax:'<angle>';inherits:true;initial-value:0deg}
-#vwipe{position:fixed;inset:0;z-index:9999;pointer-events:none;--wa:0deg}
-#vwipe.out{animation:vwa .5s cubic-bezier(.45,0,.25,1) forwards}
-#vwipe.in{--wa:0deg;animation:vwa .62s cubic-bezier(.3,0,.2,1) forwards}
-@keyframes vwa{from{--wa:0deg}to{--wa:180deg}}
-#vwipe .vw-cover{position:absolute;inset:0;background:#F4F2EC}
-#vwipe.out .vw-cover{-webkit-mask-image:conic-gradient(from -90deg at 50% 100%,#000 var(--wa),transparent 0);mask-image:conic-gradient(from -90deg at 50% 100%,#000 var(--wa),transparent 0)}
-#vwipe.in .vw-cover{-webkit-mask-image:conic-gradient(from -90deg at 50% 100%,transparent var(--wa),#000 0);mask-image:conic-gradient(from -90deg at 50% 100%,transparent var(--wa),#000 0)}
-#vwipe .vw-arm{position:absolute;left:50%;bottom:0;width:4px;margin-left:-2px;transform-origin:50% 100%;transform:rotate(calc(var(--wa) - 90deg));background:linear-gradient(90deg,#2A2D2C,#5A5F5C,#2A2D2C);border-radius:3px;box-shadow:0 0 18px rgba(0,0,0,.25)}
-#vwipe .vw-blade{position:absolute;left:50%;top:0;width:12px;margin-left:-6px;height:78%;border-radius:8px;background:linear-gradient(90deg,#0B0C0C 0%,#3B3F3D 45%,#121413 55%,#000 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,4px 0 14px rgba(0,0,0,.35)}
-#vwipe .vw-blade:after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(232,190,92,.85),transparent);border-radius:2px}
-#vwipe .vw-pivot{position:absolute;left:50%;bottom:-14px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6B706D,#1A1C1B 70%);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-#vwipe{animation:none!important}
-#vwipe .vw-cover{-webkit-mask-image:none!important;mask-image:none!important}
-#vwipe .vw-arm{transform:rotate(-90deg)}
 /* in-mode starts fully covered until first frame */
 /* ===== single-wiper section: clean graphite/gold (no blue) ===== */
 #blades{background:#fff!important;color:var(--ink);border-radius:22px;padding:24px 16px 18px;box-shadow:0 8px 30px rgba(15,20,18,.07);border:1px solid #EEE9DC}
@@ -611,100 +556,27 @@ html.v-arrive header .logo img{visibility:visible!important}
 /* ===== landing intro: logo speeds in + sand dust ===== */
 html.v-intro header .logo img{animation:vintro .7s cubic-bezier(.15,.85,.25,1) both}
 @keyframes vintro{0%{transform:translateX(-105vw) skewX(-18deg);filter:blur(6px)}62%{transform:translateX(10px) skewX(-4deg);filter:blur(0)}80%{transform:translateX(-3px) skewX(2deg)}100%{transform:translateY(-2px)}}
-#vdust{position:fixed;left:0;top:0;pointer-events:none;z-index:60}
-
 /* ===== v18: cross-document View Transition = windshield wipe (no blank flash) ===== */
-#vwipe{position:fixed;inset:0;z-index:9999;pointer-events:none}
-#vwipe .vw-cover{display:none}
-html.v-arrive header .logo img{visibility:visible!important;animation:none!important}
 /* header tagline: blurry (dirty glass) -> mini wiper wipes -> sparkle */
 .htag{position:relative;overflow:visible}
 .htag .hgl{display:flex;flex-direction:column;align-items:flex-end;animation:hclean 1.5s ease .35s both}
 @keyframes hclean{0%,30%{filter:blur(3.5px);opacity:.55}62%,100%{filter:blur(0);opacity:1}}
-.htag .hwb{position:absolute;left:4px;right:-4px;top:50%;height:3px;margin-top:-1.5px;pointer-events:none}
-.htag .hwb:before{content:"";position:absolute;left:50%;bottom:-16px;width:2.5px;height:46px;margin-left:-1.25px;border-radius:2px;background:linear-gradient(180deg,#0F1412,#3B403D);transform-origin:50% 100%;transform:rotate(-70deg);opacity:0;animation:hwipe 1s cubic-bezier(.45,0,.3,1) .5s both}
-@keyframes hwipe{0%{transform:rotate(-70deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:rotate(70deg);opacity:0}}
 .htag .hsp{position:absolute;right:-10px;top:-8px;font-style:normal;font-size:13px;color:#E8BE5C;text-shadow:0 0 8px rgba(255,214,120,.95),0 0 2px #fff;opacity:0;transform:scale(.2) rotate(0);animation:hspark .9s ease 1.45s both}
 @keyframes hspark{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.25) rotate(45deg)}100%{opacity:.85;transform:scale(1) rotate(90deg)}}
-html.v-arrive .htag .hgl,html.v-arrive .htag .hwb:before,html.v-arrive .htag .hsp{animation:none}
-html.v-arrive .htag .hsp{opacity:.85}
-@media (prefers-reduced-motion:reduce){.htag .hgl,.htag .hwb:before,.htag .hsp{animation:none}.htag .hsp{opacity:.85}}
-
+@media (prefers-reduced-motion:reduce){.htag .hgl,.htag .hsp{animation:none}.htag .hsp{opacity:.85}}
 /* realistic frameless wiper graphic (arm + J-hook connector + aero blade + rubber edge) */
-#vwipe .vw-arm.vw-real{width:30px;margin-left:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 1000' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23121413'/%3E%3Cstop offset='.42' stop-color='%234d534f'/%3E%3Cstop offset='.58' stop-color='%231c1f1d'/%3E%3Cstop offset='1' stop-color='%23080909'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23030404'/%3E%3Cstop offset='.3' stop-color='%232a2e2c'/%3E%3Cstop offset='.48' stop-color='%23626965'/%3E%3Cstop offset='.6' stop-color='%231a1c1b'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13.5 1000 L26.5 1000 L23 345 L17 345 Z' fill='url%28%23a%29'/%3E%3Crect x='14' y='860' width='12' height='60' rx='3' fill='%230e100f'/%3E%3Cpath d='M16 30 C8 120 6 300 8 470 C8 560 12 620 16 652 L24 652 C28 620 32 560 32 470 C34 300 32 120 24 30 Z' fill='url%28%23b%29'/%3E%3Cpath d='M30.5 44 L31.5 640' stroke='%23000' stroke-width='3.2'/%3E%3Crect x='14.5' y='22' width='11' height='14' rx='4' fill='%230c0d0d'/%3E%3Crect x='14.5' y='644' width='11' height='14' rx='4' fill='%230c0d0d'/%3E%3Crect x='11' y='300' width='18' height='56' rx='5' fill='%23141615'/%3E%3Crect x='12' y='323' width='16' height='3.5' fill='%23D9A843'/%3E%3C/svg%3E") no-repeat center/100% 100%;border-radius:0;box-shadow:none;filter:drop-shadow(5px 0 10px rgba(0,0,0,.35)) drop-shadow(0 0 1px rgba(0,0,0,.5))}
-#vwipe .vw-pivot{width:40px;height:40px;margin-left:-20px;bottom:-16px;background:radial-gradient(circle at 38% 32%,#8a908c,#2a2d2b 55%,#0b0c0c 75%);box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 0 0 3px #1a1c1b}
-.htag .hwb:before{width:7px;margin-left:-3.5px;height:50px;bottom:-18px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 1000' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23121413'/%3E%3Cstop offset='.42' stop-color='%234d534f'/%3E%3Cstop offset='.58' stop-color='%231c1f1d'/%3E%3Cstop offset='1' stop-color='%23080909'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23030404'/%3E%3Cstop offset='.3' stop-color='%232a2e2c'/%3E%3Cstop offset='.48' stop-color='%23626965'/%3E%3Cstop offset='.6' stop-color='%231a1c1b'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13.5 1000 L26.5 1000 L23 345 L17 345 Z' fill='url%28%23a%29'/%3E%3Crect x='14' y='860' width='12' height='60' rx='3' fill='%230e100f'/%3E%3Cpath d='M16 30 C8 120 6 300 8 470 C8 560 12 620 16 652 L24 652 C28 620 32 560 32 470 C34 300 32 120 24 30 Z' fill='url%28%23b%29'/%3E%3Cpath d='M30.5 44 L31.5 640' stroke='%23000' stroke-width='3.2'/%3E%3Crect x='14.5' y='22' width='11' height='14' rx='4' fill='%230c0d0d'/%3E%3Crect x='14.5' y='644' width='11' height='14' rx='4' fill='%230c0d0d'/%3E%3Crect x='11' y='300' width='18' height='56' rx='5' fill='%23141615'/%3E%3Crect x='12' y='323' width='16' height='3.5' fill='%23D9A843'/%3E%3C/svg%3E") no-repeat center/100% 100%;filter:drop-shadow(1px 0 2px rgba(0,0,0,.3))}
-
 /* tagline cleans exactly where the mini wiper passes */
 .htag .hgl{animation:none!important;filter:none;opacity:1}
-.htag .hb{position:absolute;right:0;top:0;bottom:0;padding-left:12px;filter:blur(3.2px)!important;opacity:.6!important;animation:hbfade .3s ease 1.55s both!important}
-@keyframes hbfade{to{opacity:0}}
 .htag .hs{clip-path:polygon(0 0,0 0,0 0);animation:hreveal 1s linear .5s both!important}
 @keyframes hreveal{0.00%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.9px) calc(50% + 15.8px),calc(50% + -115.7px) calc(50% + 11.6px),calc(50% + -115.3px) calc(50% + 7.5px),calc(50% + -114.8px) calc(50% + 3.3px),calc(50% + -114.2px) calc(50% + -0.8px),calc(50% + -113.4px) calc(50% + -4.9px),calc(50% + -112.4px) calc(50% + -9.0px),calc(50% + -111.4px) calc(50% + -13.1px),calc(50% + -110.1px) calc(50% + -17.1px),calc(50% + -108.8px) calc(50% + -21.0px))}6.25%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.9px) calc(50% + 15.8px),calc(50% + -115.7px) calc(50% + 11.6px),calc(50% + -115.3px) calc(50% + 7.4px),calc(50% + -114.8px) calc(50% + 3.2px),calc(50% + -114.2px) calc(50% + -1.0px),calc(50% + -113.3px) calc(50% + -5.1px),calc(50% + -112.4px) calc(50% + -9.2px),calc(50% + -111.3px) calc(50% + -13.3px),calc(50% + -110.0px) calc(50% + -17.3px),calc(50% + -108.7px) calc(50% + -21.3px))}12.50%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.9px) calc(50% + 15.6px),calc(50% + -115.7px) calc(50% + 11.2px),calc(50% + -115.3px) calc(50% + 6.8px),calc(50% + -114.7px) calc(50% + 2.4px),calc(50% + -114.0px) calc(50% + -2.0px),calc(50% + -113.1px) calc(50% + -6.3px),calc(50% + -112.0px) calc(50% + -10.6px),calc(50% + -110.8px) calc(50% + -14.8px),calc(50% + -109.5px) calc(50% + -19.0px),calc(50% + -108.0px) calc(50% + -23.2px))}18.75%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.9px) calc(50% + 15.0px),calc(50% + -115.6px) calc(50% + 10.1px),calc(50% + -115.1px) calc(50% + 5.2px),calc(50% + -114.4px) calc(50% + 0.2px),calc(50% + -113.4px) calc(50% + -4.6px),calc(50% + -112.3px) calc(50% + -9.5px),calc(50% + -111.0px) calc(50% + -14.3px),calc(50% + -109.5px) calc(50% + -19.0px),calc(50% + -107.8px) calc(50% + -23.6px),calc(50% + -105.9px) calc(50% + -28.2px))}25.00%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.8px) calc(50% + 14.0px),calc(50% + -115.4px) calc(50% + 8.0px),calc(50% + -114.6px) calc(50% + 2.0px),calc(50% + -113.6px) calc(50% + -3.9px),calc(50% + -112.2px) calc(50% + -9.8px),calc(50% + -110.6px) calc(50% + -15.6px),calc(50% + -108.7px) calc(50% + -21.3px),calc(50% + -106.5px) calc(50% + -26.9px),calc(50% + -104.0px) calc(50% + -32.4px),calc(50% + -101.2px) calc(50% + -37.7px))}31.25%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.7px) calc(50% + 12.2px),calc(50% + -115.0px) calc(50% + 4.5px),calc(50% + -113.7px) calc(50% + -3.2px),calc(50% + -112.0px) calc(50% + -10.7px),calc(50% + -109.8px) calc(50% + -18.2px),calc(50% + -107.1px) calc(50% + -25.4px),calc(50% + -103.9px) calc(50% + -32.5px),calc(50% + -100.3px) calc(50% + -39.4px),calc(50% + -96.2px) calc(50% + -46.0px),calc(50% + -91.7px) calc(50% + -52.4px))}37.50%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.6px) calc(50% + 9.6px),calc(50% + -114.2px) calc(50% + -0.6px),calc(50% + -112.0px) calc(50% + -10.8px),calc(50% + -108.9px) calc(50% + -20.7px),calc(50% + -105.0px) calc(50% + -30.3px),calc(50% + -100.2px) calc(50% + -39.5px),calc(50% + -94.7px) calc(50% + -48.3px),calc(50% + -88.4px) calc(50% + -56.5px),calc(50% + -81.5px) calc(50% + -64.2px),calc(50% + -73.9px) calc(50% + -71.3px))}43.75%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -115.2px) calc(50% + 6.0px),calc(50% + -112.7px) calc(50% + -7.8px),calc(50% + -108.7px) calc(50% + -21.2px),calc(50% + -103.2px) calc(50% + -34.0px),calc(50% + -96.1px) calc(50% + -46.1px),calc(50% + -87.7px) calc(50% + -57.4px),calc(50% + -78.1px) calc(50% + -67.5px),calc(50% + -67.4px) calc(50% + -76.5px),calc(50% + -55.6px) calc(50% + -84.1px),calc(50% + -43.1px) calc(50% + -90.4px))}50.00%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -114.5px) calc(50% + 1.2px),calc(50% + -110.1px) calc(50% + -17.1px),calc(50% + -102.9px) calc(50% + -34.5px),calc(50% + -93.1px) calc(50% + -50.5px),calc(50% + -80.9px) calc(50% + -64.9px),calc(50% + -66.5px) calc(50% + -77.1px),calc(50% + -50.5px) calc(50% + -86.9px),calc(50% + -33.1px) calc(50% + -94.1px),calc(50% + -14.8px) calc(50% + -98.5px),calc(50% + 4.0px) calc(50% + -100.0px))}56.25%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -113.7px) calc(50% + -3.5px),calc(50% + -106.8px) calc(50% + -26.2px),calc(50% + -95.6px) calc(50% + -47.0px),calc(50% + -80.5px) calc(50% + -65.2px),calc(50% + -62.1px) calc(50% + -80.1px),calc(50% + -41.2px) calc(50% + -91.2px),calc(50% + -18.5px) calc(50% + -97.9px),calc(50% + 5.0px) calc(50% + -100.0px),calc(50% + 28.5px) calc(50% + -97.5px),calc(50% + 51.1px) calc(50% + -90.4px))}62.50%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -112.9px) calc(50% + -7.1px),calc(50% + -103.8px) calc(50% + -32.8px),calc(50% + -89.1px) calc(50% + -55.7px),calc(50% + -69.6px) calc(50% + -74.8px),calc(50% + -46.3px) calc(50% + -89.0px),calc(50% + -20.4px) calc(50% + -97.5px),calc(50% + 6.8px) calc(50% + -100.0px),calc(50% + 33.8px) calc(50% + -96.2px),calc(50% + 59.3px) calc(50% + -86.5px),calc(50% + 81.9px) calc(50% + -71.3px))}68.75%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -112.3px) calc(50% + -9.6px),calc(50% + -101.4px) calc(50% + -37.4px),calc(50% + -83.9px) calc(50% + -61.6px),calc(50% + -61.1px) calc(50% + -80.8px),calc(50% + -34.2px) calc(50% + -93.8px),calc(50% + -4.9px) calc(50% + -99.7px),calc(50% + 24.9px) calc(50% + -98.2px),calc(50% + 53.4px) calc(50% + -89.3px),calc(50% + 78.9px) calc(50% + -73.8px),calc(50% + 99.7px) calc(50% + -52.4px))}75.00%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -111.8px) calc(50% + -11.3px),calc(50% + -99.7px) calc(50% + -40.5px),calc(50% + -80.3px) calc(50% + -65.4px),calc(50% + -55.1px) calc(50% + -84.4px),calc(50% + -25.8px) calc(50% + -96.2px),calc(50% + 5.6px) calc(50% + -100.0px),calc(50% + 36.8px) calc(50% + -95.4px),calc(50% + 65.8px) calc(50% + -82.9px),calc(50% + 90.5px) calc(50% + -63.2px),calc(50% + 109.2px) calc(50% + -37.7px))}81.25%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -111.6px) calc(50% + -12.3px),calc(50% + -98.6px) calc(50% + -42.3px),calc(50% + -78.0px) calc(50% + -67.6px),calc(50% + -51.4px) calc(50% + -86.5px),calc(50% + -20.6px) calc(50% + -97.4px),calc(50% + 11.9px) calc(50% + -99.7px),calc(50% + 43.9px) calc(50% + -93.2px),calc(50% + 72.9px) calc(50% + -78.2px),calc(50% + 96.8px) calc(50% + -56.0px),calc(50% + 113.9px) calc(50% + -28.2px))}87.50%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -111.4px) calc(50% + -12.9px),calc(50% + -98.0px) calc(50% + -43.2px),calc(50% + -76.8px) calc(50% + -68.7px),calc(50% + -49.4px) calc(50% + -87.5px),calc(50% + -18.0px) calc(50% + -98.0px),calc(50% + 15.2px) calc(50% + -99.5px),calc(50% + 47.5px) calc(50% + -91.9px),calc(50% + 76.4px) calc(50% + -75.7px),calc(50% + 99.9px) calc(50% + -52.2px),calc(50% + 116.0px) calc(50% + -23.2px))}93.75%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -111.4px) calc(50% + -13.0px),calc(50% + -97.8px) calc(50% + -43.5px),calc(50% + -76.4px) calc(50% + -69.1px),calc(50% + -48.7px) calc(50% + -87.8px),calc(50% + -17.0px) calc(50% + -98.2px),calc(50% + 16.4px) calc(50% + -99.4px),calc(50% + 48.8px) calc(50% + -91.3px),calc(50% + 77.7px) calc(50% + -74.7px),calc(50% + 100.9px) calc(50% + -50.7px),calc(50% + 116.7px) calc(50% + -21.3px))}100.00%{clip-path:polygon(calc(50% + 4px) calc(50% + 20px),calc(50% + -116.0px) calc(50% + 20.0px),calc(50% + -110.1px) calc(50% + -17.1px),calc(50% + -93.1px) calc(50% + -50.5px),calc(50% + -66.5px) calc(50% + -77.1px),calc(50% + -33.1px) calc(50% + -94.1px),calc(50% + 4.0px) calc(50% + -100.0px),calc(50% + 41.1px) calc(50% + -94.1px),calc(50% + 74.5px) calc(50% + -77.1px),calc(50% + 101.1px) calc(50% + -50.5px),calc(50% + 118.1px) calc(50% + -17.1px),calc(50% + 124.0px) calc(50% + 20.0px))}}
-.htag .hwb:before{animation:hwipe2 1s linear .5s both!important}
-@keyframes hwipe2{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}0.01%{transform:rotate(-70.0deg)}6.25%{transform:rotate(-69.9deg)}12.50%{transform:rotate(-68.9deg)}18.75%{transform:rotate(-66.3deg)}25.00%{transform:rotate(-61.2deg)}31.25%{transform:rotate(-52.9deg)}37.50%{transform:rotate(-40.5deg)}43.75%{transform:rotate(-23.1deg)}50.01%{transform:rotate(0.0deg)}56.25%{transform:rotate(23.1deg)}62.50%{transform:rotate(40.5deg)}68.75%{transform:rotate(52.9deg)}75.00%{transform:rotate(61.2deg)}81.25%{transform:rotate(66.3deg)}87.50%{transform:rotate(68.9deg)}93.75%{transform:rotate(69.9deg)}100.01%{transform:rotate(70.0deg)}}
-html.v-arrive .htag .hs{animation:none!important;clip-path:none}
-html.v-arrive .htag .hb{display:none}
-html.v-arrive .htag .hwb:before{animation:none!important;opacity:0}
-@media (prefers-reduced-motion:reduce){.htag .hs{animation:none!important;clip-path:none}.htag .hb{display:none}.htag .hwb:before{animation:none!important;opacity:0}}
-
-#vwipe .vw-arm.vw-real{width:44px;margin-left:-22px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 1000' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23121413'/%3E%3Cstop offset='.42' stop-color='%235a615c'/%3E%3Cstop offset='.58' stop-color='%231c1f1d'/%3E%3Cstop offset='1' stop-color='%23080909'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23030404'/%3E%3Cstop offset='.3' stop-color='%232e3330'/%3E%3Cstop offset='.47' stop-color='%237a817c'/%3E%3Cstop offset='.6' stop-color='%231a1c1b'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 1000 L27 1000 L23.5 345 L16.5 345 Z' fill='url%28%23a%29' stroke='rgba%28230,235,232,.35%29' stroke-width='.9'/%3E%3Crect x='13.5' y='860' width='13' height='60' rx='3' fill='%230e100f' stroke='rgba%28230,235,232,.25%29' stroke-width='.8'/%3E%3Cpath d='M15 28 C5 120 3 300 5 470 C5 560 10 622 15 654 L25 654 C30 622 35 560 35 470 C37 300 35 120 25 28 Z' fill='url%28%23b%29' stroke='rgba%28235,240,237,.42%29' stroke-width='1'/%3E%3Cpath d='M33.4 44 L34.2 640' stroke='%23000' stroke-width='3.4'/%3E%3Crect x='13.5' y='20' width='13' height='15' rx='4' fill='%230c0d0d' stroke='rgba%28230,235,232,.3%29' stroke-width='.8'/%3E%3Crect x='13.5' y='645' width='13' height='15' rx='4' fill='%230c0d0d' stroke='rgba%28230,235,232,.3%29' stroke-width='.8'/%3E%3Crect x='10' y='298' width='20' height='60' rx='5' fill='%23141615' stroke='rgba%28230,235,232,.35%29' stroke-width='.9'/%3E%3Crect x='11' y='322' width='18' height='4' fill='%23D9A843'/%3E%3C/svg%3E");filter:drop-shadow(6px 0 12px rgba(0,0,0,.45)) drop-shadow(0 0 1.5px rgba(255,255,255,.35))}
-.htag .hwb:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 1000' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23121413'/%3E%3Cstop offset='.42' stop-color='%235a615c'/%3E%3Cstop offset='.58' stop-color='%231c1f1d'/%3E%3Cstop offset='1' stop-color='%23080909'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23030404'/%3E%3Cstop offset='.3' stop-color='%232e3330'/%3E%3Cstop offset='.47' stop-color='%237a817c'/%3E%3Cstop offset='.6' stop-color='%231a1c1b'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 1000 L27 1000 L23.5 345 L16.5 345 Z' fill='url%28%23a%29' stroke='rgba%28230,235,232,.35%29' stroke-width='.9'/%3E%3Crect x='13.5' y='860' width='13' height='60' rx='3' fill='%230e100f' stroke='rgba%28230,235,232,.25%29' stroke-width='.8'/%3E%3Cpath d='M15 28 C5 120 3 300 5 470 C5 560 10 622 15 654 L25 654 C30 622 35 560 35 470 C37 300 35 120 25 28 Z' fill='url%28%23b%29' stroke='rgba%28235,240,237,.42%29' stroke-width='1'/%3E%3Cpath d='M33.4 44 L34.2 640' stroke='%23000' stroke-width='3.4'/%3E%3Crect x='13.5' y='20' width='13' height='15' rx='4' fill='%230c0d0d' stroke='rgba%28230,235,232,.3%29' stroke-width='.8'/%3E%3Crect x='13.5' y='645' width='13' height='15' rx='4' fill='%230c0d0d' stroke='rgba%28230,235,232,.3%29' stroke-width='.8'/%3E%3Crect x='10' y='298' width='20' height='60' rx='5' fill='%23141615' stroke='rgba%28230,235,232,.35%29' stroke-width='.9'/%3E%3Crect x='11' y='322' width='18' height='4' fill='%23D9A843'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.htag .hs{animation:none!important;clip-path:none}}
 /* page transition: old page fogs (dirty glass), new page wiped in sharp */
-#vwipe .vw-spark{position:absolute;right:14%;top:9%;font-style:normal;font-size:26px;color:#F2C766;text-shadow:0 0 14px rgba(255,214,120,.95),0 0 3px #fff;opacity:0;animation:vspark .7s ease .5s both}
-@keyframes vspark{0%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1.3) rotate(45deg)}100%{opacity:0;transform:scale(.9) rotate(90deg)}}
 #blades .sizes img{width:100%;max-width:96px;height:auto;aspect-ratio:1/1;object-fit:contain;margin:2px 0 2px;border-radius:10px;background:#fff}
 #blades .sizes a{padding-top:8px}
 /* ===== v19 universal "fogged glass -> wiped clean" arrival (works in every browser) ===== */
-html.v-arrive::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;
- -webkit-backdrop-filter:blur(7px) saturate(.75) brightness(1.04);backdrop-filter:blur(7px) saturate(.75) brightness(1.04);
- background-color:rgba(236,238,236,.28);
- background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.55) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.45) 0 1.1px,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.35) 0 2.4px,rgba(255,255,255,0) 3.4px);
- background-size:37px 41px,23px 29px,61px 67px;
- clip-path:var(--fog,inset(0));animation:vfogsafe .4s ease 1.6s forwards}
-@keyframes vfogsafe{to{opacity:0}}
-#vwipe .vw-arm.vw-real{will-change:transform}
-@media (prefers-reduced-motion:reduce){html.v-arrive::after{display:none}}
 /* ===== first-visit intro: rainy night windshield -> wiper reveals the site ===== */
-html.v-first::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;
- -webkit-backdrop-filter:blur(9px) saturate(.6) brightness(.62);backdrop-filter:blur(9px) saturate(.6) brightness(.62);
- background-color:rgba(8,12,10,.42);
- background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.16) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 1.1px,rgba(255,255,255,0) 1.9px);
- background-size:37px 41px,23px 29px;clip-path:var(--fog,inset(0));animation:vfogsafe .4s ease 4.6s forwards}
-#vintro{position:fixed;inset:0;z-index:9992;clip-path:var(--fog,inset(0));cursor:pointer;-webkit-tap-highlight-color:transparent}
-#vintro canvas{position:absolute;inset:0}
-#vintro .vi-card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;animation:vicard 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
-#vintro .vi-card img{width:min(64vw,300px);height:auto;background:rgba(255,255,255,.94);border-radius:18px;padding:14px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(232,190,92,.5)}
-#vintro .vi-card p{margin:0;font:800 12.5px/1 Montserrat,Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#F2C766;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-@keyframes vicard{0%{opacity:0;filter:blur(12px);transform:translate(-50%,-46%) scale(.94)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
-#vintro .vi-skip{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 14px;font:600 12px Inter,sans-serif;letter-spacing:.04em;backdrop-filter:blur(4px)}
-html.v-first header .logo img,html.v-first .htag *{animation:none!important}
-@media (prefers-reduced-motion:reduce){html.v-first::after,#vintro{display:none}}
-#vintro .vi-card p{white-space:nowrap;letter-spacing:.2em;font-size:11.5px;text-align:center}
 /* ===== v20 smooth sweep: fog = rotating half-plane (compositor transform), no per-frame clip-path ===== */
-html.v-fogjs::after{display:none!important}
-#vintro{display:none!important}
-#vfog{position:fixed;z-index:9990;overflow:hidden;will-change:transform;pointer-events:auto;
- -webkit-backdrop-filter:blur(7px) saturate(.75) brightness(1.04);backdrop-filter:blur(7px) saturate(.75) brightness(1.04);
- background-color:rgba(236,238,236,.28);
- background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.55) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.45) 0 1.1px,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.35) 0 2.4px,rgba(255,255,255,0) 3.4px);
- background-size:37px 41px,23px 29px,61px 67px}
-#vfog.vfog-night{-webkit-backdrop-filter:blur(9px) saturate(.6) brightness(.62);backdrop-filter:blur(9px) saturate(.6) brightness(.62);background-color:rgba(8,12,10,.42);
- background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.16) 0 1.6px,rgba(255,255,255,0) 2.4px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 1.1px,rgba(255,255,255,0) 1.9px);background-size:37px 41px,23px 29px;cursor:pointer}
-#vfog .vfog-in{position:absolute;will-change:transform}
-#vfog .vi-wrap,#vfog .vi-wrap canvas{position:absolute;inset:0}
-#vfog .vi-card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;animation:vicard 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
-#vfog .vi-card img{width:min(64vw,300px);height:auto;background:rgba(255,255,255,.94);border-radius:18px;padding:14px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(232,190,92,.5)}
-#vfog .vi-card p{margin:0;font:800 11.5px/1 Montserrat,Inter,sans-serif;letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;color:#F2C766;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.vi-skip{position:fixed;z-index:10000;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 14px;font:600 12px Inter,sans-serif;letter-spacing:.04em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#vwipe .vw-arm.vw-real{transition:none}
 /* ===== v21 perf: no live blur by default (frosted milky glass); light blur only on strong devices ===== */
-html.v-arrive::after,#vfog{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(240,241,238,.86)!important}
-html.v-first::after,#vfog.vfog-night{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(10,13,12,.86)!important}
-html.v-hq.v-arrive::after,html.v-hq #vfog{-webkit-backdrop-filter:blur(4px) saturate(.8)!important;backdrop-filter:blur(4px) saturate(.8)!important;background-color:rgba(238,240,237,.55)!important}
-html.v-hq.v-first::after,html.v-hq #vfog.vfog-night{-webkit-backdrop-filter:blur(4px) brightness(.6)!important;backdrop-filter:blur(4px) brightness(.6)!important;background-color:rgba(8,12,10,.6)!important}
-#vwipe .vw-arm.vw-real{filter:none!important}
-#vwipe .vw-arm.vw-real:after{content:"";position:absolute;inset:0;box-shadow:none}
 /* ===== VROQO Assistant (chat) ===== */
 .fab{display:none!important}
 .cfab{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:7px;height:50px;padding:0 18px 0 14px;border:0;border-radius:26px;background:linear-gradient(135deg,#232A27,#0B0D0C);color:#F2C766;font:700 14px Inter,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.32),0 0 0 1px rgba(232,190,92,.45);cursor:pointer;transition:transform .2s,opacity .2s}
@@ -773,17 +645,8 @@ html.chat-open .buybar{transform:translateY(120%)}
 .cbtn{border-color:#CFE3D8}
 .cin{border-top-color:#DDEBE3}
 /* intro +10% */
-#vfog .vi-card{animation-duration:1.21s}
 html.v-intro header .logo img{animation-duration:.77s}
 /* page transition: lighter drizzle mist + wet sheen trailing the blade */
-#vfog.vfog-lite{background-color:rgba(242,243,240,.72)!important;
- background-image:radial-gradient(circle at 30% 35%,rgba(255,255,255,.9) 0 1.3px,rgba(255,255,255,0) 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.75) 0 .9px,rgba(255,255,255,0) 1.6px),radial-gradient(circle at 50% 50%,rgba(180,195,190,.35) 0 2px,rgba(180,195,190,0) 3px);
- background-size:31px 37px,19px 23px,53px 59px}
-html.v-hq #vfog.vfog-lite{background-color:rgba(242,243,240,.42)!important}
-html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
-#vwipe .vw-sheen{position:absolute;top:0;bottom:0;right:100%;width:min(46vw,190px);pointer-events:none;
- background:linear-gradient(to left,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 18%,rgba(255,255,255,.06) 55%,rgba(255,255,255,0) 100%);
- -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 70%,transparent 100%)}
 /* left/right side-by-side sizes */
 .spec tr.lr td{padding:0;background:none}
 .lrg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -918,7 +781,6 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 /* wiper-wipe animations removed (page change, first-visit intro, header tagline): tagline is static */
 .htag .hs{animation:none!important;clip-path:none!important}
 .htag .hsp{animation:none!important;opacity:.85;transform:rotate(90deg)}
-
 /* page change: see vgo() in finder.js. The browser's own transition only does a short soft fade */
 header{view-transition-name:vhdr}
 .gtrack>.wsw:first-child,.gtrack>img:first-child{view-transition-name:carphoto}
@@ -984,3 +846,28 @@ html.v-intro header .logo img{animation:vlogofade .45s ease-out both!important}
 .bmc[href$="#mahindra"] .blg svg{transform:scale(1.4)}
 .bmc[href$="#kia"] .blg svg,.bmc[href$="#jeep"] .blg svg{transform:scale(1.15)}
 .bmq-sec .sechead{gap:14px}.bmq-sec .sechead a{flex:none;white-space:nowrap}
+
+/* one soft motion curve everywhere */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.bmc,.psearch,.chg,.recent a,.sel,.pcard,.gthumbs button,.yourcar button{transition:transform .28s var(--ease),border-color .28s var(--ease),background-color .28s var(--ease),box-shadow .28s var(--ease),opacity .28s var(--ease)}
+.psearch:active,.chg:active,.recent a:active,.bmc:active{transform:scale(.975)}
+.buybar{transition:transform .44s var(--ease)}
+.sheet{transition-timing-function:var(--ease)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* popular cars: moving strip like the brands */
+.pmq{overflow:hidden;padding:4px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.pmq-t{display:flex;gap:14px;width:max-content;padding:4px 0}
+.pmq .pcard{flex:0 0 auto;width:212px}
+@media(min-width:880px){.pmq .pcard{width:236px}}
+.bmq.js,.pmq.js{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.bmq.js:active,.pmq.js:active{cursor:grabbing}
+.bmq.js .bmq-t{animation:none}
+.bmq-t,.pmq-t{will-change:transform}
+@media(prefers-reduced-motion:reduce){.pmq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.pmq .pcard[aria-hidden]{display:none}}
+section.pmq-sec{padding-bottom:4px}
+section.bmq-sec{padding-bottom:4px}
+.pmq-sec .sechead,.bmq-sec .sechead{margin-bottom:10px}
+.pmq .pcard,.bmq .bmc{contain:layout paint style}
+.pmq .pcard{box-shadow:none;border:1px solid #ECE8DC}
