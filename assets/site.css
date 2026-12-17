@@ -791,7 +791,18 @@ html.v-go body>header,html.v-go main .gtrack>*{view-transition-name:none!importa
 ::view-transition-old(*){animation:none;mix-blend-mode:normal}
 ::view-transition-new(*){animation:vpi .22s ease-out both;mix-blend-mode:normal}
 ::view-transition-new(carphoto),::view-transition-new(vhdr){animation:none}
-::view-transition-old(carphoto),::view-transition-old(vhdr){display:none}
+::view-transition-old(carphoto),::view-transition-old(vhdr){opacity:0}
+::view-transition-old(carphoto):only-child,::view-transition-old(vhdr):only-child{opacity:1;animation:vpo .2s ease-out both}
+/* every page change except our own hand-over: old page leaves first, then the new one comes in (no overlapping text) */
+html:not(.v-arr)::view-transition-group(carphoto){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+html:not(.v-arr)::view-transition-old(carphoto){opacity:1;animation:none}
+html:not(.v-arr)::view-transition-old(carphoto):only-child{animation:vpo .2s ease-out both}
+html:not(.v-arr)::view-transition-new(carphoto){animation:vpi .18s ease-in-out .2s both}
+html:not(.v-arr)::view-transition-old(root){animation:vpo .13s ease-out both}
+html:not(.v-arr)::view-transition-new(root){animation:vpi .26s ease-out .1s both}
+html::view-transition{background:var(--bg)}
+html.v-arr::view-transition{background:none}
+@keyframes vpo{to{opacity:0}}
 @keyframes vpi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 #vgo{position:fixed;inset:0;z-index:9000;overflow:hidden;background:var(--bg);contain:layout paint;will-change:opacity}
@@ -885,3 +896,7 @@ html.v-intro .htag .hwb:before{content:"";position:absolute;left:50%;bottom:-18p
 html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 @keyframes hwipe2{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0;transform:rotate(70.0deg)}0.01%{transform:rotate(-70.0deg)}6.25%{transform:rotate(-69.9deg)}12.50%{transform:rotate(-68.9deg)}18.75%{transform:rotate(-66.3deg)}25.00%{transform:rotate(-61.2deg)}31.25%{transform:rotate(-52.9deg)}37.50%{transform:rotate(-40.5deg)}43.75%{transform:rotate(-23.1deg)}50.01%{transform:rotate(0.0deg)}56.25%{transform:rotate(23.1deg)}62.50%{transform:rotate(40.5deg)}68.75%{transform:rotate(52.9deg)}75.00%{transform:rotate(61.2deg)}81.25%{transform:rotate(66.3deg)}87.50%{transform:rotate(68.9deg)}93.75%{transform:rotate(69.9deg)}100.01%{transform:rotate(70.0deg)}}
 @media (prefers-reduced-motion:reduce){.htag .hb,.htag .hwb{display:none!important}}
+/* the header copy used during a page change is always the finished, still version */
+#vgo .htag .hb,#vgo .htag .hwb{display:none!important}
+#vgo .htag .hs{animation:none!important;clip-path:none!important;opacity:1!important}
+#vgo .htag .hsp{animation:none!important;opacity:.85!important;transform:rotate(90deg)!important}

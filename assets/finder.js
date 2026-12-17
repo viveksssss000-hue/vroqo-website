@@ -39,13 +39,14 @@ window.vgo=function(url,label,src){try{sessionStorage.setItem('vwarp','1')}catch
  var wait=function(ms){return new Promise(function(z){setTimeout(z,ms)})};
  var landed=wait(T+30).then(function(){if(fly){ph.style.visibility='';requestAnimationFrame(function(){requestAnimationFrame(function(){fly&&fly.remove()})})}});
  landed.then(function(){return Promise.race([Promise.all([page,sharp]).then(function(){return Promise.all(run.map(function(a){return a.finished}))}),wait(1100)])}).then(function(){return wait(40)}).then(function(){location.href=url});
- window.__vgoClear=function(){window.__vgo=0;R.classList.remove('v-go','open');o.remove();fly&&fly.remove();if(src)src.style.visibility='';run.forEach(function(a){try{a.cancel()}catch(e){}});var cf=D.querySelector('.cfab');if(cf)cf.style.transition=''};
+ window.__vgoClear=function(){window.__vgo=0;R.classList.remove('v-go','open');o.remove();fly&&fly.remove();if(src){src.style.visibility='';if(!D.querySelector('main .gtrack')&&ok(src)){var b=src.closest('.wsw')||src;b.style.viewTransitionName='carphoto';setTimeout(function(){b.style.viewTransitionName=''},700)}}run.forEach(function(a){try{a.cancel()}catch(e){}});var cf=D.querySelector('.cfab');if(cf)cf.style.transition=''};
  setTimeout(function(){if(window.__vgo&&D.visibilityState==='visible')window.__vgoClear()},12000)};
 window.addEventListener('pageshow',function(e){if(e.persisted&&window.__vgoClear)window.__vgoClear()});
 /* company chosen -> quietly fetch that company's tiny photos, so the next tap is instant */
 window.vwarm=function(b){if(b)['02-clear-view','03-all-weather','04-easy-install','05-why-vroqo'].forEach(function(n){new Image().src='/assets/t/vroqo-wiper-'+n+'.jpg'});(window.CARS||[]).forEach(function(c){if(c.b===b&&c.img){var i=new Image();i.src=c.img.replace('/assets/m/cars/','/assets/t/cars/')}})};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/'||h.indexOf('#')===0)return;try{sessionStorage.setItem('vwarp','1')}catch(x){}},true);
 try{window.__arr=!!sessionStorage.getItem('vwarp');sessionStorage.removeItem('vwarp')}catch(e){}
+setTimeout(function(){document.documentElement.classList.remove('v-arr')},900);
 (function(){
 var CARS=window.CARS||[],MM={"12":300,"14":350,"16":400,"17":425,"18":450,"19":475,"20":500,"21":525,"22":550,"24":600,"26":650};
 var root=document.documentElement,body=document.body,curBrand=null;
@@ -104,7 +105,8 @@ function fill(b){sm.innerHTML='<option value="">Select</option>'+CARS.filter(fun
 sb.onchange=function(){fill(sb.value);vwarm(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 go.onclick=function(){if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
-sb.value='';fill('');try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='<a href="'+c.url+'">'+(c.img?'<span class="bmi'+(c.plain?' pl':'')+'"><img src="'+c.img+'" width="1600" height="1600" alt=""></span>':'')+'<span class="rvt"><small>Recently viewed</small><b>'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m.replace(/&/g,'&amp;')+'</b></span><i aria-hidden="true">&rsaquo;</i></a>';rv.style.display='block'}}catch(e){}
+function fresh(){sb.value='';fill('');['z-d','z-p'].forEach(function(k){var z=document.getElementById(k);if(z&&z.value){z.value='';z.onchange&&k==='z-d'&&z.onchange()}});if(document.activeElement&&document.activeElement.tagName==='SELECT')document.activeElement.blur();try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='<a href="'+c.url+'">'+(c.img?'<span class="bmi'+(c.plain?' pl':'')+'"><img src="'+c.img+'" width="1600" height="1600" alt=""></span>':'')+'<span class="rvt"><small>Recently viewed</small><b>'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m.replace(/&/g,'&amp;')+'</b></span><i aria-hidden="true">&rsaquo;</i></a>';rv.style.display='block'}}catch(e){}}
+fresh();window.addEventListener('pageshow',function(e){if(!e.persisted)return;var pk=document.querySelector('.pick'),h=pk.offsetHeight,above=pk.getBoundingClientRect().bottom<0;fresh();if(above&&pk.offsetHeight!==h)scrollBy({top:pk.offsetHeight-h,behavior:'instant'})});
 })();
 (function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main section, .ticons, .lcard');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('rv');io.observe(el)})})();
 
