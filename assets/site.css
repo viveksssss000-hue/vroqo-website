@@ -916,10 +916,11 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .bmq:hover .bmq-t,.bmq:focus-within .bmq-t{animation-play-state:paused}
 .bmc{flex:0 0 auto;width:168px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px 14px;text-align:center;transition:border-color .2s,transform .2s}
 .bmc:hover{border-color:var(--em);transform:translateY(-2px)}
-.bmi{display:block;width:96px;height:72px;margin:0 auto 10px;border-radius:12px;overflow:hidden;background:var(--bg)}
-.bmi{background:#fff}.bmi img{width:100%;height:100%;object-fit:cover;transform:scale(2.3);transform-origin:76% 97%}
+.bmi{display:block;position:relative;width:100%;aspect-ratio:2/1;margin:0 auto 10px;overflow:hidden;background:#fff}
+.bmi img{position:absolute;width:142.86%;max-width:none;height:auto;left:-42.86%;top:-178.6%}
+.bmi:after{content:"";position:absolute;inset:-2px 0 0 -2px;background:#fff;clip-path:polygon(0 0,34% 0,0 42%)}
 .bmc b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
 .bmc span:last-child{font-size:12.5px;color:var(--muted)}
 @keyframes bmq{to{transform:translateX(calc(-50% - 7px))}}
-@media(min-width:880px){.bmc{width:200px;padding:20px 14px 16px}.bmi{width:120px;height:88px}}
+@media(min-width:880px){.bmc{width:200px;padding:20px 14px 16px}}
 @media(prefers-reduced-motion:reduce){.bmq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.bmq-t{animation:none}.bmc[aria-hidden]{display:none}}
