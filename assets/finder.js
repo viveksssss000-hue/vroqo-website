@@ -43,7 +43,7 @@ window.vgo=function(url,label,src){try{sessionStorage.setItem('vwarp','1')}catch
  setTimeout(function(){if(window.__vgo&&D.visibilityState==='visible')window.__vgoClear()},12000)};
 window.addEventListener('pageshow',function(e){if(e.persisted&&window.__vgoClear)window.__vgoClear()});
 /* company chosen -> quietly fetch that company's tiny photos, so the next tap is instant */
-window.vwarm=function(b){if(b)['02-clear-view','03-all-weather','04-easy-install','05-why-vroqo'].forEach(function(n){new Image().src='/assets/t/vroqo-wiper-'+n+'.jpg'});(window.CARS||[]).forEach(function(c){if(c.b===b&&c.img){var i=new Image();i.src=c.img.replace('/assets/m/cars/','/assets/t/cars/')}})};
+window.vwarm=function(b){if(b)['02-clear-view','03-all-weather-2','04-easy-install','05-why-vroqo'].forEach(function(n){new Image().src='/assets/t/vroqo-wiper-'+n+'.jpg'});(window.CARS||[]).forEach(function(c){if(c.b===b&&c.img){var i=new Image();i.src=c.img.replace('/assets/m/cars/','/assets/t/cars/')}})};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/'||h.indexOf('#')===0)return;try{sessionStorage.setItem('vwarp','1')}catch(x){}},true);
 try{window.__arr=!!sessionStorage.getItem('vwarp');sessionStorage.removeItem('vwarp')}catch(e){}
 setTimeout(function(){document.documentElement.classList.remove('v-arr')},900);
