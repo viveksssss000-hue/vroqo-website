@@ -871,3 +871,6 @@ section.bmq-sec{padding-bottom:4px}
 .pmq-sec .sechead,.bmq-sec .sechead{margin-bottom:10px}
 .pmq .pcard,.bmq .bmc{contain:layout paint style}
 .pmq .pcard{box-shadow:none;border:1px solid #ECE8DC}
+.bmi.pl img{width:100%;left:0;top:-50%}.bmi.pl:after{display:none}
+.pcr{font-size:11.5px;color:#6B746F;margin:10px 2px 0}.pcr a{color:inherit;text-decoration:underline}
+.policy p a{color:var(--em);text-decoration:underline}
