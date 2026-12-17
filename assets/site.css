@@ -966,3 +966,13 @@ html.v-intro header .logo img{animation:vlogofade .45s ease-out both!important}
 .selrow .sel.lb:focus-within{border-color:#0A7A4E}
 .selrow .sel.lb:after{top:64%}
 @media(max-width:400px){.selrow .sel.lb{padding:0 7px;gap:7px}.selrow .sel.lb>span{flex:0 0 20px;width:20px;height:20px;font-size:11px}.selrow .sel.lb.done>span{font-size:0}.sel.lb>small{left:34px}.selrow .sel.lb select{padding-right:3px;font-weight:600;letter-spacing:-.025em}.selrow .sel.lb:after{right:10px;top:28%}}
+/* brand logos in the moving strip */
+.blg{display:flex;align-items:center;justify-content:center;width:84px;height:84px;margin:2px auto 12px;border-radius:50%;background:#fff;border:1px solid #E6E2D6;box-shadow:0 2px 8px rgba(15,26,21,.05)}
+.blg svg{width:46px;height:46px}
+.bmc{background:#FBFAF6}
+.bmq{padding-bottom:12px}
+.bnote{max-width:1100px;margin:0 auto 8px;padding:0 16px;font-size:11.5px;line-height:1.45;color:#6B746F;text-align:center}
+@media(min-width:880px){.blg{width:92px;height:92px}.blg svg{width:52px;height:52px}}
+.bmc[href$="#mahindra"] .blg svg{transform:scale(1.4)}
+.bmc[href$="#kia"] .blg svg,.bmc[href$="#jeep"] .blg svg{transform:scale(1.15)}
+.bmq-sec .sechead{gap:14px}.bmq-sec .sechead a{flex:none;white-space:nowrap}
