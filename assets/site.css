@@ -933,3 +933,12 @@ header{view-transition-name:vhdr}
 /* landing: logo just fades in */
 html.v-intro header .logo img{animation:vlogofade .45s ease-out both!important}
 @keyframes vlogofade{from{opacity:0}}
+/* wrong car? change: beside the fit badge + above the sizes */
+.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.lrow .lsub{margin:0}
+.chg{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:999px;background:#fff;border:1.5px solid #1A1F1D;color:#1A1F1D;font-family:inherit;font-weight:700;font-size:13px;line-height:1;cursor:pointer}
+.chg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yourcar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 10px;margin-bottom:10px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.yourcar b{color:var(--ink);font-size:15px;margin-left:4px}
+.yourcar button{flex:none;background:none;border:0;padding:10px 2px 10px 12px;color:var(--em);font-family:inherit;font-weight:700;font-size:14px;line-height:1;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:400px){.lrow{gap:6px}.lrow .lsub{font-size:12.5px;padding:6px 8px;gap:4px}.chg{font-size:12.5px;padding:6px 8px;gap:4px}}
