@@ -909,3 +909,17 @@ html.v-arrive::after{background-color:rgba(242,243,240,.72)!important}
 .wsw>img{display:block;width:100%}
 .wsm{position:absolute;left:var(--wx);top:var(--wy);transform:translate(-50%,-50%) rotate(-4deg) skewX(-10deg);font:600 2.1cqw/1 Montserrat,Inter,sans-serif;letter-spacing:.34em;padding-left:.34em;color:rgba(255,255,255,.5);text-shadow:0 0 1px rgba(0,0,0,.18);pointer-events:none;font-style:normal;white-space:nowrap}
 .gtrack>.wsw>img{aspect-ratio:1/1;object-fit:contain;background:#fff}
+/* brand marquee (Shop by car) */
+.bmq-sec{padding-bottom:6px}
+.bmq{overflow:hidden;padding:6px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.bmq-t{display:flex;gap:14px;width:max-content;animation:bmq 48s linear infinite}
+.bmq:hover .bmq-t,.bmq:focus-within .bmq-t{animation-play-state:paused}
+.bmc{flex:0 0 auto;width:168px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px 14px;text-align:center;transition:border-color .2s,transform .2s}
+.bmc:hover{border-color:var(--em);transform:translateY(-2px)}
+.bmi{display:block;width:96px;height:72px;margin:0 auto 10px;border-radius:12px;overflow:hidden;background:var(--bg)}
+.bmi{background:#fff}.bmi img{width:100%;height:100%;object-fit:cover;transform:scale(2.3);transform-origin:76% 97%}
+.bmc b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.bmc span:last-child{font-size:12.5px;color:var(--muted)}
+@keyframes bmq{to{transform:translateX(calc(-50% - 7px))}}
+@media(min-width:880px){.bmc{width:200px;padding:20px 14px 16px}.bmi{width:120px;height:88px}}
+@media(prefers-reduced-motion:reduce){.bmq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.bmq-t{animation:none}.bmc[aria-hidden]{display:none}}
