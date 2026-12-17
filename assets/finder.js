@@ -102,7 +102,14 @@ if(window.VROQO_MODE==='car'&&bar&&bar.querySelector('a').getAttribute('href')!=
 var CARS=window.CARS||[],sb=document.getElementById('s-brand'),sm=document.getElementById('s-model'),go=document.getElementById('s-go');
 if(!sb)return;
 function fill(b){sm.innerHTML='<option value="">Select</option>'+CARS.filter(function(c){return c.b===b}).map(function(c){return '<option value="'+c.url+'">'+c.m.replace(/&/g,'&amp;')+'</option>'}).join('');sm.disabled=!b;go.disabled=true}
-sb.onchange=function(){fill(sb.value);vwarm(sb.value);if(sb.value)setTimeout(function(){try{sm.focus();if(sm.showPicker)sm.showPicker()}catch(e){}},50)};
+/* company chosen -> glide to the top first, so the photo that turns into their car is in view, then open the model list */
+function toTop(done){var sy=Math.round(scrollY),need=sm.getBoundingClientRect().bottom+sy+24-innerHeight,to=Math.max(0,Math.ceil(need));
+ var ph=[].filter.call(document.querySelectorAll('.heroimg img,.hprod img'),function(x){return x.offsetWidth}).sort(function(p,q){return q.offsetWidth-p.offsetWidth})[0];
+ if(sy<=to+4||!ph)return done();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,to);return done()}
+ var t0=0,T=Math.min(520,300+(sy-to)*.5),stop=false,off=function(){stop=true};addEventListener('wheel',off,{passive:true,once:true});addEventListener('touchmove',off,{passive:true,once:true});
+ requestAnimationFrame(function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);if(!stop)scrollTo({top:sy+(to-sy)*e,behavior:'instant'});if(k<1&&!stop)requestAnimationFrame(f);else{removeEventListener('wheel',off);removeEventListener('touchmove',off);done()}})}
+sb.onchange=function(){fill(sb.value);vwarm(sb.value);if(!sb.value)return;setTimeout(function(){toTop(function(){setTimeout(function(){try{sm.focus({preventScroll:true});if(sm.showPicker)sm.showPicker()}catch(e){}},40)})},30)};
 sm.onchange=function(){go.disabled=!sm.value;if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 go.onclick=function(){if(sm.value)vgo(sm.value,sm.options[sm.selectedIndex].text)};
 function fresh(){sb.value='';fill('');['z-d','z-p'].forEach(function(k){var z=document.getElementById(k);if(z&&z.value){z.value='';z.onchange&&k==='z-d'&&z.onchange()}});if(document.activeElement&&document.activeElement.tagName==='SELECT')document.activeElement.blur();try{var u=localStorage.getItem('vroqo_car');var c=CARS.filter(function(x){return x.url===u})[0];var rv=document.getElementById('recent');if(c&&rv){rv.innerHTML='<a href="'+c.url+'">'+(c.img?'<span class="bmi'+(c.plain?' pl':'')+'"><img src="'+c.img+'" width="1600" height="1600" alt=""></span>':'')+'<span class="rvt"><small>Recently viewed</small><b>'+c.b.replace('Maruti Suzuki','Maruti')+' '+c.m.replace(/&/g,'&amp;')+'</b></span><i aria-hidden="true">&rsaquo;</i></a>';rv.style.display='block'}}catch(e){}}
