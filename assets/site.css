@@ -922,3 +922,17 @@ html.open .cfab{opacity:0!important;pointer-events:none!important;visibility:hid
 .mfit .mft p{font-size:clamp(14px,1.8vw,18px);color:#E3DCCD;font-weight:600}
 @media(min-width:880px){.steps.s5{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:879px){.steps.s5{grid-template-columns:1fr}}
+/* car showcase (homepage) */
+.scn-sec{border-top:0}
+.scn{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:16px;scrollbar-width:none}
+.scn::-webkit-scrollbar{display:none}
+.scn-c{flex:0 0 78%;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;background:#06140f;color:#F6F1E7;text-decoration:none;box-shadow:0 14px 34px rgba(6,20,15,.16);transition:transform .25s ease,box-shadow .25s ease}
+.scn-c img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.scn-c div{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(0deg,rgba(2,10,9,.9),rgba(2,10,9,0))}
+.scn-c small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D8B56A;font-weight:700}
+.scn-c b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:2px 0}
+.scn-c span{font-size:13px;color:#E3DCCD;font-weight:600}
+@media(hover:hover){.scn-c:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(6,20,15,.24)}.scn-c:hover img{transform:scale(1.04)}}
+@media(min-width:700px){.scn-c{flex-basis:46%}}
+@media(min-width:1000px){.scn-c{flex-basis:calc(33.333% - 10px)}}
+@media(min-width:1000px){.scn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible}.scn-c:nth-child(n+7){display:none}}
