@@ -357,18 +357,18 @@ details[open]::details-content{block-size:auto}
 .fitpill{display:inline-flex;align-items:center;gap:6px;background:var(--em-50);color:var(--em-600);font-weight:700;font-size:13.5px;padding:7px 13px 7px 10px;border-radius:999px}
 .fitpill .ic{width:16px;height:16px;stroke-width:2.4}
 
-/* blade length bars */
-.blades{margin:22px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper)}
-.blades p{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.blades li{display:grid;grid-template-columns:auto 1fr 44px 58px;align-items:center;gap:12px;padding:6px 0}
-.blades span{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;min-width:104px}
-.blades i{position:relative;height:8px;border-radius:99px;background:var(--line-2);overflow:hidden}
-.blades i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--em-700),var(--em-500));transform-origin:left;animation:barIn .9s var(--ease) both .2s}
-@keyframes barIn{from{transform:scaleX(0)}}
-.blades b{font-size:17px;font-weight:800;text-align:right}
-.blades em{font-style:normal;font-size:12.5px;color:var(--muted);text-align:right}
-@media (max-width:420px){.blades li{grid-template-columns:auto 1fr 36px 50px;gap:8px}.blades span{font-size:13px;min-width:0}}
-
+/* blade sizes: each blade drawn to scale */
+.blades{margin:22px 0 4px;padding:16px 18px 10px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper)}
+.blades p{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.blades li{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:0 10px;padding:8px 0 10px}
+.blades li+li{border-top:1px solid var(--line-2)}
+.blades span{font-size:14px;font-weight:600;color:var(--ink-2)}
+.blades b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.blades em{font-style:normal;font-size:12.5px;color:var(--muted);min-width:52px;text-align:right}
+.blade-track{grid-column:1/-1;margin-top:6px}
+.blade{display:block;height:auto;transform-origin:left center;animation:bladeIn .9s var(--ease) both .15s}
+.blades li+li .blade{animation-delay:.3s}
+@keyframes bladeIn{from{transform:scaleX(.2);opacity:0}}
 /* price + buy */
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:22px 0 14px}
 .price b{font-size:clamp(32px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
