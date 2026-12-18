@@ -366,7 +366,7 @@ details[open]::details-content{block-size:auto}
 .blades b{font-size:18px;font-weight:800;letter-spacing:-.02em}
 .blades em{font-style:normal;font-size:12.5px;color:var(--muted);min-width:52px;text-align:right}
 .blade-track{grid-column:1/-1;margin-top:6px}
-.blade{display:block;height:auto;transform-origin:left center;animation:bladeIn .9s var(--ease) both .15s}
+.blade{display:block;height:auto;mix-blend-mode:multiply;clip-path:polygon(0 9%,32% 9%,32% 0,100% 0,100% 100%,0 100%);transform-origin:left center;animation:bladeIn .9s var(--ease) both .15s}
 .blades li+li .blade{animation-delay:.3s}
 @keyframes bladeIn{from{transform:scaleX(.2);opacity:0}}
 /* price + buy */
