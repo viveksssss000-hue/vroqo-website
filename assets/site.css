@@ -1063,3 +1063,4 @@ a.fitchk{text-decoration:none}
  .st-wx .wx-tabs{flex-direction:column;gap:10px;margin:0;grid-column:1}.st-wx .wx-tabs label{padding:16px 22px;border-radius:16px;font-size:16px}
  .st-wx .wx-panes{grid-column:2}}
 @media(max-width:700px){.st-fit .st-in{margin-top:0;padding:22px 22px 26px}.st-fit:after{display:none}.st-fit .st-sz{margin-top:14px}}
+@media(min-width:900px){.st-wx .wx{grid-template-columns:240px minmax(0,1fr)}}
