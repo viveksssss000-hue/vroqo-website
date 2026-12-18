@@ -936,3 +936,9 @@ html.open .cfab{opacity:0!important;pointer-events:none!important;visibility:hid
 @media(min-width:700px){.scn-c{flex-basis:46%}}
 @media(min-width:1000px){.scn-c{flex-basis:calc(33.333% - 10px)}}
 @media(min-width:1000px){.scn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible}.scn-c:nth-child(n+7){display:none}}
+/* thumbnails: all visible on phones (Baymard: hidden thumbs get missed) */
+@media(max-width:600px){.gthumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;overflow:visible}.gthumbs button{height:auto;aspect-ratio:1/1;flex:none}}
+/* fit check next to Buy */
+.fitchk{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:10px 12px;border:1px dashed #cdbf98;border-radius:12px;background:#fbf8f0;color:#3d3a32;font:600 13px/1.3 inherit;text-align:left;cursor:pointer}
+.fitchk svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#a8843c;stroke-width:2.2;stroke-linecap:round}
+.fitchk u{color:var(--em);text-underline-offset:3px}
