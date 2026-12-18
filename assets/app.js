@@ -384,6 +384,28 @@ window.V = (function () {
     if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(timer); if (e.isIntersecting && !user) timer = setInterval(function () { show(cur + 1); }, 3200); }); }, { threshold: .4 }).observe(el);
   });
 })(window.V);
+/* ==== 85-seasons.js ==== */
+/* 'Every season' tabs: move to the next season every few seconds while on screen.
+   A gold line fills on the active tab. Pauses under the mouse; stops once the visitor picks a tab. */
+(function (V) {
+  'use strict';
+  var DUR = 4500;
+  V.$$('.wx').forEach(function (wx) {
+    var radios = V.$$('input[type=radio]', wx); if (radios.length < 2 || V.RM) return;
+    var timer = null, user = false, hover = false, seen = false;
+    function cur() { for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i; return 0; }
+    function restartBar() { wx.classList.remove('run'); void wx.offsetWidth; wx.classList.add('run'); }
+    function stop() { clearTimeout(timer); timer = null; wx.classList.remove('run'); }
+    function next() { radios[(cur() + 1) % radios.length].checked = true; play(); }
+    function play() { clearTimeout(timer); if (user || hover || !seen) { stop(); return; } restartBar(); timer = setTimeout(next, DUR); }
+    wx.style.setProperty('--wxdur', DUR + 'ms');
+    V.$$('.wx-tabs label', wx).forEach(function (l) { l.addEventListener('click', function () { user = true; stop(); }); });
+    radios.forEach(function (r) { r.addEventListener('keydown', function () { user = true; stop(); }); });
+    wx.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; stop(); } });
+    wx.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; play(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }, { threshold: .35 }).observe(wx);
+  });
+})(window.V);
 /* ==== 90-reveal.js ==== */
 (function (V) {
   'use strict';

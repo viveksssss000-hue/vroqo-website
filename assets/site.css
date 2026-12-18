@@ -603,6 +603,13 @@ details[open]::details-content{block-size:auto}
 .st-glass-in{position:relative;z-index:1;padding:clamp(28px,5vw,64px);max-width:640px}
 .st-glass .kicker,.st-glass .h2 em{color:var(--gold-2)}
 .st-glass .lede{color:rgba(255,255,255,.8)}
+/* seasons auto-advance: gold line fills along the bottom of the active tab (js/src/85-seasons.js) */
+.wx-tabs label{position:relative;overflow:hidden}
+.wx-tabs label::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.wx.run>input:nth-of-type(1):checked~.wx-tabs label:nth-of-type(1)::after,
+.wx.run>input:nth-of-type(2):checked~.wx-tabs label:nth-of-type(2)::after,
+.wx.run>input:nth-of-type(3):checked~.wx-tabs label:nth-of-type(3)::after{animation:wxbar var(--wxdur,4.5s) linear both}
+@keyframes wxbar{to{transform:scaleX(1)}}
 /* ==== 50-catalog.css ==== */
 /* ---------- Page heads, all-cars directory, size builder, policy text ---------- */
 .pagehead{padding-top:28px}
