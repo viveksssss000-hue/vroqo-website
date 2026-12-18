@@ -700,7 +700,6 @@ body:has(.buybar.show) .cfab{bottom:calc(84px + env(safe-area-inset-bottom))}
 /* ==== 70-motion.css ==== */
 /* ---------- Motion: gentle, and none for people who ask for less ---------- */
 /* smooth cross-fade between pages in browsers that support it */
-@view-transition{navigation:auto}
 ::view-transition-old(root){animation:vtOut .18s ease-out both}
 ::view-transition-new(root){animation:vtIn .28s var(--ease) both}
 @keyframes vtOut{to{opacity:0}}
@@ -715,5 +714,31 @@ body:has(.buybar.show) .cfab{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
-  @view-transition{navigation:none}
 }
+/* ==== 75-transitions.css ==== */
+/* ---------- Logo intro + car-page transition (js/src/10-intro.js, 15-car-transition.js) ---------- */
+/* landing / refresh: the logo drives in from the left and brakes softly (gold dust is drawn by 10-intro.js) */
+html.v-intro .site-header .brand img{animation:vdrive .95s linear .05s both;will-change:transform}
+@keyframes vdrive{
+  0%{transform:translate3d(-340px,0,0) skewX(-14deg);opacity:0;animation-timing-function:cubic-bezier(.16,.7,.25,1)}
+  12%{opacity:1}
+  66%{transform:translate3d(7px,0,0) skewX(5deg);opacity:1;animation-timing-function:cubic-bezier(.4,0,.3,1)}
+  84%{transform:translate3d(-2px,0,0) skewX(-1.5deg);animation-timing-function:ease-out}
+  100%{transform:none;opacity:1}}
+.site-header .brand{position:relative;z-index:1}
+
+/* the copy of the car page that fades in over the current page */
+#vgo{position:fixed;inset:0;z-index:9000;overflow:hidden;background:var(--bg);contain:layout paint;will-change:opacity}
+#vgo .site-header{position:relative;background:var(--bg)}
+#vgo .site-header *{animation:none!important}
+#vgo .gtrack{overflow:hidden}
+#vfly{position:fixed;z-index:9001;display:flex;transform-origin:0 0;will-change:transform;backface-visibility:hidden;overflow:hidden;background:#fff;pointer-events:none}
+#vfly img{width:100%;height:100%;flex:0 0 100%;object-fit:contain}
+#vfly .wsw{flex:0 0 100%}
+html.v-go .cfab{z-index:9002}
+html.v-go .site-header{view-transition-name:none}
+
+/* arriving from that copy: the new page already looks identical, so swap instantly (no fade, no reveal) */
+html.v-arr::view-transition-old(root),html.v-arr::view-transition-new(root){animation:none}
+html.v-arr .rv{opacity:1;transform:none;transition:none}
+html.v-arr .blade{animation:none}

@@ -1,27 +1,185 @@
-/* VROQO site behaviour. Plain JS, no libraries. Each block is independent.
-   Data from /assets/cars.js: window.CARS, window.VSPALL, window.VSG */
-(function () {
+/* ==== 00-core.js ==== */
+/* Shared helpers for every module (window.V). Files in js/src are joined in name order into /assets/app.js. */
+window.V = (function () {
   'use strict';
-  var D = document, R = D.documentElement, CARS = window.CARS || [];
-  var MM = { "12": 300, "14": 350, "16": 400, "17": 425, "18": 450, "19": 475, "20": 500, "21": 525, "22": 550, "24": 600, "26": 650 };
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (s, el) { return (el || D).querySelector(s); };
-  var $$ = function (s, el) { return [].slice.call((el || D).querySelectorAll(s)); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
-  var short = function (b) { return b.replace('Maruti Suzuki', 'Maruti'); };
-  var sizeTxt = function (c) { return c.single ? c.d + '″ single blade' : c.d + '″ + ' + c.p + '″'; };
-  var AMZ_SVG = '<svg class="amzi" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><text x="20" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">a</text><path d="M9 28.5c7 4.2 15.5 4.3 22 .6" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/><path d="M27.6 27.2l4 1.8-2.4 3.6" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var GO_SVG = '<svg class="ic ic-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  function amzBtn(asin, label) {
-    return '<a class="btn btn-amz btn-lg" href="https://www.amazon.in/dp/' + asin + '" target="_blank" rel="noopener" aria-label="' + label + '">' + AMZ_SVG + '<span>' + label + '</span>' + GO_SVG + '</a>';
-  }
-  function remember(url) { try { localStorage.setItem('vroqo_car', url); } catch (e) { } }
-  function go(url) { remember(url); location.href = url; }
+  var D = document;
+  var V = {
+    D: D, R: D.documentElement, CARS: window.CARS || [],
+    MM: { "12": 300, "14": 350, "16": 400, "17": 425, "18": 450, "19": 475, "20": 500, "21": 525, "22": 550, "24": 600, "26": 650 },
+    RM: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    $: function (s, el) { return (el || D).querySelector(s); },
+    $$: function (s, el) { return [].slice.call((el || D).querySelectorAll(s)); },
+    esc: function (s) { return String(s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); },
+    short: function (b) { return b.replace('Maruti Suzuki', 'Maruti'); },
+    sizeTxt: function (c) { return c.single ? c.d + '″ single blade' : c.d + '″ + ' + c.p + '″'; },
+    car: function (url) { return V.CARS.filter(function (c) { return c.url === url; })[0]; },
+    remember: function (url) { try { localStorage.setItem('vroqo_car', url); } catch (e) { } },
+    /* open a car page: the smooth photo transition when available (15-car-transition.js), else a normal load */
+    go: function (url, src) { V.remember(url); if (V.warp) V.warp(url, src); else location.href = url; }
+  };
+  V.AMZ_SVG = '<svg class="amzi" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><text x="20" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">a</text><path d="M9 28.5c7 4.2 15.5 4.3 22 .6" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/><path d="M27.6 27.2l4 1.8-2.4 3.6" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  V.GO_SVG = '<svg class="ic ic-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  V.amzBtn = function (asin, label) { return '<a class="btn btn-amz btn-lg" href="https://www.amazon.in/dp/' + asin + '" target="_blank" rel="noopener" aria-label="' + label + '">' + V.AMZ_SVG + '<span>' + label + '</span>' + V.GO_SVG + '</a>'; };
+  return V;
+})();
+/* ==== 10-intro.js ==== */
+/* Landing / refresh only: the logo drives in from the left and brakes, kicking up gold dust.
+   The <head> script adds html.v-intro (not on back/forward, not after a click inside the site,
+   not for reduced motion). The drive itself is CSS (css/75-transitions.css); this draws the dust. */
+(function (V) {
+  'use strict';
+  var D = V.D;
+  /* any click to another page of the site: the next page skips the intro */
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var h = a.getAttribute('href'); if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') return;
+    try { sessionStorage.setItem('vnav', '1'); } catch (x) { }
+  }, true);
+  try { sessionStorage.removeItem('vnav'); } catch (e) { }
 
+  if (!V.R.classList.contains('v-intro')) return;
+  var im = V.$('.site-header .brand img'); if (!im || !im.getAnimations) return;
+  requestAnimationFrame(function () {
+    var an = im.getAnimations()[0]; if (!an || an.playState === 'finished') return;
+    var hd = V.$('.site-header'), hr = hd.getBoundingClientRect(), w = im.offsetWidth, h = im.offsetHeight,
+      dpr = Math.min(2, devicePixelRatio || 1), W = Math.min(innerWidth, 760), H = 130, top = Math.max(0, hr.top),
+      base = hr.top + hr.height / 2 + h * .42 - top, left = im.parentNode.getBoundingClientRect().left;
+    var c = D.createElement('canvas'); c.id = 'vdust'; c.width = W * dpr; c.height = H * dpr;
+    c.style.cssText = 'position:absolute;left:0;top:' + (top + scrollY) + 'px;width:' + W + 'px;height:' + H + 'px;pointer-events:none;z-index:60';
+    D.body.appendChild(c);
+    var g = c.getContext('2d'); g.scale(dpr, dpr);
+    var cols = ['#E8C98A', '#D9B77A', '#C9A063', '#F0DDB4', '#B88E50'], P = [], last = 0, lx = null, puff = false;
+    function add(x, y, vx, vy, s, l) { P.push({ x: x, y: y, vx: vx, vy: vy, s: s, l: l, a: 0, c: cols[Math.random() * 5 | 0] }); }
+    requestAnimationFrame(function f(t) {
+      var dt = last ? Math.min(.034, (t - last) / 1000) : .016; last = t;
+      var fin = an.playState === 'finished', x = im.getBoundingClientRect().left + 4, v = lx === null ? 0 : (x - lx) / dt; lx = x;
+      if (!fin && v > 60) for (var i = 0, n = Math.min(5, Math.ceil(v / 260)); i < n; i++) add(x + Math.random() * w * .3, base - Math.random() * 5, -40 - Math.random() * 90, -12 - Math.random() * 46, .6 + Math.random() * 1.5, .5 + Math.random() * .45);
+      if (!puff && lx > left - 6) { puff = true; for (i = 0; i < 34; i++) { var a2 = Math.random() * Math.PI; add(left + w * (.1 + Math.random() * .75), base, Math.cos(a2) * (30 + Math.random() * 95) + 26, -Math.sin(a2) * (14 + Math.random() * 62), .7 + Math.random() * 1.9, .55 + Math.random() * .5); } }
+      g.clearRect(0, 0, W, H); P = P.filter(function (p) { p.a += dt; return p.a < p.l; });
+      P.forEach(function (p) { var k = p.a / p.l, q = Math.exp(-2.6 * dt); p.vx *= q; p.vy = p.vy * q + 26 * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * .85; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s * (1 + k * .7), 0, 6.283); g.fill(); });
+      if ((fin && !P.length) || window.__vgo) c.remove(); else requestAnimationFrame(f);
+    });
+  });
+})(window.V);
+/* ==== 15-car-transition.js ==== */
+/* Opening a car page smoothly.
+   1. A copy of the car page's top (header, breadcrumb, gallery, title) fades in over the current page.
+   2. The photo you tapped flies into the gallery spot; the car's own photo sharpens in.
+   3. The real page is fetched meanwhile; its price, buttons and thumbnails slide into the copy.
+   4. The browser then opens the real page, which looks exactly the same, so the hand-over is invisible.
+   Falls back to a normal page load when anything is missing (old browser, reduced motion). */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, $ = V.$, esc = V.esc;
+  var EZ = 'cubic-bezier(.3,.1,.1,1)', SO = 'cubic-bezier(.2,.7,.2,1)', T = 580;
+  var tiny = function (u) { return u.replace('/assets/m/cars/', '/assets/t/cars/'); };
+  var visible = function (x) { if (!x) return 0; var r = x.getBoundingClientRect(); return r.width > 20 && r.bottom > 90 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20 ? r.width : 0; };
+  var wait = function (ms) { return new Promise(function (z) { setTimeout(z, ms); }); };
+
+  function photo(car, u) {
+    var im = '<img src="' + u + '" width="800" height="800" alt="">';
+    return car.ws ? '<span class="wsw" style="--wx:' + car.ws[0] + '%;--wy:' + car.ws[1] + '%">' + im + '<i class="wsm">VROQO</i></span>' : im;
+  }
+
+  function skeleton(car) {
+    var name = car.b + ' ' + car.m, model = car.m.replace(/\s*\(.*\)/, ''), brandSlug = car.url.split('/')[2];
+    var tick = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    var swap = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
+    return '<main><section class="pdp container"><nav class="crumbs"><a>Home</a><i>/</i><a>All cars</a><i>/</i><a>' + esc(car.b) + '</a><i>/</i><span>' + esc(model) + '</span></nav>' +
+      '<div class="pdp-grid"><div class="gal"><div class="gal-main"><div class="gtrack"><div class="slide">' + (car.img ? photo(car, tiny(car.img)) : '') + '</div></div><span class="gcount" hidden></span></div><div class="gthumbs"></div></div>' +
+      '<div class="pdp-info"><p class="kicker">' + esc(car.b) + ' · Frameless wiper ' + (car.single ? 'blade' : 'pair') + '</p><h1 class="h1-pdp">Wipers for ' + esc(name) + '</h1>' +
+      '<div class="pdp-meta"><span class="fitpill">' + tick + 'Exact fit · ' + V.sizeTxt(car) + '</span><button type="button" class="linkbtn" tabindex="-1">' + swap + 'Wrong car? Change</button></div></div></div></section></main>';
+  }
+
+  V.warp = function (url, src) {
+    var car = V.car(url), hd = $('.site-header'), an = $('.announce');
+    if (window.__vgo) return;
+    if (!car || !hd || !D.body.animate || !window.fetch || !window.Promise || V.RM) { location.href = url; return; }
+    window.__vgo = 1;
+    try { sessionStorage.setItem('vwarp', '1'); sessionStorage.setItem('vnav', '1'); } catch (e) { }
+    if (!car.img || !visible(src)) src = null;
+    var t0 = performance.now(), run = [], fly = null;
+    var add = function (el, k, o) { o.fill = 'both'; var a = el.animate(k, o); run.push(a); return a; };
+
+    var o = D.createElement('div'); o.id = 'vgo'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<div class="vgo-in">' + (an ? an.outerHTML : '') + '</div>';
+    var h2 = hd.cloneNode(true); h2.classList.remove('scrolled'); o.firstChild.appendChild(h2);
+    o.firstChild.insertAdjacentHTML('beforeend', skeleton(car));
+    D.body.appendChild(o); R.classList.add('v-go');
+
+    var slide = $('.slide', o), slideImg = $('.slide img', o), to = slide.getBoundingClientRect();
+    add(o, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    [].forEach.call(o.querySelectorAll('.crumbs,.pdp-info>*'), function (x, i) { add(x, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 130 + i * 45, easing: SO }); });
+
+    if (src) {
+      var r = src.getBoundingClientRect(), w = Math.min(r.width, r.height), x = r.left + (r.width - w) / 2, y = r.top + (r.height - w) / 2, sc = w / to.width;
+      fly = D.createElement('div'); fly.id = 'vfly';
+      fly.style.cssText = 'left:' + to.left + 'px;top:' + to.top + 'px;width:' + to.width + 'px;height:' + to.height + 'px';
+      fly.innerHTML = photo(car, tiny(car.img)); D.body.appendChild(fly);
+      slide.style.visibility = 'hidden'; src.style.visibility = 'hidden';
+      add(fly, [{ transform: 'translate3d(' + (x - to.left) + 'px,' + (y - to.top) + 'px,0) scale(' + sc + ')', borderRadius: '18px' }, { transform: 'translate3d(0,0,0) scale(1)', borderRadius: '30px' }], { duration: T, easing: EZ });
+    } else if (slideImg) add(slide, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EZ });
+
+    /* the sharp photo replaces the tiny one as soon as it has loaded */
+    var sharp = new Promise(function (res) {
+      if (!car.img) return res();
+      var big = new Image(); big.onerror = res;
+      big.onload = function () { (big.decode ? big.decode() : Promise.resolve()).catch(function () { }).then(function () { if (slideImg) slideImg.src = car.img; if (fly) $('img', fly).src = car.img; res(); }); };
+      big.src = car.img;
+    });
+
+    /* the real page: its details fill in, and the browser then opens it from cache */
+    var page = fetch(url, { credentials: 'same-origin' }).then(function (q) { return q.ok ? q.text() : ''; }).then(function (t) {
+      if (!t) return;
+      var d = new DOMParser().parseFromString(t, 'text/html'), th = d.querySelector('.pdp .gthumbs'), info = d.querySelector('.pdp .pdp-info'), cnt = d.querySelector('.pdp .gcount');
+      if (!th || !info) return;
+      var oth = $('.gthumbs', o), oinfo = $('.pdp-info', o), had = oinfo.children.length;
+      oth.innerHTML = th.innerHTML;
+      [].slice.call(info.children).slice(had).forEach(function (n) { oinfo.appendChild(D.importNode(n, true)); });
+      if (cnt) { var oc = $('.gcount', o); oc.textContent = cnt.textContent; oc.hidden = false; }
+      [oth, oinfo].forEach(function (z) { [].forEach.call(z.querySelectorAll('[id]'), function (q) { q.removeAttribute('id'); }); [].forEach.call(z.querySelectorAll('img'), function (q) { q.loading = 'eager'; }); });
+      var st = Math.max(0, 230 - (performance.now() - t0));
+      [oth].concat([].slice.call(oinfo.children, had)).forEach(function (x, i) { add(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: st + i * 45, easing: SO }); });
+    }).catch(function () { });
+
+    var landed = wait(T + 30).then(function () { if (fly) { slide.style.visibility = ''; requestAnimationFrame(function () { requestAnimationFrame(function () { if (fly) fly.remove(); }); }); } });
+    landed.then(function () { return Promise.race([Promise.all([page, sharp]).then(function () { return Promise.all(run.map(function (a) { return a.finished; })); }), wait(1100)]); })
+      .then(function () { return wait(40); }).then(function () { location.href = url; });
+
+    window.__vgoClear = function () {
+      window.__vgo = 0; R.classList.remove('v-go'); o.remove(); if (fly) fly.remove(); if (src) src.style.visibility = '';
+      run.forEach(function (a) { try { a.cancel(); } catch (e) { } });
+    };
+    setTimeout(function () { if (window.__vgo && D.visibilityState === 'visible') window.__vgoClear(); }, 12000);
+  };
+
+  /* coming back with the Back button: remove the copy */
+  addEventListener('pageshow', function (e) { if (e.persisted && window.__vgoClear) window.__vgoClear(); });
+  try { sessionStorage.removeItem('vwarp'); } catch (e) { }
+  setTimeout(function () { R.classList.remove('v-arr'); }, 900);
+
+  /* company chosen: fetch that company's tiny photos now, so the next tap is instant */
+  V.warm = function (b) { V.CARS.forEach(function (c) { if (c.b === b && c.img) new Image().src = tiny(c.img); }); };
+
+  /* links to car pages anywhere on the site use the smooth transition */
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    var h = a.getAttribute('href') || ''; if (!/^\/cars\/[^\/#]+\/[^\/#]+\/$/.test(h) || !V.car(h)) return;
+    e.preventDefault(); var img = a.querySelector('img'); V.go(h, img);
+  });
+})(window.V);
+/* ==== 20-header.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 1. header shadow once the page scrolls ---------- */
   var hd = $('.site-header');
   if (hd) { var onS = function () { hd.classList.toggle('scrolled', scrollY > 8); }; addEventListener('scroll', onS, { passive: true }); onS(); }
-
+})(window.V);
+/* ==== 30-picker.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 2. car picker (search + brand -> model) ---------- */
   (function () {
     var bg = D.createElement('div'); bg.className = 'sheet-bg';
@@ -59,7 +217,11 @@
     $$('[data-brand]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(b.dataset.brand, b); }); });
     window.vroqoPick = open;
   })();
-
+})(window.V);
+/* ==== 40-finder.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 3. homepage finder ---------- */
   (function () {
     var tabs = $$('.finder-tabs button');
@@ -72,7 +234,7 @@
     var sb = $('#s-brand'), sm = $('#s-model');
     if (sb) {
       var fill = function (b) { sm.innerHTML = '<option value="">Select</option>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return '<option value="' + c.url + '">' + esc(c.m) + '</option>'; }).join(''); sm.disabled = !b; };
-      sb.onchange = function () { fill(sb.value); states(); if (sb.value) setTimeout(function () { try { sm.focus({ preventScroll: true }); if (sm.showPicker) sm.showPicker(); } catch (e) { } }, 60); };
+      sb.onchange = function () { fill(sb.value); states(); if (V.warm) V.warm(sb.value); if (sb.value) setTimeout(function () { try { sm.focus({ preventScroll: true }); if (sm.showPicker) sm.showPicker(); } catch (e) { } }, 60); };
       sm.onchange = function () { states(); if (sm.value) go(sm.value); };
       var reset = function () { sb.value = ''; fill(''); states(); recent(); };
       reset(); addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
@@ -106,7 +268,11 @@
     $$('.sel select').forEach(function (s) { s.addEventListener('change', states); });
     states();
   })();
-
+})(window.V);
+/* ==== 50-gallery.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 4. product gallery ---------- */
   $$('.gal').forEach(function (g) {
     var t = $('.gtrack', g), th = $$('.gthumbs button', g), cnt = $('.gcount', g), prev = $('.gnav.prev', g), next = $('.gnav.next', g), n = th.length || t.children.length, i = 0;
@@ -125,7 +291,11 @@
     g.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') to(Math.min(n - 1, i + 1)); if (e.key === 'ArrowLeft') to(Math.max(0, i - 1)); });
     upd();
   });
-
+})(window.V);
+/* ==== 60-car-page.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 5. car page: remember car, sticky buy bar ---------- */
   if (R.dataset.page === 'car') {
     if (CARS.some(function (x) { return x.url === location.pathname; })) remember(location.pathname);
@@ -134,7 +304,11 @@
       new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe(main);
     }
   }
-
+})(window.V);
+/* ==== 70-size.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 6. shop-by-size page ---------- */
   (function () {
     var SP = window.VSB, cd = $('#cd'), cp = $('#cp'), pre = $('#spre'); if (!SP || !cd) return;
@@ -152,7 +326,11 @@
     cp.onclick = function (e) { var b = e.target.closest('.schip'); if (!b || b.disabled) return; p = b.dataset.p; upd(); if (innerWidth < 900) setTimeout(function () { pre.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, 60); };
     upd();
   })();
-
+})(window.V);
+/* ==== 80-hotspots.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 7. 'Inside the blade' hotspots ---------- */
   $$('.hsx').forEach(function (el) {
     var dots = $$('.hs-dot', el), cards = $$('.hs-card', el), pg = $$('.hs-pager i', el), n = dots.length, cur = -1, timer = null, user = false;
@@ -166,10 +344,14 @@
     show(0);
     if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { clearInterval(timer); if (e.isIntersecting && !user) timer = setInterval(function () { show(cur + 1); }, 3200); }); }, { threshold: .4 }).observe(el);
   });
-
+})(window.V);
+/* ==== 90-reveal.js ==== */
+(function (V) {
+  'use strict';
+  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 8. gentle reveal for sections below the fold ---------- */
   if (!RM && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     $$('main .section, main .st, main .cta, main .brand-block, main .section-sm').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
   }
-})();
+})(window.V);
