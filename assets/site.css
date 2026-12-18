@@ -1044,3 +1044,22 @@ html.open .cfab{opacity:0!important;pointer-events:none!important;visibility:hid
 /* fit-check link */
 a.fitchk{text-decoration:none}
 .story section.st{margin:0;border:0;padding:0}
+
+/* ===== panels with breathing room (v2) ===== */
+.story{max-width:1320px;margin:clamp(18px,3vw,36px) auto;padding:0 clamp(12px,2.6vw,32px);display:grid;gap:clamp(16px,2.4vw,28px)}
+.story section.st{border-radius:clamp(20px,2.4vw,32px)}
+.st-wrap{padding:clamp(40px,6vw,84px) clamp(22px,5vw,72px)}
+/* full photo, never cropped */
+.st-fit img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.st-fit:after{background:linear-gradient(180deg,rgba(3,12,10,.78) 0%,rgba(3,12,10,.2) 34%,rgba(3,12,10,0) 52%,rgba(3,12,10,.78) 100%)}
+.st-fit .st-in{padding:clamp(26px,4.5vw,64px) clamp(22px,5vw,72px)}
+@media(max-width:700px){.st-fit img{aspect-ratio:auto;height:auto}.st-fit .st-in{position:relative;padding:0 22px 26px;margin-top:-120px}.st-fit h2{margin-top:0}.st-fit:after{background:linear-gradient(180deg,rgba(3,12,10,0) 30%,rgba(3,12,10,.9) 62%)}.st-fit picture{display:block}}
+.wx-panes img{height:auto;aspect-ratio:3/2;object-fit:cover}
+.st-pic img{border-radius:18px}
+/* light panels sit on white so they read as cards */
+.st-blade{background:#fff}.st-cmp{background:#fff}.st-chg,.st-box{background:#fff}
+.st-blade,.st-cmp,.st-chg,.st-box{box-shadow:0 1px 0 rgba(20,32,27,.04),0 18px 50px rgba(20,32,27,.06)}
+@media(min-width:900px){.st-wx .wx{display:grid;grid-template-columns:240px minmax(0,720px);gap:40px;align-items:start}
+ .st-wx .wx-tabs{flex-direction:column;gap:10px;margin:0;grid-column:1}.st-wx .wx-tabs label{padding:16px 22px;border-radius:16px;font-size:16px}
+ .st-wx .wx-panes{grid-column:2}}
+@media(max-width:700px){.st-fit .st-in{margin-top:0;padding:22px 22px 26px}.st-fit:after{display:none}.st-fit .st-sz{margin-top:14px}}
