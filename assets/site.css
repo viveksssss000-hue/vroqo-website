@@ -920,3 +920,5 @@ html.open .cfab{opacity:0!important;pointer-events:none!important;visibility:hid
 .mfit .mft span{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#D8B56A;font-weight:700}
 .mfit .mft h2{font-size:clamp(26px,4.4vw,46px);line-height:1.05;margin:6px 0 6px;font-weight:800;letter-spacing:-.02em;color:#F6F1E7}
 .mfit .mft p{font-size:clamp(14px,1.8vw,18px);color:#E3DCCD;font-weight:600}
+@media(min-width:880px){.steps.s5{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:879px){.steps.s5{grid-template-columns:1fr}}
