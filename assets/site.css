@@ -525,6 +525,15 @@ details[open]::details-content{block-size:auto}
 .cmp td.n{color:var(--muted)}
 .cmp td.n i{font-style:normal;color:var(--bad);font-weight:800;margin-right:6px}
 @media (max-width:860px){.cmp-grid{grid-template-columns:1fr}.cmp th,.cmp td{padding:11px 10px;font-size:13px}}
+
+/* wet-windscreen banner (car pages) */
+.st-glass{background:var(--em-950);color:#fff;min-height:clamp(380px,42vw,540px);display:flex;align-items:flex-end}
+.st-glass>picture{position:absolute;inset:0}
+.st-glass>picture img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.st-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,16,12,.9) 0%,rgba(4,16,12,.45) 45%,rgba(4,16,12,0) 75%)}
+.st-glass-in{position:relative;z-index:1;padding:clamp(28px,5vw,64px);max-width:640px}
+.st-glass .kicker,.st-glass .h2 em{color:var(--gold-2)}
+.st-glass .lede{color:rgba(255,255,255,.8)}
 /* ==== 50-catalog.css ==== */
 /* ---------- Page heads, all-cars directory, size builder, policy text ---------- */
 .pagehead{padding-top:28px}
