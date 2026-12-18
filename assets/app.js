@@ -23,20 +23,12 @@ window.V = (function () {
   return V;
 })();
 /* ==== 10-intro.js ==== */
-/* Landing / refresh only: the logo drives in from the left and brakes, kicking up gold dust.
-   The <head> script adds html.v-intro (not on back/forward, not after a click inside the site,
-   not for reduced motion). The drive itself is CSS (css/75-transitions.css); this draws the dust. */
+/* Every page load: the logo drives in from the left and brakes, kicking up gold dust, and the
+   'PREMIUM CAR WIPERS' tag is wiped in (css/12-header-tag.css). The <head> script adds html.v-intro
+   (skipped only for reduced motion). The drive itself is CSS (css/75-transitions.css); this draws the dust. */
 (function (V) {
   'use strict';
   var D = V.D;
-  /* any click to another page of the site: the next page skips the intro */
-  D.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var h = a.getAttribute('href'); if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') return;
-    try { sessionStorage.setItem('vnav', '1'); } catch (x) { }
-  }, true);
-  try { sessionStorage.removeItem('vnav'); } catch (e) { }
-
   if (!V.R.classList.contains('v-intro')) return;
   var im = V.$('.site-header .brand img'); if (!im || !im.getAnimations) return;
   requestAnimationFrame(function () {
@@ -96,7 +88,7 @@ window.V = (function () {
     if (window.__vgo) return;
     if (!car || !hd || !D.body.animate || !window.fetch || !window.Promise || V.RM) { location.href = url; return; }
     window.__vgo = 1;
-    try { sessionStorage.setItem('vwarp', '1'); sessionStorage.setItem('vnav', '1'); } catch (e) { }
+    try { sessionStorage.setItem('vwarp', '1'); } catch (e) { }
     if (!car.img || !visible(src)) src = null;
     var t0 = performance.now(), run = [], fly = null;
     var add = function (el, k, o) { o.fill = 'both'; var a = el.animate(k, o); run.push(a); return a; };

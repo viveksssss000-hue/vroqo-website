@@ -121,7 +121,7 @@ s{color:var(--faint)}
 .hd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;height:var(--hd)}
 .brand img{height:34px;width:auto}
 .hd-nav{display:flex;justify-content:center;gap:30px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
-.hd-nav a{position:relative;padding:8px 0;transition:color var(--fast)}
+.hd-nav a{position:relative;padding:8px 0;white-space:nowrap;transition:color var(--fast)}
 .hd-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--med) var(--ease)}
 .hd-nav a:hover{color:var(--ink)}.hd-nav a:hover::after{transform:scaleX(1)}
 .hd-act{display:flex;gap:10px;align-items:center}
@@ -136,6 +136,8 @@ s{color:var(--faint)}
   .brand img{height:28px}
   .hd-find{height:40px}
 }
+
+@media (min-width:900px) and (max-width:1199px){.hd{gap:20px}.hd-nav{gap:22px}.hd-nav a:nth-child(n+3){display:none}}
 /* ==== 11-footer.css ==== */
 /* Footer */
 .site-footer{background:var(--em-950);color:rgba(255,255,255,.66);padding:clamp(56px,7vw,88px) 0 28px;font-size:14.5px}
@@ -185,21 +187,20 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 #vgo .htag .hb,#vgo .htag .hwb{display:none!important}
 #vgo .htag .hs{animation:none!important;clip-path:none!important;opacity:1!important}
 #vgo .htag .hsp{animation:none!important;opacity:.85!important;transform:rotate(90deg)!important}
-/* place in the header: logo · nav · actions · tag in the right corner (phones: logo · search · tag) */
+/* place in the header: logo · nav · actions · tag in the right corner (phones: logo · tag) */
 .hd{grid-template-columns:auto 1fr auto auto!important}
 .htag{margin-left:0!important;margin-right:0!important;justify-self:end}
 @media (max-width:899px){
-  .hd{grid-template-columns:auto auto 1fr!important;gap:12px}
-  .hd-act{grid-column:2}
-  .htag{grid-column:3}
-  .hd-find{width:40px;padding:0;justify-content:center}.hd-find span{display:none}
+  .hd{grid-template-columns:auto 1fr!important;gap:12px}
+  .hd-act{display:none}
+  .htag{grid-column:2}
 }
 @media (max-width:360px){.brand img{height:24px}.htag{padding-left:8px}}
 /* ==== 20-home.css ==== */
 /* ---------- Hero ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--em-950)}
 .hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 45%;animation:heroZoom 14s var(--ease) both}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 45%;animation:heroZoom 14s var(--ease) both}
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(4,16,12,.96) 0%,rgba(4,16,12,.86) 34%,rgba(4,16,12,.35) 62%,rgba(4,16,12,.05) 100%),
@@ -253,14 +254,19 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 .zres .btn-amz{width:100%}
 
 @media (min-width:1000px){
+  /* the photo fills only the right part, so the text never sits on the car */
+  .hero-bg{left:38%}
+  .hero::after{background:linear-gradient(90deg,var(--em-950) 0%,var(--em-950) 38%,rgba(4,16,12,.55) 50%,rgba(4,16,12,0) 64%),linear-gradient(0deg,rgba(4,16,12,.55) 0%,transparent 30%)}
   .hero-in{grid-template-columns:minmax(0,560px);min-height:min(700px,calc(100svh - var(--hd) - 34px));align-content:center}
   .finder{max-width:520px}
 }
 @media (max-width:999px){
-  .hero-bg{bottom:auto;height:min(78vw,520px)}
-  .hero-bg img{object-position:60% 40%}
-  .hero::after{background:linear-gradient(180deg,rgba(4,16,12,.1) 0%,rgba(4,16,12,.5) 30%,var(--em-950) min(74vw,500px))}
-  .hero-in{padding-top:min(36vw,260px);padding-bottom:40px}
+  /* phones/tablets: photo on its own at the top, text and finder below it, never on top of the car */
+  .hero::after{display:none}
+  .hero-bg{position:relative;inset:auto;z-index:0;display:block}
+  .hero-bg img{height:auto;aspect-ratio:3/2;max-height:min(62vw,420px);object-fit:cover;object-position:50% 55%;animation:none}
+  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(4,16,12,0),var(--em-950))}
+  .hero-in{padding-top:8px;padding-bottom:40px;gap:24px}
 }
 @media (max-width:520px){.selrow{grid-template-columns:1fr}.hero-proof{gap:20px}}
 
@@ -380,6 +386,7 @@ details[open]::details-content{block-size:auto}
 .cta-in{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:clamp(32px,5vw,64px);border-radius:var(--r-xl);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(201,163,90,.28),transparent 50%),linear-gradient(135deg,var(--em-800),var(--em-950))}
 .cta-in .h2{max-width:18ch}
 .cta-act{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:1000px) and (max-width:1199px){.hero-in{grid-template-columns:minmax(0,470px)}.hero .h1{font-size:52px}}
 /* ==== 30-product.css ==== */
 /* ---------- Car (product) page ---------- */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:20px}
