@@ -274,28 +274,46 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 @media (max-width:420px){.trustbar .ic{width:38px;height:38px;padding:9px}.trustbar b{font-size:13.5px}.trustbar span{font-size:12px}}
 
 /* ---------- How it works ---------- */
-.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);counter-reset:s}
-.steps3 li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 28px 30px}
-.step-n{display:block;font-family:var(--f-accent);font-style:italic;font-size:46px;line-height:1;color:var(--gold);margin-bottom:18px}
+.steps3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.steps3::before{content:"";position:absolute;left:16.6%;right:16.6%;top:52px;border-top:2px dashed var(--sand-2);z-index:0}
+.steps3 li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px 30px}
+.step-ic{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--em-900);color:var(--gold-2);margin-bottom:18px;box-shadow:0 10px 24px -12px rgba(7,23,17,.6)}
+.step-ic .ic{width:28px;height:28px}
+.step-n{position:absolute;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--em-950);font-size:13px;font-weight:800;display:grid;place-items:center;border:3px solid var(--paper)}
+.step-k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--em-500);margin-bottom:6px}
 .steps3 h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
-.steps3 p{color:var(--muted);margin-top:6px;font-size:15px}
-@media (max-width:760px){.steps3{grid-template-columns:1fr}.steps3 li{display:grid;grid-template-columns:54px 1fr;padding:20px}.step-n{grid-row:span 2;font-size:38px;margin:0}}
+.steps3 li p:last-child{color:var(--muted);margin-top:6px;font-size:15px;max-width:30ch}
+@media (max-width:760px){
+  .steps3{grid-template-columns:1fr;gap:12px}
+  .steps3::before{left:52px;right:auto;top:40px;bottom:40px;border-top:0;border-left:2px dashed var(--sand-2)}
+  .steps3 li{flex-direction:row;align-items:flex-start;text-align:left;gap:16px;padding:18px}
+  .step-ic{flex:none;width:56px;height:56px;border-radius:16px;margin:0}
+  .step-ic .ic{width:24px;height:24px}
+}
+
+/* ---------- Moving strips (brands, popular cars): js/src/45-marquee.js ---------- */
+.marquee{overflow-x:auto;scrollbar-width:none;padding:6px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.js{overflow:hidden;touch-action:pan-y;cursor:grab}
+.marquee.js:active{cursor:grabbing}
+.marquee-t{display:flex;gap:14px;width:max-content;padding-inline:var(--pad);will-change:transform}
+.marquee a{-webkit-user-drag:none;user-select:none}
 
 /* ---------- Brands ---------- */
-.brand-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
-.brand-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 10px 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);transition:transform var(--med) var(--ease),box-shadow var(--med),border-color var(--med)}
-.bt-logo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);margin-bottom:8px}
-.bt-logo svg{width:30px;height:30px}
+.brand-tile{flex:0 0 150px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 10px 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);transition:box-shadow var(--med),border-color var(--med)}
+.bt-logo{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--bg);margin-bottom:8px}
+.bt-logo svg{width:32px;height:32px}
 .brand-tile b{font-size:14.5px}.brand-tile small{font-size:12px;color:var(--muted)}
-.brand-tile:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:transparent}
-@media (max-width:1100px){.brand-grid{grid-template-columns:repeat(5,1fr)}}
-@media (max-width:760px){.brand-grid{grid-template-columns:repeat(4,1fr);gap:8px}.brand-tile{padding:14px 4px 12px}.bt-logo{width:44px;height:44px}.bt-logo svg{width:24px;height:24px}.brand-tile b{font-size:13px}.brand-tile small{font-size:11px}}
-@media (max-width:340px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+.brand-tile:hover{box-shadow:var(--sh-2);border-color:transparent}
+.mq-brands{margin-top:-8px}
+@media (max-width:760px){.brand-tile{flex-basis:118px;padding:14px 6px 12px}.bt-logo{width:46px;height:46px}.bt-logo svg{width:26px;height:26px}.brand-tile b{font-size:13px}}
 
 /* ---------- Product cards ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.mq-cars .pcard{flex:0 0 268px}
+@media (max-width:760px){.mq-cars .pcard{flex-basis:220px}}
 .pcard{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform var(--med) var(--ease),box-shadow var(--med),border-color var(--med)}
-.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:transparent}
+.pcard:hover{box-shadow:var(--sh-2);border-color:transparent}
 .pc-img{position:relative;background:#fff;aspect-ratio:1/1;overflow:hidden}
 .pc-img img{width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
 .pcard:hover .pc-img img{transform:scale(1.04)}

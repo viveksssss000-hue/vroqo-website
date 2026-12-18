@@ -269,6 +269,53 @@ window.V = (function () {
     states();
   })();
 })(window.V);
+/* ==== 45-marquee.js ==== */
+/* Moving strips (homepage brands and popular cars).
+   Steady glide; eases to a stop under the mouse or keyboard focus; can be dragged or swiped and keeps
+   its momentum; pauses while off screen. Without JavaScript the strip is simply scrollable. */
+(function (V) {
+  'use strict';
+  if (V.RM || !V.D.body.animate) return;
+  V.$$('.marquee').forEach(function (box) {
+    var t = V.$('.marquee-t', box); if (!t) return;
+    var n = t.children.length;
+    [].slice.call(t.children).forEach(function (el) { var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); t.appendChild(c); });
+    box.classList.add('js');
+    var sp = +box.dataset.speed || 40, half, an, rate = 1, hover = false, drag = null, moved = 0, raf = 0, seen = true;
+    function build() {
+      var keep = an && half ? (an.currentTime % (half / sp * 1000)) / (half / sp * 1000) : 0;
+      half = t.children[n].offsetLeft - t.children[0].offsetLeft; if (!half) return;
+      var d = half / sp * 1000; if (an) an.cancel();
+      an = t.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + -half + 'px,0,0)' }], { duration: d, iterations: Infinity, easing: 'linear' });
+      an.currentTime = d * 500 + keep * d; an.playbackRate = drag ? 0 : rate; if (!seen) an.pause();
+    }
+    function ease() {
+      cancelAnimationFrame(raf); var last = performance.now();
+      raf = requestAnimationFrame(function f(now) {
+        if (drag) return; var to = hover ? 0 : 1, k = 1 - Math.exp(-(now - last) / 170); last = now;
+        rate += (to - rate) * k; if (Math.abs(to - rate) < .01) rate = to; an.playbackRate = rate; if (rate !== to) raf = requestAnimationFrame(f);
+      });
+    }
+    build();
+    var rz, w0 = innerWidth; addEventListener('resize', function () { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(rz); rz = setTimeout(build, 150); });
+    addEventListener('load', build);
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; ease(); } });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) { hover = false; ease(); } });
+    box.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { hover = true; ease(); } });
+    box.addEventListener('focusout', function () { hover = false; ease(); });
+    box.addEventListener('pointerdown', function (e) { if (e.button) return; cancelAnimationFrame(raf); drag = { x: e.clientX, t0: an.currentTime, v: 0, lx: e.clientX, lt: e.timeStamp, on: false }; moved = 0; an.playbackRate = 0; });
+    addEventListener('pointermove', function (e) {
+      if (!drag) return; var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); if (!drag.on && moved > 6) drag.on = true;
+      if (drag.on) an.currentTime = drag.t0 - dx / sp * 1000;
+      var dt = e.timeStamp - drag.lt; if (dt > 0) { drag.v = .7 * (e.clientX - drag.lx) / dt * 1000 + .3 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
+    });
+    function up(e) { if (!drag) return; var v = drag.on && e.timeStamp - drag.lt < 90 ? drag.v : 0; drag = null; hover = e.pointerType === 'mouse' && box.matches(':hover'); rate = Math.max(-40, Math.min(40, -v / sp)); ease(); }
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    box.addEventListener('click', function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) an.play(); else an.pause(); }, { rootMargin: '120px' }).observe(box);
+  });
+})(window.V);
 /* ==== 50-gallery.js ==== */
 (function (V) {
   'use strict';
