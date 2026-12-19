@@ -232,15 +232,34 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 }
 @media (max-width:360px){.brand img{height:24px}.htag{padding-left:8px}}
 /* ==== 20-home.css ==== */
-/* ---------- Hero ---------- */
-.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--em-950)}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 45%;animation:heroZoom 14s var(--ease) both}
+/* ---------- Hero: the photo holds still and the car finder slides up over it (user, 20 Dec) ----------
+   .hero-stage is sticky for exactly as long as the finder needs to scroll over it; no JS. */
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--em-950);--peek:168px}
+.hero-stage{position:sticky;top:var(--hd);z-index:0;height:calc(100svh - var(--hd));min-height:500px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;animation:heroZoom 14s var(--ease) both}
+.hero-cw{position:relative;z-index:4;height:100%}
+.hero-in{position:relative;z-index:5;margin-top:calc(-1 * var(--peek));padding-bottom:max(28px,calc((100svh - var(--hd) - 600px) / 2))}
+@media (min-width:1000px){
+  /* computer: photo on the right, words on the left; the finder rises over the car */
+  .hero-bg{left:38%}
+  .hero-bg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--em-950) 0%,rgba(4,16,12,.55) 14%,rgba(4,16,12,0) 34%),linear-gradient(0deg,rgba(4,16,12,.6) 0%,transparent 30%)}
+  .hero-cw{display:grid;align-content:center;padding-bottom:calc(var(--peek) * .55)}
+  .hero-copy{max-width:540px}
+  .hero-in{display:flex;justify-content:flex-end}
+  .hero-in .finder{width:min(510px,100%);margin-right:clamp(0px,3vw,40px)}
+}
+@media (max-width:999px){
+  /* phones/tablets: photo on top, words under it (never on the car), finder peeks at the bottom */
+  .hero{--peek:150px}
+  .hero-stage{display:flex;flex-direction:column}
+  .hero-bg{position:relative;inset:auto;flex:0 0 auto}
+  .hero-bg img{height:auto;aspect-ratio:3/2;max-height:min(66.7vw,36svh);object-fit:cover;object-position:50% 55%;animation:none}
+  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:3;background:linear-gradient(180deg,rgba(4,16,12,0),var(--em-950))}
+  .hero-cw{height:auto;padding-top:6px}
+}
+@media (max-width:999px) and (max-height:700px){.hero-lede{display:none}}
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(4,16,12,.96) 0%,rgba(4,16,12,.86) 34%,rgba(4,16,12,.35) 62%,rgba(4,16,12,.05) 100%),
-  linear-gradient(0deg,rgba(4,16,12,.75) 0%,transparent 35%)}
-.hero-in{display:grid;grid-template-columns:minmax(0,540px);gap:28px;padding-block:clamp(48px,7vw,96px)}
 .hero .h1 em{color:var(--gold-2)}
 .hero-lede{font-size:clamp(16px,1.4vw,18.5px);color:rgba(255,255,255,.78);max-width:44ch;margin-top:18px}
 .hero-proof{display:flex;gap:clamp(18px,3vw,36px);margin-top:26px}
@@ -288,21 +307,6 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 .zp{text-align:right}.zp b{font-size:20px}.zp s{font-size:12px;display:block}
 .zres .btn-amz{width:100%}
 
-@media (min-width:1000px){
-  /* the photo fills only the right part, so the text never sits on the car */
-  .hero-bg{left:38%}
-  .hero::after{background:linear-gradient(90deg,var(--em-950) 0%,var(--em-950) 38%,rgba(4,16,12,.55) 50%,rgba(4,16,12,0) 64%),linear-gradient(0deg,rgba(4,16,12,.55) 0%,transparent 30%)}
-  .hero-in{grid-template-columns:minmax(0,560px);min-height:min(700px,calc(100svh - var(--hd) - 34px));align-content:center}
-  .finder{max-width:520px}
-}
-@media (max-width:999px){
-  /* phones/tablets: photo on its own at the top, text and finder below it, never on top of the car */
-  .hero::after{display:none}
-  .hero-bg{position:relative;inset:auto;z-index:0;display:block}
-  .hero-bg img{height:auto;aspect-ratio:3/2;max-height:min(62vw,420px);object-fit:cover;object-position:50% 55%;animation:none}
-  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(4,16,12,0),var(--em-950))}
-  .hero-in{padding-top:8px;padding-bottom:40px;gap:24px}
-}
 @media (max-width:520px){.selrow{grid-template-columns:1fr}.hero-proof{gap:20px}}
 
 /* ---------- Trust bar ---------- */
@@ -421,7 +425,7 @@ details[open]::details-content{block-size:auto}
 .cta-in{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:clamp(32px,5vw,64px);border-radius:var(--r-xl);color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(201,163,90,.28),transparent 50%),linear-gradient(135deg,var(--em-800),var(--em-950))}
 .cta-in .h2{max-width:18ch}
 .cta-act{display:flex;flex-wrap:wrap;gap:12px}
-@media (min-width:1000px) and (max-width:1199px){.hero-in{grid-template-columns:minmax(0,470px)}.hero .h1{font-size:52px}}
+@media (min-width:1000px) and (max-width:1199px){.hero .h1{font-size:52px}}
 
 /* Signature moment: first visit of a session, the hero photo starts behind rain-fogged glass
    and a gold-edged wiper sweeps it clear (js/src/16-hero-wipe.js). Only with motion allowed. */
@@ -486,62 +490,7 @@ html.v-wipe .hero-blade::after{content:"";position:absolute;left:0;right:0;top:-
 .fpill:not(.show){pointer-events:none}
 html.chat-open .fpill{opacity:0;pointer-events:none}
 @media (max-width:879px){.fpill{left:16px;transform:translateY(120%)}.fpill.show{transform:none}}
-/* phones: shorter photo so the car search box is on the first screen */
-@media (max-width:999px){.hero-bg img{max-height:min(46vw,340px)}}
-@media (max-width:520px){.hero-in{gap:16px}.hero-lede{font-size:15px}.hero .h1{font-size:clamp(34px,10vw,44px)}}
-/* ==== 22-anatomy.css ==== */
-/* ---------- Pinned scroll story: the blade builds itself ----------
-   Without JS (or with reduced motion) it is a normal section: blade assembled, all steps listed.
-   With JS, html.anat-on makes the section tall and the stage sticky; JS only sets --p (0..1). */
-.anat{--p:1;position:relative;background:var(--em-950);color:#fff;margin-top:var(--sec)}
-.anat-stage{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:56px var(--pad)}
-.anat-bg{position:absolute;inset:0;opacity:.14;transition:none}
-.anat-bg img{width:100%;height:100%;object-fit:cover}
-.anat-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 50%,rgba(4,16,12,.35),var(--em-950) 78%)}
-.anat-art{position:relative;z-index:1;display:grid;place-items:center}
-.anat-svg{width:min(100%,980px);height:auto;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.al{--t:clamp(0,(var(--p) - var(--s)) * 7,1);opacity:calc(.16 + .84 * var(--t));will-change:transform}
-.al-rub{transform:translateY(calc((1 - var(--t)) * 110px))}
-.al-spine{transform:translateX(calc((1 - var(--t)) * -360px))}
-.al-spoil{transform:translateY(calc((1 - var(--t)) * -120px))}
-.al-conn{transform:translateY(calc((1 - var(--t)) * -150px)) scale(calc(1.25 - .25 * var(--t)));transform-origin:500px 90px}
-.al-capl{transform:translateX(calc((1 - var(--t)) * -160px))}
-.al-capr{transform:translateX(calc((1 - var(--t)) * 160px))}
-.al-glow{opacity:clamp(0,(var(--p) - .86) * 8,1);stroke-dasharray:900;stroke-dashoffset:calc(900px * (1 - clamp(0,(var(--p) - .86) * 8,1)));filter:drop-shadow(0 0 6px rgba(233,205,139,.9))}
-.anat-copy{position:relative;z-index:2;display:grid;gap:28px;max-width:520px}
-.anat-step .kicker{color:var(--gold-2)}
-.anat-step h2{font-family:var(--f-accent);font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 10px}
-.anat-step p:not(.kicker){color:rgba(255,255,255,.78);font-size:clamp(15px,1.4vw,17px);line-height:1.6;max-width:44ch}
-.anat-step .btn{margin-top:18px}
-.anat-dots{display:none}
-
-html.anat-on .anat{height:calc(var(--n) * 58svh + 100svh)}
-html.anat-on .anat-stage{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding-block:0;align-content:center}
-html.anat-on .anat-bg{opacity:clamp(.1,1 - var(--p) * 6,.9)}
-html.anat-on .anat-copy{display:block;min-height:210px}
-html.anat-on .anat-step{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
-html.anat-on .anat-step.on{opacity:1;transform:none;pointer-events:auto}
-html.anat-on .anat-dots{display:flex;flex-direction:column;gap:9px;position:absolute;z-index:2;right:max(14px,calc(var(--pad) - 18px));top:50%;transform:translateY(-50%)}
-.anat-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .3s,transform .3s}
-.anat-dots i.on{background:var(--gold-2);transform:scale(1.5)}
-
-@media (min-width:900px){
-  .anat-stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;padding-inline:max(var(--pad),calc((100vw - 1240px) / 2))}
-  .anat-copy{order:-1}
-}
-@media (max-width:899px){
-  html.anat-on .anat-stage{grid-template-rows:1fr auto;align-content:stretch;padding-block:24px 28px}
-  html.anat-on .anat-copy{min-height:230px}
-  .anat-svg{width:118%;margin-inline:-9%}
-}
-@media (prefers-reduced-motion:reduce){.anat-step{transition:none!important}}
-/* depth: the blade starts tilted in 3D and settles flat as it is assembled; the newest layer glows */
-.anat-art{perspective:1400px}
-.anat-svg{transform:rotateX(calc(28deg * (1 - var(--p)))) rotateY(calc(-22deg * (1 - var(--p)))) scale(calc(1 + .12 * (1 - var(--p))));transform-origin:50% 60%}
-@media (min-width:900px){.anat-svg{width:min(118%,1180px)}}
-.al{opacity:calc(.3 + .7 * var(--t))}
-.al{transition:filter .4s}
-.anat-stage[data-on="1"] .al-rub,.anat-stage[data-on="2"] .al-spine,.anat-stage[data-on="3"] .al-spoil,.anat-stage[data-on="4"] .al-conn,.anat-stage[data-on="5"] .al-capl,.anat-stage[data-on="5"] .al-capr{filter:drop-shadow(0 0 10px rgba(233,205,139,.95)) drop-shadow(0 0 2px rgba(233,205,139,.9))}
+@media (max-width:520px){.hero-lede{font-size:15px}.hero .h1{font-size:clamp(34px,10vw,44px)}}
 /* ==== 30-product.css ==== */
 /* ---------- Car (product) page ---------- */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:20px}

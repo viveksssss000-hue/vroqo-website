@@ -200,23 +200,6 @@ window.V = (function () {
     addEventListener('resize', function () { if (innerWidth > 899 && !mm.hidden) set(false); });
   }
 })(window.V);
-/* ==== 22-anatomy.js ==== */
-(function (V) {
-  'use strict';
-  /* ---------- pinned scroll story: JS only sets --p (0..1) and the active step ---------- */
-  var sec = document.querySelector('.anat'); if (!sec || V.RM) return;
-  var st = sec.querySelector('.anat-stage'), steps = [].slice.call(sec.querySelectorAll('.anat-step')), dots = [].slice.call(sec.querySelectorAll('.anat-dots i')), n = steps.length, cur = -1, tick = false;
-  document.documentElement.classList.add('anat-on');
-  function upd() {
-    tick = false;
-    var r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-    st.style.setProperty('--p', p.toFixed(4));
-    var i = Math.min(n - 1, Math.floor(p * n * 0.999 + (p >= .985 ? 1 : 0)));
-    if (i !== cur) { cur = i; st.dataset.on = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
-  }
-  function req() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
-  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
-})(window.V);
 /* ==== 30-picker.js ==== */
 (function (V) {
   'use strict';
