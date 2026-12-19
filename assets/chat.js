@@ -1,4 +1,4 @@
-/* VROQO Assistant — built-in multilingual helper (no server). Data: window.CARS, window.VSPALL, window.VSG */
+/* Ask AI (VROQO assistant) — built-in multilingual helper (no server). Data: window.CARS, window.VSPALL, window.VSG */
 (function () {
   var WA = 'https://wa.me/919625775563?text=';
   var MM = { "14": 350, "16": 400, "18": 450, "19": 475, "20": 500, "21": 525, "22": 550, "24": 600, "26": 650 };
@@ -20,8 +20,8 @@
   /* ---------- texts ---------- */
   var T = {
     hello: {
-      en: "Hi! I'm the VROQO assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
-      hn: "Namaste! Main VROQO assistant hoon 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
+      en: "Hi! I'm Ask AI, VROQO's assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
+      hn: "Namaste! Main Ask AI hoon, VROQO ka assistant 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
       hi: "नमस्ते! मैं VROQO असिस्टेंट हूँ 👋 अपनी गाड़ी का नाम बताइए (जैसे \"Swift 2019\" या \"Creta\"), मैं सही वाइपर साइज़ और कीमत बता दूँगा।",
       ta: "வணக்கம்! நான் VROQO உதவியாளர் 👋 உங்கள் காரின் பெயரைச் சொல்லுங்கள் (எ.கா. \"Swift 2019\"), சரியான வைப்பர் அளவும் விலையும் சொல்கிறேன்.",
       te: "నమస్తే! నేను VROQO అసిస్టెంట్ 👋 మీ కారు పేరు చెప్పండి (ఉదా. \"Swift 2019\"), సరైన వైపర్ సైజు మరియు ధర చెబుతాను.",
@@ -272,6 +272,10 @@
     return d[a.length][b.length];
   }
   function findCars(t) {
+    /* an exact car name (from a suggestion or chip) always wins */
+    var nt = norm(t).replace(/maruti suzuki/g, 'maruti');
+    var exact = IDX.filter(function (e) { return norm(e.label) === nt; });
+    if (exact.length === 1) return exact;
     var n = ' ' + norm(t).replace(/maruti suzuki/g, 'maruti') + ' ', hits = [];
     IDX.forEach(function (e) {
       var ok = e.toks.every(function (k) { return n.indexOf(' ' + k + ' ') >= 0; });
@@ -307,7 +311,7 @@
     var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
     var sideO = { en: 'Passenger side', hn: 'Passenger side', hi: 'पैसेंजर साइड', ta: 'பயணி பக்கம்', te: 'ప్యాసెంజర్ వైపు', kn: 'ಪ್ರಯಾಣಿಕರ ಬದಿ', ml: 'പാസഞ്ചർ സൈഡ്', bn: 'যাত্রী সাইড', gu: 'પેસેન્જર સાઇડ', pa: 'ਯਾਤਰੀ ਸਾਈਡ' };
     var card = { img: c.img || '/assets/m/pair-set-2pc-main.webp', ws: c.ws, title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
-    return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns };
+    return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns, chips: FOLLOW() };
   }
   function answer(t) {
     var lg = detect(t); lang = lg;
@@ -343,15 +347,41 @@
     if (/\b(car|gaadi|gadi|model)\b|गाड़ी|कार/i.test(t) && /\b(not|nahi|nhi|missing|list)\b|नहीं/i.test(t)) return { text: tx('nocar', 0, lg), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, my car is not in the list. Car: '), wa: 1 }] };
     return { text: tx('fallback', 0, lg), chips: QUICK(), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, ' + t.slice(0, 200)), wa: 1 }] };
   }
+  function FOLLOW() {
+    return [{ t: '🔧 How to fit', q: 'how to fit' }, { t: '🚚 Delivery', q: 'delivery' }, { t: '↩️ Returns', q: 'returns' }, { t: '🚗 Another car', q: '__car' }];
+  }
+  /* greeting: knows the car page you are on, or the car you looked at last time */
+  function greetMsg() {
+    var chips = [], here = null, last = null;
+    CARS.forEach(function (c) { if (c.url === location.pathname) here = c; });
+    try { var u = localStorage.getItem('vroqo_car'); CARS.forEach(function (c) { if (c.url === u) last = c; }); } catch (e) { }
+    var lab = function (c) { return c.b.replace('Maruti Suzuki', 'Maruti') + ' ' + c.m; };
+    if (here) chips.push({ t: '✨ ' + lab(here) + ' wiper size', q: lab(here) });
+    else if (last) chips.push({ t: '✨ My car: ' + lab(last), q: lab(last) });
+    return { text: tx('hello', 0, lang), chips: chips.concat(QUICK()) };
+  }
+  /* live suggestions while typing: car names that start with what you typed */
+  function suggest(q) {
+    var n = norm(q).replace(/maruti suzuki/g, 'maruti'); if (n.length < 2) return [];
+    var out = [];
+    IDX.forEach(function (e) {
+      var full = e.brand + ' ' + e.base;
+      var hit = e.base.indexOf(n) === 0 || full.indexOf(n) === 0 || e.toks.some(function (k) { return k.indexOf(n) === 0; }) || (n.length >= 4 && e.base.replace(/ /g, '').indexOf(n.replace(/ /g, '')) === 0);
+      if (hit && out.length < 4) out.push(e.label);
+    });
+    return out;
+  }
   function QUICK() {
     return [{ t: '🚗 Find my wiper size', q: '__car' }, { t: '💰 Price', q: 'price' }, { t: '🔧 How to fit', q: 'how to fit' },
       { t: '📏 How to measure', q: 'how to measure' }, { t: '↩️ Returns', q: 'returns' }, { t: '🚚 Delivery', q: 'delivery' }, { t: '💬 Talk to a human', q: 'talk to human' }];
   }
 
   /* ---------- UI ---------- */
-  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>';
-  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Chat with VROQO'); fab.innerHTML = ICON + '<span>Ask</span>';
+  var ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z" opacity=".75"/></svg>';
+  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask AI, the VROQO assistant'); fab.innerHTML = ICON + '<span>Ask AI</span>';
   document.body.appendChild(fab);
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var box = null, log = null, inp = null, hist = [];
   try { hist = JSON.parse(sessionStorage.getItem('vroqo_chat') || '[]'); } catch (e) { hist = []; }
   function save() { try { sessionStorage.setItem('vroqo_chat', JSON.stringify(hist.slice(-40))); } catch (e) { } }
@@ -363,6 +393,16 @@
     if (m.btns && m.btns.length) h += '<div class="cbtns">' + m.btns.map(function (b) { return '<a class="cbtn' + (b.amz ? ' amz' : '') + (b.wa ? ' wa' : '') + '" href="' + esc(b.href) + '"' + (/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(b.t) + '</a>'; }).join('') + '</div>';
     if (m.chips && m.chips.length) h += '<div class="cchips">' + m.chips.map(function (c) { return c.href ? '<a class="cchip" href="' + esc(c.href) + '">' + esc(c.t) + '</a>' : '<button type="button" class="cchip" data-q="' + esc(c.q) + '">' + esc(c.t) + '</button>'; }).join('') + '</div>';
     d.innerHTML = h; log.appendChild(d); log.scrollTop = log.scrollHeight;
+    if (animate && !m.me && !RMQ && m.text.length > 12) {
+      var cb = d.querySelector('.cb'), parts = m.text.split(/(\s+)/), k = 0, step = Math.max(1, Math.round(parts.length / 28));
+      d.classList.add('wait'); cb.innerHTML = '';
+      (function tick() {
+        k = Math.min(parts.length, k + step);
+        cb.innerHTML = esc(parts.slice(0, k).join('')).replace(/\n/g, '<br>');
+        log.scrollTop = log.scrollHeight;
+        if (k < parts.length) setTimeout(tick, 28); else { d.classList.remove('wait'); log.scrollTop = log.scrollHeight; }
+      })();
+    }
   }
   function botSay(m) {
     var ty = document.createElement('div'); ty.className = 'cm bot'; ty.innerHTML = '<div class="cb typing"><i></i><i></i><i></i></div>'; log.appendChild(ty); log.scrollTop = log.scrollHeight;
@@ -375,18 +415,36 @@
   }
   function open() {
     if (!box) {
-      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">V</div><div class="cht"><b>VROQO Assistant</b><span><i></i>Replies instantly · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask AI, the VROQO assistant');
+      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Ask AI</b><span><i></i>VROQO assistant · instant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
         '<div class="ctools"><button type="button" class="ctool" data-a="hist">🕘 Previous chats</button><button type="button" class="ctool" data-a="new">＋ New chat</button></div><div class="clog" aria-live="polite"></div>' +
-        '<form class="cin"><input type="text" placeholder="Type your car or question…" aria-label="Message" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
+        '<div class="csug" hidden></div><form class="cin"><input type="text" placeholder="Ask anything, or type your car…" aria-label="Message" autocomplete="off" enterkeyhint="send">' + (SR ? '<button type="button" class="cmic" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>' : '') + '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
       box.querySelector('.ccl').onclick = close;
       box.querySelector('[data-a=new]').onclick = newChat;
       box.querySelector('[data-a=hist]').onclick = showHist;
-      box.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; send(v); };
+      var sug = box.querySelector('.csug');
+      box.querySelector('form').onsubmit = function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; sug.hidden = true; send(v); };
+      inp.addEventListener('input', function () {
+        var r = suggest(inp.value);
+        sug.hidden = !r.length;
+        sug.innerHTML = r.map(function (l) { return '<button type="button" data-q="' + esc(l) + '">' + esc(l) + '</button>'; }).join('');
+      });
+      sug.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; inp.value = ''; sug.hidden = true; send(b.getAttribute('data-q')); });
+      var mic = box.querySelector('.cmic');
+      if (mic) mic.onclick = function () {
+        try {
+          var rec = new SR(); rec.lang = { hi: 'hi-IN', hn: 'hi-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', bn: 'bn-IN', gu: 'gu-IN', pa: 'pa-IN' }[lang] || 'en-IN';
+          rec.interimResults = false; rec.maxAlternatives = 1;
+          mic.classList.add('rec');
+          rec.onresult = function (ev) { var t = ev.results[0][0].transcript; if (t) send(t); };
+          rec.onend = rec.onerror = function () { mic.classList.remove('rec'); };
+          rec.start();
+        } catch (er) { mic.classList.remove('rec'); }
+      };
       log.addEventListener('click', function (e) { var c = e.target.closest('button.cchip'); if (c) send(c.getAttribute('data-q'), c.textContent); });
       if (hist.length) hist.forEach(function (m) { render(m, false); });
-      else { var g = { text: tx('hello', 0, lang), chips: QUICK() }; hist.push(g); save(); render(g, true); }
+      else { var g = greetMsg(); hist.push(g); save(); render(g, true); }
     }
     document.documentElement.classList.add('chat-open'); box.classList.add('show'); fab.classList.add('hide');
     setTimeout(function () { if (matchMedia('(min-width:700px)').matches) inp.focus(); }, 250);
@@ -394,7 +452,7 @@
 
   /* ---------- new chat + history (local to this phone) ---------- */
   function archive() { try { if (!hist.some(function (m) { return m.me })) return; var A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); A.unshift({ ts: Date.now(), msgs: hist.slice(-40) }); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A.slice(0, 15))); } catch (e) { } }
-  function greet() { var g = { text: tx('hello', 0, lang), chips: QUICK() }; hist = [g]; save(); log.innerHTML = ''; render(g, true); }
+  function greet() { var g = greetMsg(); hist = [g]; save(); log.innerHTML = ''; render(g, true); }
   function toast(msg, act, fn) { var o = box.querySelector('.ctoast'); if (o) o.remove(); var t = document.createElement('div'); t.className = 'ctoast'; t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button type="button">' + esc(act) + '</button>' : ''); box.appendChild(t); if (act) t.querySelector('button').onclick = function () { fn(); t.remove(); }; setTimeout(function () { t.classList.add('show') }, 10); setTimeout(function () { t.remove() }, 6000); }
   function newChat() {
     var had = hist.some(function (m) { return m.me }); var prev = hist.slice();
@@ -413,6 +471,20 @@
   }
   function close() { box.classList.remove('show'); fab.classList.remove('hide'); document.documentElement.classList.remove('chat-open'); }
   fab.onclick = open;
+  /* a gentle nudge after a few seconds, once per visit */
+  setTimeout(function () {
+    try { if (sessionStorage.getItem('vnudge') || hist.some(function (m) { return m.me; })) return; sessionStorage.setItem('vnudge', '1'); } catch (e) { return; }
+    if (box && box.classList.contains('show')) return;
+    if (document.documentElement.classList.contains('open')) return;
+    var n = document.createElement('div'); n.className = 'cnudge'; n.setAttribute('role', 'status');
+    n.innerHTML = '<button type="button" class="cn-go">Not sure of your wiper size? <b>Ask AI</b></button><button type="button" class="cn-x" aria-label="Close">✕</button>';
+    document.body.appendChild(n); setTimeout(function () { n.classList.add('show'); }, 30);
+    var kill = function () { n.classList.remove('show'); setTimeout(function () { n.remove(); }, 300); };
+    n.querySelector('.cn-go').onclick = function () { kill(); open(); };
+    n.querySelector('.cn-x').onclick = kill;
+    fab.addEventListener('click', kill);
+    setTimeout(kill, 12000);
+  }, 16000);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && box.classList.contains('show')) close(); });
   window.vroqoChat = { open: open, ask: function (q) { open(); send(q); } };
 })();

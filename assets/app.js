@@ -200,6 +200,23 @@ window.V = (function () {
     addEventListener('resize', function () { if (innerWidth > 899 && !mm.hidden) set(false); });
   }
 })(window.V);
+/* ==== 22-anatomy.js ==== */
+(function (V) {
+  'use strict';
+  /* ---------- pinned scroll story: JS only sets --p (0..1) and the active step ---------- */
+  var sec = document.querySelector('.anat'); if (!sec || V.RM) return;
+  var st = sec.querySelector('.anat-stage'), steps = [].slice.call(sec.querySelectorAll('.anat-step')), dots = [].slice.call(sec.querySelectorAll('.anat-dots i')), n = steps.length, cur = -1, tick = false;
+  document.documentElement.classList.add('anat-on');
+  function upd() {
+    tick = false;
+    var r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+    st.style.setProperty('--p', p.toFixed(4));
+    var i = Math.min(n - 1, Math.floor(p * n * 0.999 + (p >= .985 ? 1 : 0)));
+    if (i !== cur) { cur = i; st.dataset.on = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); }
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+})(window.V);
 /* ==== 30-picker.js ==== */
 (function (V) {
   'use strict';
@@ -332,6 +349,34 @@ window.V = (function () {
     states();
   })();
 })(window.V);
+/* ==== 41-finder-help.js ==== */
+(function (V) {
+  'use strict';
+  /* rotating car examples inside the search field, so it reads as "type your car here" */
+  var ex = document.querySelector('.fq-ex');
+  if (ex && !V.RM) {
+    var cars = ['Swift', 'Creta', 'Nexon', 'Baleno', 'City', 'Innova', 'Brezza', 'Venue', 'XUV300', 'Seltos'], k = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      ex.classList.add('out');
+      setTimeout(function () { k = (k + 1) % cars.length; ex.textContent = cars[k]; ex.classList.remove('out'); }, 260);
+    }, 2200);
+  }
+  /* homepage: a "Find wipers for my car" pill appears once the finder is off screen,
+     and hides again near the closing call-to-action and the footer */
+  var pill = document.querySelector('.fpill'), finder = document.querySelector('.hero .finder');
+  if (!pill || !finder || !('IntersectionObserver' in window)) return;
+  var vis = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { vis[e.target.dataset.fk] = e.isIntersecting; });
+    var above = finder.getBoundingClientRect().bottom < 0;
+    pill.classList.toggle('show', above && !vis.f && !vis.c && !vis.t);
+  });
+  finder.dataset.fk = 'f'; io.observe(finder);
+  var cta = document.querySelector('.cta'); if (cta) { cta.dataset.fk = 'c'; io.observe(cta); }
+  var ft = document.querySelector('.site-footer'); if (ft) { ft.dataset.fk = 't'; io.observe(ft); }
+  addEventListener('scroll', function () { if (finder.getBoundingClientRect().bottom >= 0) pill.classList.remove('show'); else if (!vis.f && !vis.c && !vis.t) pill.classList.add('show'); }, { passive: true });
+})(window.V);
 /* ==== 45-marquee.js ==== */
 /* Moving strips (homepage brands and popular cars).
    Steady glide; eases to a stop under the mouse or keyboard focus; can be dragged or swiped and keeps
@@ -418,24 +463,112 @@ window.V = (function () {
 /* ==== 70-size.js ==== */
 (function (V) {
   'use strict';
-  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
-  /* ---------- 6. shop-by-size page ---------- */
-  (function () {
-    var SP = window.VSB, cd = $('#cd'), cp = $('#cp'), pre = $('#spre'); if (!SP || !cd) return;
-    var d = null, p = null, bar = $('#buybar');
-    function upd() {
-      $$('.schip', cp).forEach(function (b) { var ok = d && SP.some(function (x) { return x.d === d && x.p === b.dataset.p; }); b.disabled = !ok; if (!ok && p === b.dataset.p) p = null; b.classList.toggle('on', p === b.dataset.p); });
-      $$('.schip', cd).forEach(function (b) { b.classList.toggle('on', d === b.dataset.d); });
-      var m = SP.filter(function (x) { return x.d === d && x.p === p; })[0];
-      if (!m) { pre.innerHTML = '<p class="sph">' + (d ? 'Now pick the passenger side size.' : 'Select both sizes to see your pair.') + '</p>'; if (bar) bar.classList.remove('show'); return; }
-      var fits = m.c.length ? 'Fits: ' + m.c.join(', ') + (m.n > m.c.length ? ' + more' : '') : 'Check both lengths before ordering';
-      pre.innerHTML = '<div class="spair"><img src="/assets/m/pair-set-2pc-main.webp" width="800" height="800" alt="VROQO wiper pair"><div><b>' + d + '″ + ' + p + '″ pair</b><span>' + MM[d] + ' mm + ' + MM[p] + ' mm · Set of 2</span><span class="sfit">' + esc(fits) + '</span></div></div><div class="price"><b>₹768</b><s>₹1,398</s><em>45% off</em></div>' + amzBtn(m.a, 'Buy now on Amazon');
-      if (bar) { $('b', bar).textContent = d + '″ + ' + p + '″ wiper pair'; $('span', bar).textContent = '₹768 · 45% off'; $('a', bar).href = 'https://www.amazon.in/dp/' + m.a; bar.classList.add('show'); }
+  var $ = V.$, $$ = V.$$, esc = V.esc, amzBtn = V.amzBtn, RM = V.RM;
+  /* ---------- shop by size: pair · one blade · measure ---------- */
+  var SP = window.VSB, SG = window.VSG || {}, MM = window.VMM || V.MM; if (!SP || !$('#zd')) return;
+  var d = null, p = null, s = null, bar = $('#buybar'), out = $('#zout'), read = $('#zread');
+  var PAIR = '₹768', PMRP = '₹1,398', SING = '₹558', SMRP = '₹699';
+  var WA = 'https://wa.me/919625775563?text=';
+  function find(a, b) { return SP.filter(function (x) { return x.d === a && x.p === b; })[0]; }
+  function setUrl() {
+    var q = new URLSearchParams();
+    if (pane === 'pair') { if (d) q.set('d', d); if (p) q.set('p', p); }
+    if (pane === 'single' && s) q.set('s', s);
+    if (pane === 'measure') q.set('m', '1');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  }
+  function blade(id, inch) {
+    var g = $('#' + id); g.style.setProperty('--L', inch ? (inch * 7.4).toFixed(1) : 0);
+    $('text', g).textContent = inch ? inch + '″' : '';
+    g.classList.toggle('set', !!inch);
+  }
+  function buy(asin, label, sub) {
+    if (!bar) return;
+    if (!asin) { bar.classList.remove('show'); return; }
+    $('b', bar).textContent = label; $('span', bar).textContent = sub; $('a', bar).href = 'https://www.amazon.in/dp/' + asin; bar.classList.add('show');
+  }
+  function single(z, wide) {
+    return '<div class="zsrow"><span><b>' + z + '″ single blade</b><small>' + MM[z] + ' mm · ' + SING + '</small></span>'
+      + '<a class="btn btn-amz' + (wide ? ' btn-lg' : '') + '" href="https://www.amazon.in/dp/' + SG[z] + '" target="_blank" rel="noopener">Buy ' + z + '″ on Amazon</a></div>';
+  }
+  /* ---- pair ---- */
+  function updPair() {
+    $$('.zc', $('#zd')).forEach(function (b) { var on = b.dataset.d === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('.zc', $('#zp')).forEach(function (b) {
+      var on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.classList.toggle('pk', !!(d && find(d, b.dataset.p)));
+    });
+    blade('zbd', d); blade('zbp', p);
+    if (!d) { read.textContent = 'Pick the driver side first. It is usually the longer blade.'; out.innerHTML = ''; buy(null); return; }
+    if (!p) { read.textContent = 'Driver side ' + d + '″ (' + MM[d] + ' mm). Now pick the passenger side.'; out.innerHTML = '<p class="zhint2">Sizes with a gold dot come as a ready pair for ' + d + '″.</p>'; buy(null); return; }
+    read.textContent = d + '″ driver + ' + p + '″ passenger · ' + MM[d] + ' mm + ' + MM[p] + ' mm';
+    var m = find(d, p), warn = +p > +d ? '<p class="zwarn">Your passenger side is longer than the driver side. That is unusual, so please measure again or ask us.</p>' : '';
+    if (m) {
+      var fits = m.c.length ? '<p class="zfits"><b>Fits</b> ' + m.c.map(function (c) { return '<a href="' + c[1] + '">' + esc(c[0]) + '</a>'; }).join(', ') + (m.n > m.c.length ? ' and ' + (m.n - m.c.length) + ' more' : '') + '</p>' : '';
+      out.innerHTML = warn + '<div class="zcard"><img src="/assets/m/pair-set-2pc-main.webp" width="800" height="800" alt="VROQO ' + d + ' + ' + p + ' inch wiper pair" loading="lazy">'
+        + '<div><b>' + d + '″ + ' + p + '″ wiper pair</b><span>Set of 2 · free windscreen cleaner tablets</span>'
+        + '<div class="price"><b>' + PAIR + '</b><s>' + PMRP + '</s><em>45% off</em></div></div></div>' + fits + amzBtn(m.a, 'Buy this pair on Amazon');
+      buy(m.a, d + '″ + ' + p + '″ wiper pair', PAIR + ' · 45% off');
+    } else {
+      out.innerHTML = warn + '<div class="znot"><p><b>' + d + '″ + ' + p + '″ isn’t a ready pair,</b> so buy the two blades singly (' + SING + ' each):</p>'
+        + single(d) + single(p)
+        + '<a class="zask" href="' + WA + encodeURIComponent('Hi VROQO, I need ' + d + '+' + p + ' inch wipers. Is that right for my car?') + '" target="_blank" rel="noopener">Not sure? Ask us on WhatsApp first</a></div>';
+      buy(null);
     }
-    cd.onclick = function (e) { var b = e.target.closest('.schip'); if (!b) return; d = b.dataset.d; p = null; upd(); };
-    cp.onclick = function (e) { var b = e.target.closest('.schip'); if (!b || b.disabled) return; p = b.dataset.p; upd(); if (innerWidth < 900) setTimeout(function () { pre.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, 60); };
-    upd();
-  })();
+  }
+  $('#zd').onclick = function (e) { var b = e.target.closest('.zc'); if (!b) return; d = b.dataset.d; if (p && !find(d, p) && +p > +d) p = null; updPair(); setUrl(); };
+  $('#zp').onclick = function (e) { var b = e.target.closest('.zc'); if (!b) return; p = b.dataset.p; updPair(); setUrl(); if (innerWidth < 900 && d) setTimeout(function () { out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }, 80); };
+  function pick(e) {
+    var b = e.target.closest('[data-d][data-p]'); if (!b) return; d = b.dataset.d; p = b.dataset.p; show('pair'); updPair(); setUrl();
+    $('.zvis').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }
+  $('.zpops').onclick = pick; $('.zalls').onclick = pick;
+  /* ---- single ---- */
+  function updSingle() {
+    $$('.zc', $('#zs')).forEach(function (b) { var on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (!s) { $('#zsout').innerHTML = '<p class="zhint2">Pick a length to see the blade.</p>'; buy(null); return; }
+    $('#zsout').innerHTML = '<div class="zcard"><img src="/assets/m/vroqo-frameless-wiper-main.webp" width="800" height="800" alt="VROQO ' + s + ' inch frameless wiper blade" loading="lazy">'
+      + '<div><b>' + s + '″ single blade</b><span>' + MM[s] + ' mm · 1 blade, connector fitted</span><div class="price"><b>' + SING + '</b><s>' + SMRP + '</s><em>20% off</em></div></div></div>' + amzBtn(SG[s], 'Buy on Amazon');
+    buy(SG[s], s + '″ single wiper blade', SING + ' · 20% off');
+  }
+  $('#zs').onclick = function (e) { var b = e.target.closest('.zc'); if (!b) return; s = b.dataset.s; updSingle(); setUrl(); };
+  /* ---- measure ---- */
+  var unit = 'cm', STD = Object.keys(SG).map(Number).sort(function (a, b) { return a - b; });
+  function nearest(v) {
+    if (!(v > 0)) return null;
+    var inch = unit === 'in' ? v : (unit === 'cm' ? v * 10 : v) / 25.4;
+    if (inch < 12.5 || inch > 28) return { bad: true };
+    var best = STD.reduce(function (a, b) { return Math.abs(b - inch) < Math.abs(a - inch) ? b : a; }), between = false;
+    if (Math.abs(best - inch) > .6) { var lo = STD.filter(function (z) { return z <= inch; }).pop(); if (lo) { best = lo; between = true; } }
+    return { z: String(best), between: between };
+  }
+  function updMeasure() {
+    var a = nearest(parseFloat($('#zmd').value)), b = nearest(parseFloat($('#zmp').value)), o = $('#zmout');
+    if (!a && !b) { o.innerHTML = ''; return; }
+    if ((a && a.bad) || (b && b.bad)) { o.innerHTML = '<p class="zwarn">That number is outside car wiper sizes (14″ to 26″). Check the unit above.</p>'; return; }
+    var line = function (lbl, r) { return r ? '<li><span>' + lbl + '</span><b>' + r.z + '″</b><small>' + MM[r.z] + ' mm' + (r.between ? ' · between two sizes, so take the shorter one' : '') + '</small></li>' : ''; };
+    var act = a && b ? '<button type="button" class="btn btn-dark" data-go-pair>See the ' + a.z + '″ + ' + b.z + '″ pair</button>'
+      : '<button type="button" class="btn btn-dark" data-go-single="' + (a || b).z + '">See the ' + (a || b).z + '″ blade</button>';
+    o.innerHTML = '<ul class="zres2">' + line('Driver side', a) + line('Passenger side', b) + '</ul>' + act;
+    var gp = $('[data-go-pair]', o); if (gp) gp.onclick = function () { d = a.z; p = b.z; show('pair'); updPair(); setUrl(); };
+    var gs = $('[data-go-single]', o); if (gs) gs.onclick = function () { s = gs.dataset.goSingle; show('single'); updSingle(); setUrl(); };
+  }
+  $$('.zunit button').forEach(function (b) { b.onclick = function () { unit = b.dataset.u; $$('.zunit button').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#zmd').placeholder = { cm: 'e.g. 60', mm: 'e.g. 600', in: 'e.g. 24' }[unit]; $('#zmp').placeholder = { cm: 'e.g. 40', mm: 'e.g. 400', in: 'e.g. 16' }[unit]; updMeasure(); }; });
+  $('#zmd').oninput = $('#zmp').oninput = updMeasure;
+  /* ---- tabs ---- */
+  var pane = 'pair';
+  function show(z) {
+    pane = z;
+    $$('.ztabs button').forEach(function (b) { var on = b.dataset.z === z; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $$('.zpane').forEach(function (x) { x.hidden = x.dataset.zp !== z; });
+    if (z === 'pair') updPair(); else if (z === 'single') updSingle(); else buy(null);
+  }
+  $$('.ztabs button').forEach(function (b) { b.onclick = function () { show(b.dataset.z); setUrl(); }; });
+  /* deep links: /size/?d=24&p=18, /size/?s=22, /size/?m=1 */
+  var q = new URLSearchParams(location.search), ok = function (z) { return z && MM[z] ? z : null; };
+  if (ok(q.get('s'))) { s = q.get('s'); show('single'); }
+  else if (q.get('m')) show('measure');
+  else { d = ok(q.get('d')); p = d && ok(q.get('p')); show('pair'); }
 })(window.V);
 /* ==== 80-hotspots.js ==== */
 (function (V) {
