@@ -673,6 +673,29 @@ details[open]::details-content{block-size:auto}
 .prose h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:34px 0 8px}
 .prose p{color:var(--ink-2);font-size:16.5px;line-height:1.75}
 .prose a{color:var(--em-600);text-decoration:underline;text-underline-offset:3px}
+/* ==== 55-guides.css ==== */
+/* Guide pages (/wiper-size-chart/, /guides/...) and guide links on car pages */
+.guide{padding-bottom:28px}
+.guide h2[id]{scroll-margin-top:calc(var(--hd) + 64px)}
+.guide .jump{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.tbl{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+table.chart{width:100%;border-collapse:collapse;font-size:15px}
+table.chart th,table.chart td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:middle}
+table.chart thead th{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sand)}
+table.chart tbody tr:last-child>*{border-bottom:0}
+table.chart tbody th{font-weight:600;color:var(--ink)}
+table.chart tbody th a{color:var(--ink);text-decoration:none}
+table.chart td small{color:var(--faint);font-size:12.5px;margin-left:4px;white-space:nowrap}
+table.chart td{white-space:nowrap;color:var(--ink-2)}
+table.chart .tlink{font-size:13.5px;font-weight:700;color:var(--em-600)}
+.guide-links{display:grid;gap:10px}
+.guide-cta{margin:8px 0 40px;padding:24px;border-radius:var(--r-lg);background:var(--em-900);color:#fff;text-align:center}
+.guide-cta p{color:rgba(255,255,255,.85);max-width:56ch;margin:0 auto}.guide-cta b{color:var(--gold-2)}
+.guide-cta .row-c{margin-top:18px}
+.guide-cta .btn-line{color:#fff;border-color:rgba(255,255,255,.35)}
+.guide-inline{margin:8px 0 0;font-size:14.5px;color:var(--muted);line-height:1.8}
+.guide-inline a{color:var(--em-600);text-decoration:underline;text-underline-offset:3px}
+.guide p+p,.guide p+.tbl+p{margin-top:14px}.guide h2+p{margin-top:0}
 /* ==== 60-overlays.css ==== */
 /* ---------- Car picker (bottom sheet on phones, dialog on desktop) ---------- */
 html.open{overflow:hidden}

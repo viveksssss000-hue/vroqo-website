@@ -79,7 +79,7 @@ window.V = (function () {
     var swap = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
     return '<main><section class="pdp container"><nav class="crumbs"><a>Home</a><i>/</i><a>All cars</a><i>/</i><a>' + esc(car.b) + '</a><i>/</i><span>' + esc(model) + '</span></nav>' +
       '<div class="pdp-grid"><div class="gal"><div class="gal-main"><div class="gtrack"><div class="slide">' + (car.img ? photo(car, tiny(car.img)) : '') + '</div></div><span class="gcount" hidden></span></div><div class="gthumbs"></div></div>' +
-      '<div class="pdp-info"><p class="kicker">' + esc(car.b) + ' · Frameless wiper ' + (car.single ? 'blade' : 'pair') + '</p><h1 class="h1-pdp">Wipers for ' + esc(name) + '</h1>' +
+      '<div class="pdp-info"><p class="kicker">' + esc(car.b) + ' · Frameless wiper ' + (car.single ? 'blade' : 'pair') + '</p><h1 class="h1-pdp">' + esc(name) + ' wiper blades</h1>' +
       '<div class="pdp-meta"><span class="fitpill">' + tick + 'Exact fit · ' + V.sizeTxt(car) + '</span><button type="button" class="linkbtn" tabindex="-1">' + swap + 'Wrong car? Change</button></div></div></div></section></main>';
   }
 
