@@ -183,12 +183,51 @@ window.V = (function () {
     function opt(c, withBrand) { return '<button type="button" class="opt" data-i="' + CARS.indexOf(c) + '">' + esc((withBrand ? short(c.b) + ' ' : '') + c.m) + '<span>' + sizeTxt(c) + '</span></button>'; }
     function showBrands() { cur = null; title.textContent = 'Choose your car company'; list.innerHTML = brands.map(function (b) { var n = CARS.filter(function (c) { return c.b === b; }).length; return '<button type="button" class="opt" data-b="' + esc(b) + '">' + esc(b) + '<span>' + n + ' models &rsaquo;</span></button>'; }).join(''); }
     function showModels(b) { cur = b; title.textContent = b + ': choose model'; list.innerHTML = '<button type="button" class="back">&larr; All companies</button>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return opt(c, false); }).join(''); list.scrollTop = 0; }
+    /* forgiving search: exact text first, then typos ("swfit", "cretta"), joined words ("wagonr"), short names */
+    function lev(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      var d = [], i, j;
+      for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+      for (j = 1; j <= b.length; j++) d[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[a.length][b.length];
+    }
+    function words(c) { return (c.b + ' ' + c.m).toLowerCase().replace(/maruti suzuki/, 'maruti suzuki maruti').split(/[^a-z0-9]+/).filter(Boolean); }
+    function tokOk(t, ws) {
+      return ws.some(function (w) {
+        if (w.indexOf(t) === 0) return true;                       /* start of a word: "cre" -> creta */
+        if (t.length < 4 || /\d/.test(t) || /\d/.test(w)) return false;   /* never guess model numbers: xuv700 is not xuv500 */
+        var lim = t.length >= 7 ? 2 : 1;
+        return lev(t, w.slice(0, Math.max(t.length, Math.min(w.length, t.length + 1)))) <= lim || lev(t, w) <= lim;
+      });
+    }
     function search(q) {
       q = q.trim().toLowerCase(); if (!q) { cur ? showModels(cur) : showBrands(); return; }
+      /* names people actually type */
+      q = (' ' + q + ' ').replace(/ swift dzire /, ' dzire ').replace(/ (xuv )?3xo /, ' xuv3xo ').replace(/ xuv 3 xo /, ' xuv3xo ')
+        .replace(/ wagon ?r /, ' wagon r ').replace(/ s ?presso /, ' s presso ').replace(/ alto ?k ?10 /, ' alto k10 ').replace(/ nios /, ' grand i10 nios ').trim();
       var k = q.replace(/[^a-z0-9]/g, '');
-      var r = CARS.filter(function (c) { var s = (c.b + ' ' + c.m).toLowerCase(); return s.indexOf(q) >= 0 || s.replace(/[^a-z0-9]/g, '').indexOf(k) >= 0; });
-      title.textContent = r.length ? r.length + ' match' + (r.length > 1 ? 'es' : '') : 'No match';
-      list.innerHTML = r.length ? r.map(function (c) { return opt(c, true); }).join('') : '<p class="none">We couldn’t find that car. Message us on WhatsApp with your car name and we’ll tell you the right size.</p>';
+      var r = CARS.filter(function (c) {
+        var s = ' ' + (c.b + ' ' + c.m).toLowerCase().replace(/[^a-z0-9]+/g, ' '), ws = s.trim().split(' ');
+        if (s.indexOf(' ' + q.replace(/[^a-z0-9]+/g, ' ').trim()) >= 0) return true;          /* typed text starts a word */
+        for (var i = 0; i < ws.length; i++) { if (ws.slice(i).join('').indexOf(k) === 0) return true; }   /* joined words: wagonr, hondacity */
+        return false;
+      });
+      var fuzzy = false;
+      if (!r.length) {
+        var toks = q.split(/[^a-z0-9]+/).filter(Boolean);
+        r = CARS.filter(function (c) { var ws = words(c); return toks.length && toks.every(function (t) { return tokOk(t, ws); }); });
+        fuzzy = r.length > 0;
+      }
+      title.textContent = r.length ? (fuzzy ? 'Did you mean' : r.length + ' match' + (r.length > 1 ? 'es' : '')) : 'No match';
+      var wa = 'https://wa.me/919625775563?text=' + encodeURIComponent('Hi VROQO, what is the wiper size for my car: ' + inp.value.trim() + '?');
+      list.innerHTML = r.length ? r.map(function (c) { return opt(c, true); }).join('')
+        : '<div class="none"><p>We don’t have “' + esc(inp.value.trim()) + '” listed yet. Send us your car name and year on WhatsApp and we’ll tell you the exact size, usually within minutes.</p>'
+          + '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">Ask on WhatsApp</a>'
+          + '<button type="button" class="back none-back">Browse all car companies</button></div>';
     }
     /* phones: keep the sheet inside the visible area when the keyboard opens */
     var vv = window.visualViewport;
@@ -201,7 +240,7 @@ window.V = (function () {
     inp.oninput = function () { search(inp.value); };
     list.onclick = function (e) {
       var t = e.target.closest('button'); if (!t) return;
-      if (t.classList.contains('back')) { showBrands(); return; }
+      if (t.classList.contains('back')) { inp.value = ''; showBrands(); return; }
       if (t.dataset.b) { showModels(t.dataset.b); return; }
       if (t.dataset.i) { close(); go(CARS[+t.dataset.i].url); }
     };

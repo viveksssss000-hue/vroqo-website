@@ -260,6 +260,17 @@
     else if ((m = yr.match(/(?:up to|till|before|pre)\s*(\d{4})/i))) r = [0, +m[1]];
     return { c: c, base: norm(base), toks: norm(base).split(' '), brand: norm(c.b.replace('Maruti Suzuki', 'Maruti')), r: r, label: c.b.replace('Maruti Suzuki', 'Maruti') + ' ' + c.m };
   });
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
   function findCars(t) {
     var n = ' ' + norm(t).replace(/maruti suzuki/g, 'maruti') + ' ', hits = [];
     IDX.forEach(function (e) {
@@ -267,7 +278,17 @@
       if (!ok) { var joined = e.base.replace(/ /g, ''); if (joined.length >= 4 && n.replace(/ /g, '').indexOf(joined) >= 0) ok = true; }
       if (ok) hits.push({ e: e, score: e.base.length + (n.indexOf(' ' + e.brand + ' ') >= 0 ? 2 : 0) });
     });
-    if (!hits.length) return [];
+    if (!hits.length) {
+      /* typo fallback: every word of a car name (4+ letters) is within 1-2 letters of a word typed ("swfit", "cretta") */
+      var said = n.trim().split(' ');
+      IDX.forEach(function (e) {
+        var long = e.toks.filter(function (k) { return k.length >= 4; });
+        if (!long.length || long.length < e.toks.length - 1) return;
+        var ok = long.every(function (k) { return !/\d/.test(k) && said.some(function (w) { return w.length >= 4 && !/\d/.test(w) && lev(w, k) <= (k.length >= 7 ? 2 : 1); }); });
+        if (ok) hits.push({ e: e, score: e.base.length });
+      });
+      if (!hits.length || hits.length > 4) return [];
+    }
     var best = Math.max.apply(null, hits.map(function (h) { return h.score; }));
     hits = hits.filter(function (h) { return h.score >= best - 2; });
     var maxLen = Math.max.apply(null, hits.map(function (h) { return h.e.base.length; }));

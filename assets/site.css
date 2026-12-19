@@ -822,6 +822,9 @@ body:has(.buybar.show) .cfab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .chi{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
 .chi b{display:block;font-size:14px}.chi span{font-size:12px;color:var(--muted)}
 .che{color:var(--muted);font-size:13.5px;text-align:center;padding:24px 8px}
+.sheet .none p{margin-bottom:16px}.sheet .none .btn-wa{display:inline-flex;margin-bottom:10px}.sheet .none .none-back{display:block}
+/* phones: compact round chat button so it never covers the finder tabs or text */
+@media (max-width:879px){.cfab{width:50px;height:50px;padding:0;justify-content:center;right:12px}.cfab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cfab::after{right:4px;top:4px}}
 /* ==== 70-motion.css ==== */
 /* ---------- Motion: gentle, and none for people who ask for less ---------- */
 /* smooth cross-fade between pages in browsers that support it */
