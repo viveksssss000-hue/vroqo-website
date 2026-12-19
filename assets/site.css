@@ -4,7 +4,7 @@
   /* surfaces */
   --bg:#FAF8F4; --paper:#FFFFFF; --sand:#F4F0E7; --sand-2:#ECE6D9;
   /* text */
-  --ink:#0D1814; --ink-2:#2E3B35; --muted:#68746E; --faint:#9AA39E;
+  --ink:#0D1814; --ink-2:#2E3B35; --muted:#5E6A64; --faint:#66716B;
   /* lines */
   --line:#E7E2D7; --line-2:#F0ECE3;
   /* brand: Mercury emerald + ivory + gold */
@@ -29,6 +29,22 @@
   --fast:.18s; --med:.32s;
 }
 @media (max-width:899px){:root{--hd:60px}}
+/* ==== 00a-fonts.css ==== */
+/* Self-hosted Google Fonts (Fraunces italic, Plus Jakarta Sans), latin + latin-ext only. Made 20 Dec 2026 from fonts/google.css. */
+@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 500;font-display: swap;src: url(/assets/fonts/fraunces-latin-ext-6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjdPeQ7ZXk8kD6.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 500;font-display: swap;src: url(/assets/fonts/fraunces-latin-6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjeveQ7ZXk8g.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 600;font-display: swap;src: url(/assets/fonts/fraunces-latin-ext-6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjdPeQ7ZXk8kD6.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 600;font-display: swap;src: url(/assets/fonts/fraunces-latin-6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjeveQ7ZXk8g.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-ext-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-ext-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-ext-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 600;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-ext-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 700;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 800;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-ext-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yygg_vbd-E.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Plus Jakarta Sans';font-style: normal;font-weight: 800;font-display: swap;src: url(/assets/fonts/plus-jakarta-sans-latin-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 /* ==== 01-base.css ==== */
 /* Reset and base elements */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -146,7 +162,7 @@ s{color:var(--faint)}
 .ft-brand p{margin:18px 0 20px;max-width:34ch;line-height:1.6}
 .ft-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;transition:border-color var(--fast)}
 .ft-wa:hover{border-color:var(--gold-2)}.ft-wa .ic{width:18px;height:18px;color:#3DDC84}
-.site-footer h4{color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.site-footer .ft-h{color:#fff;font-weight:700;line-height:1.4;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
 .site-footer nav a,.site-footer nav span{display:block;padding:5px 0;overflow-wrap:anywhere}
 .site-footer nav a:hover{color:#fff}
 .ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.45)}
@@ -212,7 +228,7 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 .hero-proof li{display:flex;flex-direction:column}
 .hero-proof b{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.02em;color:#fff}
 .hero-proof span{font-size:12.5px;color:rgba(255,255,255,.62)}
-.hero-proof s{color:rgba(255,255,255,.45)}
+.hero-proof s{color:rgba(255,255,255,.62)}
 
 /* car finder card */
 .finder{background:var(--paper);color:var(--ink);border-radius:var(--r-xl);padding:clamp(16px,2vw,22px);box-shadow:var(--sh-3)}
@@ -696,6 +712,7 @@ table.chart .tlink{font-size:13.5px;font-weight:700;color:var(--em-600)}
 .guide-inline{margin:8px 0 0;font-size:14.5px;color:var(--muted);line-height:1.8}
 .guide-inline a{color:var(--em-600);text-decoration:underline;text-underline-offset:3px}
 .guide p+p,.guide p+.tbl+p{margin-top:14px}.guide h2+p{margin-top:0}
+.carfacts .prose{padding:4px 0 0;max-width:760px}.carfacts .prose p{font-size:15.5px}
 /* ==== 60-overlays.css ==== */
 /* ---------- Car picker (bottom sheet on phones, dialog on desktop) ---------- */
 html.open{overflow:hidden}

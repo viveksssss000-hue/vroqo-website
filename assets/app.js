@@ -358,7 +358,7 @@ window.V = (function () {
       var m = SP.filter(function (x) { return x.d === d && x.p === p; })[0];
       if (!m) { pre.innerHTML = '<p class="sph">' + (d ? 'Now pick the passenger side size.' : 'Select both sizes to see your pair.') + '</p>'; if (bar) bar.classList.remove('show'); return; }
       var fits = m.c.length ? 'Fits: ' + m.c.join(', ') + (m.n > m.c.length ? ' + more' : '') : 'Check both lengths before ordering';
-      pre.innerHTML = '<div class="spair"><img src="/assets/m/pair-set-2pc-main.jpg" width="800" height="800" alt="VROQO wiper pair"><div><b>' + d + '″ + ' + p + '″ pair</b><span>' + MM[d] + ' mm + ' + MM[p] + ' mm · Set of 2</span><span class="sfit">' + esc(fits) + '</span></div></div><div class="price"><b>₹768</b><s>₹1,398</s><em>45% off</em></div>' + amzBtn(m.a, 'Buy now on Amazon');
+      pre.innerHTML = '<div class="spair"><img src="/assets/m/pair-set-2pc-main.webp" width="800" height="800" alt="VROQO wiper pair"><div><b>' + d + '″ + ' + p + '″ pair</b><span>' + MM[d] + ' mm + ' + MM[p] + ' mm · Set of 2</span><span class="sfit">' + esc(fits) + '</span></div></div><div class="price"><b>₹768</b><s>₹1,398</s><em>45% off</em></div>' + amzBtn(m.a, 'Buy now on Amazon');
       if (bar) { $('b', bar).textContent = d + '″ + ' + p + '″ wiper pair'; $('span', bar).textContent = '₹768 · 45% off'; $('a', bar).href = 'https://www.amazon.in/dp/' + m.a; bar.classList.add('show'); }
     }
     cd.onclick = function (e) { var b = e.target.closest('.schip'); if (!b) return; d = b.dataset.d; p = null; upd(); };
