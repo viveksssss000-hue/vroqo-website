@@ -160,13 +160,45 @@ window.V = (function () {
     e.preventDefault(); var img = a.querySelector('img'); V.go(h, img);
   });
 })(window.V);
+/* ==== 16-hero-wipe.js ==== */
+(function (V) {
+  'use strict';
+  /* ---------- hero wipe: the wiper sweeps the rain off the hero photo (css/20-home.css) ---------- */
+  var R = V.R, rain = V.$('.hero-rain'), blade = V.$('.hero-blade');
+  if (!rain || !blade || !R.classList.contains('v-wipe')) return;
+  try { sessionStorage.setItem('vwiped', '1'); } catch (e) { }
+  var box = rain.parentNode;
+  function size() { var w = box.clientWidth, h = box.clientHeight; blade.style.setProperty('--wl', Math.ceil(Math.sqrt(w * w / 4 + h * h)) + 'px'); }
+  size();
+  rain.style.animation = blade.style.animation = 'none';           /* JS is here: it runs the show, not the CSS safety fade */
+  var set = function (a) { rain.style.setProperty('--wa', a + 'deg'); blade.style.setProperty('--wa', a + 'deg'); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var DELAY = 650, DUR = 1500, t0 = null;
+  function step(ts) {
+    if (t0 === null) t0 = ts;
+    var t = Math.min(1, Math.max(0, (ts - t0 - DELAY) / DUR));
+    set(ease(t) * 183);
+    if (t < 1) requestAnimationFrame(step);
+    else { rain.classList.add('done'); blade.classList.add('done'); setTimeout(function () { R.classList.remove('v-wipe'); }, 600); }
+  }
+  set(0); requestAnimationFrame(step);
+})(window.V);
 /* ==== 20-header.js ==== */
 (function (V) {
   'use strict';
   var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 1. header shadow once the page scrolls ---------- */
   var hd = $('.site-header');
-  if (hd) { var onS = function () { hd.classList.toggle('scrolled', scrollY > 8); }; addEventListener('scroll', onS, { passive: true }); onS(); }
+  if (hd) { var onS = function () { hd.classList.toggle('scrolled', scrollY > 8); var max = D.documentElement.scrollHeight - innerHeight; hd.style.setProperty('--sp', max > innerHeight * 1.5 ? Math.min(1, scrollY / max).toFixed(4) : 0); }; addEventListener('scroll', onS, { passive: true }); onS(); }
+  /* ---------- phone menu ---------- */
+  var mb = $('.hd-menu'), mm = $('#mmenu');
+  if (mb && mm) {
+    var set = function (on) { mb.setAttribute('aria-expanded', on ? 'true' : 'false'); mm.hidden = !on; };
+    mb.addEventListener('click', function () { set(mm.hidden); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mm.hidden) { set(false); mb.focus(); } });
+    D.addEventListener('click', function (e) { if (!mm.hidden && !e.target.closest('.site-header')) set(false); });
+    addEventListener('resize', function () { if (innerWidth > 899 && !mm.hidden) set(false); });
+  }
 })(window.V);
 /* ==== 30-picker.js ==== */
 (function (V) {
