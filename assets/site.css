@@ -510,7 +510,7 @@ html.chat-open .fpill{opacity:0;pointer-events:none}
 .al-glow{opacity:clamp(0,(var(--p) - .86) * 8,1);stroke-dasharray:900;stroke-dashoffset:calc(900px * (1 - clamp(0,(var(--p) - .86) * 8,1)));filter:drop-shadow(0 0 6px rgba(233,205,139,.9))}
 .anat-copy{position:relative;z-index:2;display:grid;gap:28px;max-width:520px}
 .anat-step .kicker{color:var(--gold-2)}
-.anat-step h3{font-family:var(--f-accent);font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 10px}
+.anat-step h2{font-family:var(--f-accent);font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 10px}
 .anat-step p:not(.kicker){color:rgba(255,255,255,.78);font-size:clamp(15px,1.4vw,17px);line-height:1.6;max-width:44ch}
 .anat-step .btn{margin-top:18px}
 .anat-dots{display:none}
