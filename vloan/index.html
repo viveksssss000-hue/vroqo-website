@@ -58,18 +58,24 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "s4eiHcN3vXlMsn37kIB2qA==", "i": "6HFo2HAsKvm9qLrD", "c": "Vl6t6G2xR4PcYovRpIumeNicTsQIb/rRGikX534+eTvWNG1GKSwUnKjIOcfEJxoqa2OnuthfUSAen00Q78sdNfjmAzt9Ej+/k4dFc0y1cvUkVojtEOVCaUN+8PMwU85oBSa1+8IrdscBxHbQ8Bs7VjHNQAOUdzW7epyMRiha9HRWStSz81o2KeGsQoyagY4yR3UluPPXXkWSuDkhuK7HBWpFTluNPqtAtJFcPI6HCialN9Lv97XkOq1nYn5M0nk/kTtOHSuUG0UanoIHd1EM6qGWhRlwUXVTRml1EpI0FPvVLe/KCSxFsHv8UmpYA8wwctvA153M3427c4MPHHtUNhTwHQtPJE8sWPVu0uXjEe8DxM9Prv+t7YpGBNDsO+GManUejthtM2FHTkOzCF5rwpE6Q+DuF5AE3bo7zVDd/cVPCJmpv8C6NNf+NlmMh8M6hidgJ7EdJJqof+ftyuWusgccfdqLRq97ehMduVBrVaMlnOwYsg7GXQ3h/G0gNWHGC94IGVbJMXoZ7CyAQsB2VYOstoSBbrEQFOoflz4ZsLH/yOZdbQf2mrOgGjQ+gpTSHQ89mRNm8KOOp68BB5xq16AMK5FTE5DUrJQfuR/NwwjWySWDsTe1MrvSA5gp5vW9/Lip61Gwhub2voQKzzAPXQjZ+CnzRur6T8/w+4v7io/1/MOm+URT36RZ7s8ezbU7W/bEZx6kkS2YtLrasgewRh5GrIQVpdR2Uk+krfB5jhGJNBLI6NstvyVhyYbYDnnGi+VySajbFsaLYtUIu/bE1ShjY7Dy7KWkzE5IBeTXJx3w+gdxaTNm3ZxsSC7NXlxCc2yRAsg6GkPLMZoLrmJD4znM3q35Q05LEK3hPIlMfZKHpNz9cM0+YKJNBXOq4UurvvgFJ3esLY5P62SvfIV8CS/iBhSK1r76", "n": 1000000};
+const BLOB={"s": "HqFHXWZt7gDaGp7VHLNdcA==", "i": "vfErjNkh/fViQmcN", "c": "HpMkxdJp07AJ+rqhiHndsygcyEfFcVzecxH/x5ENG3Mza8JAsv8XxFTXklUmztw3ikhF6F04stfZeKwXfifTWKYhtkcbjgz2CEqr/9Z/N80LJmbqcXjhAI3E2KOLRnt5sYz7VGfQlDBVhY3QKmEjKLhO4k6OW35mcHnoVlXOkXZBf6ZwhioF+I6BLR5MYbvXsx14toHp4AO84nt3hWWCphYIzOVz288T3E90eO31vCk/qoMFBzlXhvaeYzNXTR97HTwf/y8AZHkWQeGZkGUlodEmMlYIlqSHkMgXmt/KwzrP1F2cXRix5LDQE5R4C/PEIkOP4PwvU1UMkqPddLgxmwC4+pu2pvQal3meSXC1PsyK+GRLcIDTc2UxNa6HHFyzV70v4Hv3vmRV609BnW9ooN9rZ31MqoGz0tz1HqRduzBJBo4kvt6HVR+UfbFywdGPT2xJv544e4BmFiD1oG66Xi3UJMDE60ztTXUwkYaRkBXDG0qsuChvjh8Y76is80PCjDVS6Fhu3jgB6+vPXM39VcqNbTQ3NwUjYacCQZIlFugH6uKdJtUbnZ4CSuxaUWM+YIuKNAdL/2BpUubzYX/q89Fgc9s+uA0Xr6XDHpX7ckuVH7IIPntXB6/EBknTcVWDK0CBdQzxIiGshiGCwNM/3j7KIB6FNTHwn0SkR1xpnSRCa9UoJtGO/n7yGNVipKUhO8bYINpietx236PiX4NU/2vQkzXJkXfBHsmE0LtRnxizhIvvJmdPh08kdjRszxRFrks+W7sX25+eiBYr34vjUTWPD1Gav76RUQb3SW4vPA1KQYMPdKEciClZuEzXFuwzy7Q7DJJw8nVfjBrMclDuv3qylmqNec0/hVt7u43MONwwcMw2EnND5ac3mtrL2CHtkyzbgfGWXUkCTedb/sKncQQoCdiaDVDK", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mlabel=(y,m)=>MON[m]+" "+y;
 
-async function unlock(pw){
-  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(BLOB.s),iterations:BLOB.n,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+async function keyFromPw(pw){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(BLOB.s),iterations:BLOB.n,hash:"SHA-256"},base,256));
+}
+async function openWith(kb){
+  const key=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(BLOB.i)},key,b64(BLOB.c));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+const enc=a=>btoa(String.fromCharCode(...a));
+function remember(pw,kb){try{localStorage.setItem("vl_pw",pw);localStorage.setItem("vl_k",JSON.stringify({s:BLOB.s,k:enc(kb)}))}catch(x){}}
+function show(D){document.getElementById("lockv").style.display="none";document.getElementById("app").hidden=false;render(D);}
 
 const ord=d=>d+(d%10==1&&d!=11?"st":d%10==2&&d!=12?"nd":d%10==3&&d!=13?"rd":"th");
 function render(D){
@@ -77,7 +83,7 @@ function render(D){
   const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
   const now=new Date(),today=now.getDate();
   const byDay=L.filter(l=>l.day).sort((x,y)=>x.day-y.day);const next=byDay.find(l=>l.day>=today)||byDay[0];
-  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="localStorage.removeItem('vl_pw');location.href='/vloan/'">Lock</button></div></header>
+  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="localStorage.removeItem('vl_pw');localStorage.removeItem('vl_k');location.href='/vloan/'">Lock</button></div></header>
   <div class="cards">
    <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
    <div class="card"><div class="k">Next EMI</div><div class="v">${next?ord(next.day):"—"}</div><div class="s">${next?next.name+" · "+inr(next.emi):"EMI dates not added yet"}</div></div>
@@ -89,18 +95,20 @@ function render(D){
 }
 
 document.getElementById("f").addEventListener("submit",async e=>{
-  e.preventDefault();const pwv=document.getElementById("pw").value;const err=document.getElementById("err"),btn=document.getElementById("go");
+  e.preventDefault();const pw=document.getElementById("pw").value;const err=document.getElementById("err"),btn=document.getElementById("go");
   err.textContent="";btn.textContent="Opening…";btn.disabled=true;
-  try{const D=await unlock(document.getElementById("pw").value);
-    localStorage.setItem("vl_pw",pwv);document.getElementById("pw").value="";
-    document.getElementById("lockv").hidden=true;document.getElementById("lockv").style.display="none";
-    document.getElementById("app").hidden=false;render(D);}
+  try{const kb=await keyFromPw(pw);const D=await openWith(kb);remember(pw,kb);document.getElementById("pw").value="";show(D);}
   catch(x){err.textContent="Wrong password.";}
   btn.textContent="Open";btn.disabled=false;
 });
-(async()=>{const s=localStorage.getItem("vl_pw");if(!s)return;
-  try{const D=await unlock(s);document.getElementById("lockv").style.display="none";
-    document.getElementById("app").hidden=false;render(D);}catch(x){localStorage.removeItem("vl_pw");}})();
+(async()=>{let pw=null,saved=null;try{pw=localStorage.getItem("vl_pw");saved=JSON.parse(localStorage.getItem("vl_k")||"null")}catch(x){}
+  if(!pw)return;
+  const lk=document.getElementById("lockv");lk.querySelector("form").innerHTML='<h1>Opening…</h1><p>One moment.</p>';
+  try{let kb;
+    if(saved&&saved.s===BLOB.s){kb=b64(saved.k)}else{kb=await keyFromPw(pw);remember(pw,kb)}
+    show(await openWith(kb));}
+  catch(x){try{localStorage.removeItem("vl_pw");localStorage.removeItem("vl_k")}catch(y){}location.reload();}
+})();
 </script>
 </body>
 </html>
