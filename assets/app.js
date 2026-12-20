@@ -520,7 +520,7 @@ window.V = (function () {
     var b = e.target.closest('[data-d][data-p]'); if (!b) return; d = b.dataset.d; p = b.dataset.p; show('pair'); updPair(); setUrl();
     $('.zvis').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   }
-  $('.zpops').onclick = pick; $('.zalls').onclick = pick;
+  var zpo = $('.zpops'); if (zpo) zpo.onclick = pick; $('.zalls').onclick = pick;
   /* ---- single ---- */
   function updSingle() {
     $$('.zc', $('#zs')).forEach(function (b) { var on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
