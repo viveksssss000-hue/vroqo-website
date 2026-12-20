@@ -10,7 +10,7 @@
 :root{--em:#0E5A43;--em2:#0A4433;--iv:#FAF7F0;--gold:#B8913A;--ink:#1D2420;--mut:#5E6A64;--line:#E6E0D2;--card:#fff;--warn:#9A5B12}
 *{box-sizing:border-box}
 body{margin:0;background:var(--iv);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 60px}
 .lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .lock form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 .lock h1{margin:0 0 4px;font-size:20px;color:var(--em)}
@@ -56,7 +56,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "7aRvPzqXplTizSAcAeJC7w==", "i": "kaKOc6YcyYEQ88sn", "c": "/6Q3AMkV/lzs6awT+KeWw3K7iBbrHJpiSwvcQlOV1A63aUg8xeVN3EKa9GQQMBlYKChPTrfF4N8QIpqV/7loGc89rRq2IKM2zfgPSo7liZ6bFnM2LgfcB/o/Z8TDe8Si1OTvWUjSfHtC+9vo1CoTu/lQg1jmfaxpWRXFaDSEdpfyCqpvuIfOdJSDMNmQ/5mp9bzt8z4n5TkuUydWQZ3LaHqgX2LKBN1zH3H5rrcjcs9Fi108r4JWVM0twwbYzyfSWA7YTnpTx7s6Q7cyQbZzKIlsU0qLCbDRuZSrFoW+MwW9fagsgNwWY0jbEfPxnazoavQPRrJOxd9KTq0cS3HU+onbTJd/BHP/KAjPDPY52k5r0po1QCgvF5ZLG9g1aymCakP/Un9tbSWdX99uOUAdAOlrOsSvrBpWza2cVFO8CI8Fpkrgj+COWwtzuWV1ZKU7PIkLS6O/WnM9/vpKrRDMBlRtMSJaKxGEneEOlvoOQfhI+qUeBNP7RblmnkPgkxHPvT7XAZc9lMwVheUvg22xIyupxaN+1OnaqdEYSahwo6mLj0OS9inGPmtCiGhRNoVZL3vn37RBreem3HEKhxPVgnKw3t/1cABhb30tCex6mgFolMNE5spoZAeVS9fyvtgLddfI91qGXrv0s0tRBzpV94kbloJtOBttX0FhUz/JBbJylC/nnrBv8S1hUafGtbdQ1Fx4O8965RXfDqdaylOqSg1PCR9EENz/zWmQKQ6Jqxo1EY0SqEB7WHsk/YOJu7J0/+RB8gv4JUHT4wAIvUwEU3rbXeQJ1hpX2+Jleqw9sEloWoO2pvSI/gXPOdlWKZ1FHV2m8i2f1TqTR+ubQbqTNVcHANfn3Uq+ag==", "n": 1000000};
+const BLOB={"s": "HpZAjUzs5wrTiysdWkLOWA==", "i": "SPzE6HJPCHk29Mpt", "c": "E8WrEc5g2yd2Nl/ETqwP2yUe7nVmpRVJAaoT8qBlr9LU8jY+nHUjof4KgmtIn1IK8Qic/PCTWgyXCnq5D6N6KlkZtQGKd1TpOsssCkRyhnBMb2XxKf4KSjmhhodbzgeu9P6VW3BdoMnyoAbfHOgntoAFN3uxANt3KvQ5yJ1hwJ3ZI/oPSwCNf93d6a/XFqCHQFtXGJG9V1kVZfcaUiZuxtoFhyQNb7PCohpIaD5oJonxPfRjUpOOkvAP/Amm7+k0a2ET8M+MNDj5aw4+G/jk0GRf+tWkl37T7o9TMbPBxSx7Serzs/7FhrHssStbeAwVfz2nUd0N2U5kFaEdSP20M1KmPjoplcqiRs8M1J5ktwMM6JzC9AN50Otrdur4OuYYSNHprW52t8tXs4LSRWUV4bjg6jp2GGzahwfHYn6X22NefQ2ZYbCEidwwiBiNx+zoC0P0mr3vVP6wkwIGPEjPzuJm5rvf9nsgB/Ijjp+El8UWXwpUfWIvmYdMMKB+cXBB9kN/dUFWHhw+jdoFPnUmQ+API8Flsx5OKvY0moXhbulj1WQ3HEGdtOA2nGDXgHUzwYPFJB9SeAAtXeAowBibg2E7glNqcA7C9Rloep24E26iQLaQcy3/mxVGLvDarvXEmV/cR9808vWhCNWASOgSpILUx3l3rsVP/7J1ve/HX4yPlXj+tTzfNFSYazN8xam+MHJ5deVPNdxlMSTAcqrVs3hwQn9sI/VUCqD+xa1pQb2YJhkVhlpKl+3Oj7qTCZiIbfiQEgIDuqnA1OJEA6i7A/2bkXzlbyC4qmQeWb6denRRxJJn2MjlJ90QImtkvSal1H710kGGHMulnWn77BtLDXDwj/5lu3J1TQ==", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -69,62 +69,20 @@ async function unlock(pw){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-// month-by-month plan for one loan: interest on the balance, the rest of the EMI repays it
-function plan(l){
-  const r=(l.rate||0)/1200, rows=[]; let b=l.amount;
-  for(let i=0;i<480&&b>0.5;i++){
-    const int=b*r; let pay=Math.min(l.emi,b+int);
-    if(l.emi<=int){l.never=true;break}
-    b=b+int-pay; rows.push({pay,int,prin:pay-int,bal:b});
-  }
-  return rows;
-}
-
+const ord=d=>d+(d%10==1&&d!=11?"st":d%10==2&&d!=12?"nd":d%10==3&&d!=13?"rd":"th");
 function render(D){
-  const [y0,m0]=D.first_emi_month.split("-").map(Number);
-  const L=D.loans.map(l=>({...l,rows:plan(l)}));
-  const months=Math.max(...L.map(l=>l.rows.length));
-  const at=i=>{const t=m0-1+i;return [y0+Math.floor(t/12),t%12]};
-  const T={amt:0,emi:0,int:0,pay:0};
-  L.forEach(l=>{l.int=l.rows.reduce((a,x)=>a+x.int,0);l.pay=l.rows.reduce((a,x)=>a+x.pay,0);
-    T.amt+=l.amount;T.emi+=l.emi;T.int+=l.int;T.pay+=l.pay;
-    const e=at(l.rows.length-1);l.end=mlabel(e[0],e[1]);});
-  const unknown=L.filter(l=>l.rate==null);
-  const last=at(months-1);
-
+  const L=[...D.loans].sort((a,b)=>(a.day||99)-(b.day||99));
+  const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
+  const now=new Date(),today=now.getDate();
+  const next=L.find(l=>l.day&&l.day>=today)||L.find(l=>l.day);
   let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><button onclick="location.reload()">Lock</button></header>
   <div class="cards">
-   <div class="card"><div class="k">Total amount</div><div class="v">${inr(T.amt)}</div><div class="s">${L.length} loans</div></div>
-   <div class="card"><div class="k">Monthly EMI now</div><div class="v">${inr(T.emi)}</div><div class="s">${inr(T.emi*12)} a year</div></div>
-   <div class="card"><div class="k">Interest still to pay</div><div class="v">${inr(T.int)}</div><div class="s">only loans with a known rate</div></div>
-   <div class="card"><div class="k">Last EMI (estimate)</div><div class="v">${mlabel(last[0],last[1])}</div><div class="s">${months} months from ${mlabel(y0,m0-1)}</div></div>
+   <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
+   <div class="card"><div class="k">Next EMI</div><div class="v">${next?ord(next.day):"—"}</div><div class="s">${next?next.name+" · "+inr(next.emi):"EMI dates not added yet"}</div></div>
   </div>
-  <h2>1. All loans</h2><div class="tbl"><table><tr><th>#</th><th class="l">Lender / loan</th><th>Amount</th><th>Rate</th><th>Monthly EMI</th><th>EMIs left</th><th>Last EMI</th><th>Interest to pay</th><th>Total to pay</th></tr>`;
-  L.forEach((l,i)=>{const u=l.rate==null;
-    h+=`<tr><td>${i+1}</td><td class="l">${l.name}</td><td>${inr(l.amount)}</td><td>${u?"Not known":l.rate.toFixed(2)+"%"}</td><td>${inr(l.emi)}</td>
-    <td class="${u?"est":""}">${u?"at least ":""}${l.rows.length}</td><td class="${u?"est":""}">${u?"not before ":""}${l.end}</td><td>${u?"—":inr(l.int)}</td><td class="${u?"est":""}">${inr(l.pay)}</td></tr>`});
-  h+=`<tr class="tot"><td></td><td class="l">Total</td><td>${inr(T.amt)}</td><td></td><td>${inr(T.emi)}</td><td></td><td>${mlabel(last[0],last[1])}</td><td>${inr(T.int)}</td><td>${inr(T.pay)}</td></tr></table></div>`;
-
-  // year by year
-  const Y={};
-  for(let i=0;i<months;i++){const [y]=at(i);Y[y]=Y[y]||{pay:0,int:0,bal:0};
-    L.forEach(l=>{const x=l.rows[i];if(x){Y[y].pay+=x.pay;Y[y].int+=x.int}});
-    Y[y].bal=L.reduce((a,l)=>a+(l.rows[i]?l.rows[i].bal:0),0);}
-  h+=`<h2>2. Year by year</h2><div class="tbl"><table><tr><th>Year</th><th>EMIs paid</th><th>Interest</th><th>Loan repaid</th><th>Left at year end</th></tr>`;
-  let yp=0,yi=0;
-  Object.keys(Y).forEach(y=>{const r=Y[y];yp+=r.pay;yi+=r.int;
-    h+=`<tr><td>${y}</td><td>${inr(r.pay)}</td><td>${inr(r.int)}</td><td>${inr(r.pay-r.int)}</td><td>${inr(r.bal)}</td></tr>`});
-  h+=`<tr class="tot"><td>Total</td><td>${inr(yp)}</td><td>${inr(yi)}</td><td>${inr(yp-yi)}</td><td>${inr(0)}</td></tr></table></div>`;
-
-  // month by month
-  h+=`<details open><summary>3. Month-by-month repayment schedule</summary><div class="tbl" style="max-height:70vh"><table><tr><th>Month</th>${L.map(l=>`<th>${l.name}</th>`).join("")}<th>Total EMI</th><th>Balance left</th></tr>`;
-  const col=L.map(()=>0);let gt=0;
-  for(let i=0;i<months;i++){const [y,m]=at(i);let t=0,b=0;
-    const cells=L.map((l,k)=>{const x=l.rows[i];if(!x)return "<td>—</td>";t+=x.pay;col[k]+=x.pay;b+=x.bal;return `<td>${inr(x.pay)}</td>`}).join("");
-    gt+=t;h+=`<tr><td>${mlabel(y,m)}</td>${cells}<td><b>${inr(t)}</b></td><td>${inr(b)}</td></tr>`;}
-  h+=`<tr class="tot"><td>Total</td>${col.map(c=>`<td>${inr(c)}</td>`).join("")}<td>${inr(gt)}</td><td>${inr(0)}</td></tr></table></div></details>`;
-
-  h+=`<div class="note"><b>Estimates.</b> ${D.note}${unknown.length?` The interest rate is not known for ${unknown.map(l=>l.name).join(", ")}: for these the schedule charges no interest, so their real EMIs will run <b>longer</b> than shown.`:""}</div>`;
+  <div class="tbl"><table><tr><th class="l">EMI date</th><th class="l">Loan</th><th>EMI</th><th>Loan amount</th></tr>`;
+  L.forEach(l=>{h+=`<tr><td class="l">${l.day?ord(l.day)+" of every month":'<span class="mono">date not added</span>'}</td><td class="l">${l.name}</td><td><b>${inr(l.emi)}</b></td><td>${inr(l.amount)}</td></tr>`});
+  h+=`<tr class="tot"><td class="l">Total</td><td></td><td>${inr(T.emi)}</td><td>${inr(T.amt)}</td></tr></table></div>`;
   document.getElementById("app").innerHTML=h;
 }
 
