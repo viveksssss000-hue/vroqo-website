@@ -58,7 +58,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "HqFHXWZt7gDaGp7VHLNdcA==", "i": "vfErjNkh/fViQmcN", "c": "HpMkxdJp07AJ+rqhiHndsygcyEfFcVzecxH/x5ENG3Mza8JAsv8XxFTXklUmztw3ikhF6F04stfZeKwXfifTWKYhtkcbjgz2CEqr/9Z/N80LJmbqcXjhAI3E2KOLRnt5sYz7VGfQlDBVhY3QKmEjKLhO4k6OW35mcHnoVlXOkXZBf6ZwhioF+I6BLR5MYbvXsx14toHp4AO84nt3hWWCphYIzOVz288T3E90eO31vCk/qoMFBzlXhvaeYzNXTR97HTwf/y8AZHkWQeGZkGUlodEmMlYIlqSHkMgXmt/KwzrP1F2cXRix5LDQE5R4C/PEIkOP4PwvU1UMkqPddLgxmwC4+pu2pvQal3meSXC1PsyK+GRLcIDTc2UxNa6HHFyzV70v4Hv3vmRV609BnW9ooN9rZ31MqoGz0tz1HqRduzBJBo4kvt6HVR+UfbFywdGPT2xJv544e4BmFiD1oG66Xi3UJMDE60ztTXUwkYaRkBXDG0qsuChvjh8Y76is80PCjDVS6Fhu3jgB6+vPXM39VcqNbTQ3NwUjYacCQZIlFugH6uKdJtUbnZ4CSuxaUWM+YIuKNAdL/2BpUubzYX/q89Fgc9s+uA0Xr6XDHpX7ckuVH7IIPntXB6/EBknTcVWDK0CBdQzxIiGshiGCwNM/3j7KIB6FNTHwn0SkR1xpnSRCa9UoJtGO/n7yGNVipKUhO8bYINpietx236PiX4NU/2vQkzXJkXfBHsmE0LtRnxizhIvvJmdPh08kdjRszxRFrks+W7sX25+eiBYr34vjUTWPD1Gav76RUQb3SW4vPA1KQYMPdKEciClZuEzXFuwzy7Q7DJJw8nVfjBrMclDuv3qylmqNec0/hVt7u43MONwwcMw2EnND5ac3mtrL2CHtkyzbgfGWXUkCTedb/sKncQQoCdiaDVDK", "n": 1000000};
+const BLOB={"s": "Y4y9fd99+ZC2c9dF2U6HWA==", "i": "CW84RcYZ+O/5LyCF", "c": "yYrrZMrH28nUQB4UyhlHPIxMlGkOE2okwmJn+UD7xYtdeOmxF8FePUN52MRsdKefnWQMvte9plthb7MPFOibmmtSuDcQvdzetO5k0fxaIki6IV2yR7fTDd6r2cuVmCoCiZoSf8+j31SUDlzP6+cgw1+8f4AerCK3ZeBAq2JyXTpgRicLFfwdAJ6NCBbgnG3g2HSt3KuV3+FsDNnTtntRu7c2GaXjfNRlNfAnpjBUwLd1mTn2U9PVrIVCWJqG6Et5B/g1/oNvwpQoQNBf9Qk0nsxSyVvy7WeZ2Zt7nU+ZV/reM3RySgBDfLBew/Llk/mXW8CdaUjJFeKFqlyjMll90to5Sog3aOKzSoFR+B+6RUsdz1c7n9ivDbHyE/y10fNuQUVTpb0tlu7T26U25wR04Mg5BPe7go+NLpxRyboLptIfNcLXqkgonrXcJ3ueVEq630AAomTwNS0JBw8SPBhNfUzganJzPfmtRDS7lH1kgaSH8ozLjqldZ02YWlRUkcCbafg6xw/Kfjg9XwDoWeYlv55iIpMp0igooN3WYk7NcdGpamCtF5gAVorfnUTigEb8n0F56OsWLOKk1hF5Gtuju5nB80WDERT2AgJQaecfa7/M6qpPOf8DPM4RF2GY7Cw7pjPrafy9PHhPi6a1cI49LsZDHAHi0LsZTuxWOCXEhOKfBxq0DuOm0sIrIpaMPn+YkVpgfWQzFsiV3Sx14dxTudvboCyAp5BFPwRNcYYvmBV+KQe07FmY7GimnRFPIdWyOt7z2gQR02ewoHmm4Dw3y60lONP53K7L5dskDTUE9LAq9a1DN9qlV9qKhPbTb09KLEhPLqHcbl/15e2Dneq7mJ+eJiNYlPnI4c86e3fC0WLsz3wdLsfziSkPpwMMnDK52yDmt0lo6QkDcgqTwpXMGIpWDRXiKY1zQH6PBNN/IFCpHlpK2RTGkQ==", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -91,7 +91,47 @@ function render(D){
   <div class="tbl"><table><tr><th>#</th><th class="l">Loan</th><th>Interest</th><th>EMI</th><th class="l">EMI date</th><th>Loan amount</th></tr>`;
   L.forEach((l,i)=>{h+=`<tr><td>${i+1}</td><td class="l">${l.name}</td><td>${l.rate!=null?l.rate.toFixed(2)+"%":'<span class="mono">not known</span>'}</td><td><b>${inr(l.emi)}</b></td><td class="l">${l.day?ord(l.day):'<span class="mono">not added</span>'}</td><td>${inr(l.amount)}</td></tr>`});
   h+=`<tr class="tot"><td></td><td class="l">Total</td><td></td><td>${inr(T.emi)}</td><td></td><td>${inr(T.amt)}</td></tr></table></div><p class="mono">Sorted by interest rate, highest first: pay these off first. Loans with unknown rate are at the bottom.</p>`;
+  h+=`<h2>Monthly plan</h2><div id="plan"></div>`;
   document.getElementById("app").innerHTML=h;
+  window.__L=L;window.__D=D;plan(+(localStorage.getItem("vl_x")||0));
+}
+// month-by-month payoff: every loan gets its EMI; the extra amount, plus the EMI of
+// any loan already cleared, goes to the highest-interest loan still open
+function sim(L,extra){
+  const S=L.map(l=>({n:l.name,r:(l.rate||0)/1200,emi:l.emi,b:l.amount,end:0}));
+  let m=0,int=0;
+  while(S.some(s=>s.b>0.5)&&m<600){m++;let pool=extra;
+    S.forEach(s=>{if(s.b<=0.5){if(extra)pool+=s.emi;return}const i=s.b*s.r;int+=i;s.b+=i;const p=Math.min(s.emi,s.b);s.b-=p;if(extra)pool+=s.emi-p;});
+    for(const s of S){if(pool<=0)break;if(s.b<=0.5)continue;const p=Math.min(pool,s.b);s.b-=p;pool-=p;}
+    S.forEach(s=>{if(s.b<=0.5&&!s.end)s.end=m});}
+  return {m,int,S};
+}
+function when(m){const [y,mo]=window.__D.first_emi_month.split("-").map(Number);const t=mo-2+m;return MON[t%12]+" "+(y+Math.floor(t/12))}
+function yrs(m){const y=Math.floor(m/12),r=m%12;return (y?y+" yr ":"")+(r?r+" mo":"")}
+function plan(extra){
+  extra=Math.max(0,Math.round(+extra||0));try{localStorage.setItem("vl_x",extra)}catch(x){}
+  const L=window.__L,D=window.__D,sal=D.salary||0,emi=L.reduce((a,l)=>a+l.emi,0),left=sal-emi;
+  const A=sim(L,0),B=sim(L,extra);
+  let h=`<div class="tbl"><table>
+   <tr><td class="l">Salary</td><td>${inr(sal)}</td></tr>
+   <tr><td class="l">All EMIs</td><td>− ${inr(emi)}</td></tr>
+   <tr class="tot"><td class="l">Left after EMIs</td><td>${inr(left)}</td></tr>
+   <tr><td class="l">Extra to loans <span class="mono">(you choose)</span></td><td>− ${inr(extra)}</td></tr>
+   <tr class="tot"><td class="l">Left for home &amp; living</td><td style="color:${left-extra<0?"#B3261E":"inherit"}">${inr(left-extra)}</td></tr></table></div>
+  <p style="margin:16px 0 8px"><b>Pay extra every month:</b></p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+   ${[0,10000,20000,30000,40000,50000].map(v=>`<button onclick="plan(${v})" style="${v===extra?"":"background:transparent;color:var(--em);border:1px solid var(--em)"}">${v?inr(v):"None"}</button>`).join("")}
+   <input type="number" inputmode="numeric" placeholder="Other amount" value="${[0,10000,20000,30000,40000,50000].includes(extra)?"":extra}" onchange="plan(this.value)" style="width:140px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px">
+  </div>
+  <div class="cards" style="margin-top:14px">
+   <div class="card"><div class="k">All loans cleared</div><div class="v">${when(B.m)}</div><div class="s">${extra?"was "+when(A.m)+" · "+yrs(A.m-B.m)+" sooner":"in "+yrs(A.m)}</div></div>
+   <div class="card"><div class="k">Interest you will pay</div><div class="v">${inr(B.int)}</div><div class="s">${extra?"you save "+inr(A.int-B.int):"pay extra to save interest"}</div></div>
+  </div>
+  <div class="tbl"><table><tr><th>#</th><th class="l">Loan (extra goes here first)</th><th>Interest</th><th>Cleared without extra</th><th>Cleared with extra</th></tr>`;
+  L.forEach((l,i)=>{h+=`<tr><td>${i+1}</td><td class="l">${l.name}</td><td>${l.rate!=null?l.rate.toFixed(2)+"%":'<span class="mono">not known</span>'}</td><td>${when(A.S[i].end)}</td><td><b>${when(B.S[i].end)}</b></td></tr>`});
+  h+=`<tr class="tot"><td></td><td class="l">Total interest</td><td></td><td>${inr(A.int)}</td><td>${inr(B.int)}</td></tr></table></div>
+  <p class="mono">How it works: every loan keeps getting its EMI. The extra money goes to the loan at the top (highest interest). When a loan is cleared, its EMI also moves to the next loan down. Estimate: amounts are treated as what is left today, EMIs from ${when(1)}; loans with unknown interest are counted without interest.</p>`;
+  document.getElementById("plan").innerHTML=h;
 }
 
 document.getElementById("f").addEventListener("submit",async e=>{
