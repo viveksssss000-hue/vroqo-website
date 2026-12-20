@@ -50,7 +50,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
   <form id="f" autocomplete="off">
     <h1>Private page</h1>
     <p>Enter the password to open it.</p>
-    <input id="pw" type="password" autofocus aria-label="Password">
+    <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autofocus aria-label="Password">
     <button id="go" type="submit">Open</button>
     <button type="button" onclick="location.href='/vloan/?r='+Date.now()" style="width:100%;margin-top:8px;background:transparent;color:var(--em);border:1px solid var(--em)">Refresh page</button>
     <div class="err" id="err"></div>
@@ -58,7 +58,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "Hv6CSRySOScar7IABePgyg==", "i": "XJ09yMEZ3kKtvCce", "c": "fJxmhmlv/wjCovOuCC4+FBK61RL8A23usbeb6kiK7qFbMCBQggd0xtajwP7LQdw7gfCTVVNV5eTx5BbiI5Zo+zxZ3E2nsbmjfW+i/2ZKs29+HdncBa8b7pe+p1zwrx29E1FieLzkkwu91XdZToMByMg07Dq7GmApjrIFMOOFUm3IkWyqeM80zuQ02Opm48+moiRY/Oqx9CFDkruyMTWSmcc7O6KrOU2CRzaZSVG/aUSIpu3s4M8opN+U4jjjMDbk9F1X+NHs8LMUUPNnztTRyL9ikPCS8Vxu+zz2rwNfFaCOiqnz10GDQmHQgBGPOkEavJ7JnnEKT0N0FCLJcL0fxRbym/pWkEOEiHjxItHJnLKKc3aMIgaJTiEppbyobj+va9KmS4iFrIfmrXss89OggMFvwH+58YklPJW70BioxEYk3VWyXDaC54GGJ9dpqIOXq3dqd/S1d0plMQzCQxzipoWxbyFGVPqgs/2GJBOb7gKOjVGCHINTHhUjUNdFxq1P0VyC6YjoScUAwjhU8WcH/Av0rxgD54So4fBSniwWtpjsvLtBEQhvSLNARWrn0z/ZH/tv0/T/Mxjw2xV+orVQ9hKJMS3YZDLFvnVzQeP5bhB3OiHmgY+XaIoM4uSYynGhdxtGwpiSI8nyHy7t3IqyxGYNaXX0+fHtISZ7DgujlsjvoEyCdKeaj2M5GaYoBSadRnV4vvxqJ4o1gwD5vgwei9dqxrgplY916icPXLfCT77YL5Sf0KJfXrZtiaG3UI7MDpKEnx5hLhWbLmUyZrHDPFCg4tU6p2MjgjxF+5scf9dg8ZFFtcW2OXDj/CH3MkxIsZ0gNMSyyCfVF8yjhykZU/p8/qFEZMFFB/zC5pFpDlUagNy73jmRDiiPoWX8Pe0v0q02XzeL9tbUj18TKB8YUQ==", "n": 1000000};
+const BLOB={"s": "s4eiHcN3vXlMsn37kIB2qA==", "i": "6HFo2HAsKvm9qLrD", "c": "Vl6t6G2xR4PcYovRpIumeNicTsQIb/rRGikX534+eTvWNG1GKSwUnKjIOcfEJxoqa2OnuthfUSAen00Q78sdNfjmAzt9Ej+/k4dFc0y1cvUkVojtEOVCaUN+8PMwU85oBSa1+8IrdscBxHbQ8Bs7VjHNQAOUdzW7epyMRiha9HRWStSz81o2KeGsQoyagY4yR3UluPPXXkWSuDkhuK7HBWpFTluNPqtAtJFcPI6HCialN9Lv97XkOq1nYn5M0nk/kTtOHSuUG0UanoIHd1EM6qGWhRlwUXVTRml1EpI0FPvVLe/KCSxFsHv8UmpYA8wwctvA153M3427c4MPHHtUNhTwHQtPJE8sWPVu0uXjEe8DxM9Prv+t7YpGBNDsO+GManUejthtM2FHTkOzCF5rwpE6Q+DuF5AE3bo7zVDd/cVPCJmpv8C6NNf+NlmMh8M6hidgJ7EdJJqof+ftyuWusgccfdqLRq97ehMduVBrVaMlnOwYsg7GXQ3h/G0gNWHGC94IGVbJMXoZ7CyAQsB2VYOstoSBbrEQFOoflz4ZsLH/yOZdbQf2mrOgGjQ+gpTSHQ89mRNm8KOOp68BB5xq16AMK5FTE5DUrJQfuR/NwwjWySWDsTe1MrvSA5gp5vW9/Lip61Gwhub2voQKzzAPXQjZ+CnzRur6T8/w+4v7io/1/MOm+URT36RZ7s8ezbU7W/bEZx6kkS2YtLrasgewRh5GrIQVpdR2Uk+krfB5jhGJNBLI6NstvyVhyYbYDnnGi+VySajbFsaLYtUIu/bE1ShjY7Dy7KWkzE5IBeTXJx3w+gdxaTNm3ZxsSC7NXlxCc2yRAsg6GkPLMZoLrmJD4znM3q35Q05LEK3hPIlMfZKHpNz9cM0+YKJNBXOq4UurvvgFJ3esLY5P62SvfIV8CS/iBhSK1r76", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -76,7 +76,7 @@ function render(D){
   const L=[...D.loans].sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.emi-a.emi);
   const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
   const now=new Date(),today=now.getDate();
-  const next=L.find(l=>l.day&&l.day>=today)||L.find(l=>l.day);
+  const byDay=L.filter(l=>l.day).sort((x,y)=>x.day-y.day);const next=byDay.find(l=>l.day>=today)||byDay[0];
   let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="localStorage.removeItem('vl_pw');location.href='/vloan/'">Lock</button></div></header>
   <div class="cards">
    <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
