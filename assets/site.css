@@ -271,9 +271,9 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 /* car finder card */
 .finder{background:var(--paper);color:var(--ink);border-radius:var(--r-xl);padding:clamp(16px,2vw,22px);box-shadow:var(--sh-3)}
 .finder-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sand);border-radius:999px;padding:4px}
-.finder-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:background var(--fast),color var(--fast),box-shadow var(--fast)}
-.finder-tabs button .ic{width:17px;height:17px}
-.finder-tabs button.on{background:var(--paper);color:var(--ink);box-shadow:var(--sh-1)}
+.finder-tabs :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:background var(--fast),color var(--fast),box-shadow var(--fast)}
+.finder-tabs :is(button,a) .ic{width:17px;height:17px}
+.finder-tabs :is(button,a).on{background:var(--paper);color:var(--ink);box-shadow:var(--sh-1)}
 .finder-title{font-weight:700;font-size:16px;margin:18px 2px 12px}
 .selrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sel{position:relative;display:block;border:1.5px solid var(--line);border-radius:var(--r);padding:10px 34px 9px 50px;background:var(--paper);cursor:pointer;transition:border-color var(--fast),box-shadow var(--fast),opacity var(--fast)}
