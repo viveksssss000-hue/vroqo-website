@@ -58,7 +58,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "qwjZt/5xixLaxWKFXnnM1w==", "i": "wW9KwlD0xTy8WrLA", "c": "IrL0xDgh9XjMJ0ut5nnJBUF50KBILbJNnstI4tocZeFPMYjN6IilzxehKp9XrVoM4pzF2G5K2a2DXsFpR4rMidC/wHTGdlHUEYHel1s0XQqmRc+AuMV5ZuZGTjrfah6rAEML0KEKtWDzlQitE6sOmGCNYavXWw5kCnXAnHk7vJAWdLBeZbDLMG1FZrWKaS36f9aS0JFcTmkhMp1c+onj8M++aUDy4q6ANCxQEoziGHSRRJ3Xkjj3dEgzWFtm7fi5u+vgBdSgukdUF/SMAGARVTjp900yULvVgntt0n5VpDczEHk8QYFvWGR39adxe0Xm0ovZ/Qt8/Fa+d1MyUD3clQ0kxlu76IM1prV5UJ648/HjoJ5sbAkbB2ZP10tThc8dB5jbwj+Etl20TI6on1L2OCXqal/sNNBQfF9iY3li0VyyKsJkV9JJTQWIpJ0JyVnuplYjE9GWCwbNhiS09GHREh6aIzmGKDgB+WXLLWZI/yroTAARYtHi6z3UHYT8KuK/ftTlksf0k9PZSGKxWIdsvE+xUnmn4eKB/GFQqh73Hlh1Azk6KyYIeSNIJSUvlhqZJV+mYWluJnIxQhUzYHiURNGSeUltL3httGR9oNu2Xdl2y/FNKwHweo0EyLV5VQxGd8pnSXDB7NUbLyaUuDjyjbZwcgSi4w3GiVp9yihCRrA+M3iYGzPhgUaORKwZlj0nED6KV+MkBe+VTnEkWj+YBcuBTWbW9i+3IAvu0zb4TPnUrs64vfeTwRXvOHYr9saRrxAhy97ZVAcI1XsgrEsl9gQdUFFa28UlrJpAs+SgsPNdEZ9c70GdQSVGBKbwlO5Qu8Uf54SF3Ujyj+MFPab4U4nTbb17P4cebZKIdKLF1B6mMA2is8/3kx5CZYtaZnEWk3w5NB57g30ce6boP614aA==", "n": 1000000};
+const BLOB={"s": "Hv6CSRySOScar7IABePgyg==", "i": "XJ09yMEZ3kKtvCce", "c": "fJxmhmlv/wjCovOuCC4+FBK61RL8A23usbeb6kiK7qFbMCBQggd0xtajwP7LQdw7gfCTVVNV5eTx5BbiI5Zo+zxZ3E2nsbmjfW+i/2ZKs29+HdncBa8b7pe+p1zwrx29E1FieLzkkwu91XdZToMByMg07Dq7GmApjrIFMOOFUm3IkWyqeM80zuQ02Opm48+moiRY/Oqx9CFDkruyMTWSmcc7O6KrOU2CRzaZSVG/aUSIpu3s4M8opN+U4jjjMDbk9F1X+NHs8LMUUPNnztTRyL9ikPCS8Vxu+zz2rwNfFaCOiqnz10GDQmHQgBGPOkEavJ7JnnEKT0N0FCLJcL0fxRbym/pWkEOEiHjxItHJnLKKc3aMIgaJTiEppbyobj+va9KmS4iFrIfmrXss89OggMFvwH+58YklPJW70BioxEYk3VWyXDaC54GGJ9dpqIOXq3dqd/S1d0plMQzCQxzipoWxbyFGVPqgs/2GJBOb7gKOjVGCHINTHhUjUNdFxq1P0VyC6YjoScUAwjhU8WcH/Av0rxgD54So4fBSniwWtpjsvLtBEQhvSLNARWrn0z/ZH/tv0/T/Mxjw2xV+orVQ9hKJMS3YZDLFvnVzQeP5bhB3OiHmgY+XaIoM4uSYynGhdxtGwpiSI8nyHy7t3IqyxGYNaXX0+fHtISZ7DgujlsjvoEyCdKeaj2M5GaYoBSadRnV4vvxqJ4o1gwD5vgwei9dqxrgplY916icPXLfCT77YL5Sf0KJfXrZtiaG3UI7MDpKEnx5hLhWbLmUyZrHDPFCg4tU6p2MjgjxF+5scf9dg8ZFFtcW2OXDj/CH3MkxIsZ0gNMSyyCfVF8yjhykZU/p8/qFEZMFFB/zC5pFpDlUagNy73jmRDiiPoWX8Pe0v0q02XzeL9tbUj18TKB8YUQ==", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -77,7 +77,7 @@ function render(D){
   const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
   const now=new Date(),today=now.getDate();
   const next=L.find(l=>l.day&&l.day>=today)||L.find(l=>l.day);
-  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="location.reload()">Lock</button></div></header>
+  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="localStorage.removeItem('vl_pw');location.href='/vloan/'">Lock</button></div></header>
   <div class="cards">
    <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
    <div class="card"><div class="k">Next EMI</div><div class="v">${next?ord(next.day):"—"}</div><div class="s">${next?next.name+" · "+inr(next.emi):"EMI dates not added yet"}</div></div>
@@ -89,15 +89,18 @@ function render(D){
 }
 
 document.getElementById("f").addEventListener("submit",async e=>{
-  e.preventDefault();const err=document.getElementById("err"),btn=document.getElementById("go");
+  e.preventDefault();const pwv=document.getElementById("pw").value;const err=document.getElementById("err"),btn=document.getElementById("go");
   err.textContent="";btn.textContent="Opening…";btn.disabled=true;
   try{const D=await unlock(document.getElementById("pw").value);
-    document.getElementById("pw").value="";
+    localStorage.setItem("vl_pw",pwv);document.getElementById("pw").value="";
     document.getElementById("lockv").hidden=true;document.getElementById("lockv").style.display="none";
     document.getElementById("app").hidden=false;render(D);}
   catch(x){err.textContent="Wrong password.";}
   btn.textContent="Open";btn.disabled=false;
 });
+(async()=>{const s=localStorage.getItem("vl_pw");if(!s)return;
+  try{const D=await unlock(s);document.getElementById("lockv").style.display="none";
+    document.getElementById("app").hidden=false;render(D);}catch(x){localStorage.removeItem("vl_pw");}})();
 </script>
 </body>
 </html>
