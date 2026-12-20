@@ -58,7 +58,7 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "RTcSYcrTY3ZAj1EEvNIrnA==", "i": "Sm8B6cUqQNhSh2DR", "c": "43tUf+8mMR/stLxpTMiwpfk9uTkmDE3LAaivjt36MSbqp535j27zTJ/6lSlFwqYLE4CCEPi+W4mvGRiTTEfXBuJqc3DovrHFtTHQhlGcA/G3DUiSZDtQkzWi6izXc7e/DiVxKT6QS6vU8pvGUZsII8oHjIEH9lMQJ1o9kBPvsRk9F4wLsGX9zqkbEHKi4IeJYRRHuCvlDksKK2LFJnv/3QCZKvHKDnctesPKWzOqI43i/CDGQjvxPYMMY9tsewzfKSwBHxvIDgbD8s6qmNLCk/5AzDsQAPktArLylj9kcWG/jTDqeIeI5XtvTNtkhfCgiNU+KAGpxJTal66N43SCv2ZI5c4RtyqgbYydjGWL7f8c7b3FTcbWG3cwSLCconRg0L270mndr3nJUCC7aGdsRJ4XMj7Ne9EKD9on288tbXOPCs34aktmukJJdWRYwwm5UaHMt6mMccMmTbQ8O6Wgbl5du48cAuwHMW9JmokgD9Sr5wffFa96eB7IaM/ZjpcQsj9SgMDX1/r6Nny51CwJx9ON42zGRS1n37bWDOD+TF9/sCEqdAahHTIl/MzJzM6IV6g6vZh6Q4tjFVyYRB/DQglkCiHvc5mhmsPQpnoy6D6O8+M3fVSskj2HDvDSZc9THiPkir8MKEgec2iAYQClxXTHJSzH3bKljMMvZQEAcD/zl+ZaIg4DRw8gWctKyu4HLTGf7PKz+MHcmdv1S8weCSMtSV+8kaZDBRTRzgb9AGaPhFsqDlt1dd94J9ugFnnoHaNov2eMAvNlOx7MfAfGcyCNFsjoSQvFllZlpWWjTSqP3/gAlWc8YWaSn2eUzWb4JGdJ+4Xr1t9108KSeoTYUxLC0JOcsEAZVw==", "n": 1000000};
+const BLOB={"s": "bYor5ddH1fzojtb449zzxw==", "i": "3Mt/O51i36I6JDRK", "c": "YyU+Y9qo+wbkrSHxLxBtSIOM/YvFZWvQORFXEw41uCDeKV3h2hdAyUS9JU7Kc8CgizMeCjpvm5HeflGtPWeo9IuN7Q9vk14wuKH3vF9DceQuP2FbgxLtIN9exxkgeMnSyGHq+IuFB/gjXFERZ+EDkxphDCtEEffrdRenUREIj1WpolEAeuM1dWFCs8C+A8HQdC18agE5Rzwc5xcRnds5A2LrqCbHWie5Grc3eRUD0zX36Qc8V9bELELa0wkV89jsBsyoT8zFBRk36I1sZwrqUKClb+YBpAjZFgweL5fpCgmMVOlB8NeGFwxIRAbdQeCP2yky0KeGEe2qY8AucU9JN42tVIiUJ5Sis3BXR0xNHd9111U7j/aEQXj4dGGXUWT9nHByniWygB4TmCPnzKBkEpoi7U6EPMiiGACqsh4AE38JsQK+aUBPamOuO1EdslWxnwlEUswccQbAXwi9WLKoiNZpYyqIoc3Mmb8fjBeJ1yvhEho6jSXVyYv8IXrN7D6gpjaGpx1dgO0lvGp1Jb5X5a1RkDOrliOTzZhFu5dQYz8rO4S8hcZ0VPYrg2tw2rZpYxdb9OzWVtZLoTuqdV22883FKg+3IiibjCZ8DsyJkm2IuR8y58JxgMKaD4w3g6aA5Z0Q9rbe6U6vv2tae5CQTsgGbugcBjLCZHEDAplueneVPTvwLY5onOSIaUhHqIMshwx2F/UXjvDm/CFRjqGTfRUCtH718CSGu3tfXkuoaM4T0+T9ruB8XOt2hqm0WVpc4Is8L4of+D/nw8JWBI7H1T72W7VJ4qqDY1LBYNMwTjNy+TRtjEhdzdhyvH7gAWWtgToi5sfNJxhEp6KrzewePisDwzyLsMU=", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -73,7 +73,7 @@ async function unlock(pw){
 
 const ord=d=>d+(d%10==1&&d!=11?"st":d%10==2&&d!=12?"nd":d%10==3&&d!=13?"rd":"th");
 function render(D){
-  const L=[...D.loans].sort((a,b)=>(a.day||99)-(b.day||99));
+  const L=[...D.loans].sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.emi-a.emi);
   const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
   const now=new Date(),today=now.getDate();
   const next=L.find(l=>l.day&&l.day>=today)||L.find(l=>l.day);
@@ -82,9 +82,9 @@ function render(D){
    <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
    <div class="card"><div class="k">Next EMI</div><div class="v">${next?ord(next.day):"—"}</div><div class="s">${next?next.name+" · "+inr(next.emi):"EMI dates not added yet"}</div></div>
   </div>
-  <div class="tbl"><table><tr><th class="l">EMI date</th><th class="l">Loan</th><th>EMI</th><th>Loan amount</th></tr>`;
-  L.forEach(l=>{h+=`<tr><td class="l">${l.day?ord(l.day)+" of every month":'<span class="mono">date not added</span>'}</td><td class="l">${l.name}</td><td><b>${inr(l.emi)}</b></td><td>${inr(l.amount)}</td></tr>`});
-  h+=`<tr class="tot"><td class="l">Total</td><td></td><td>${inr(T.emi)}</td><td>${inr(T.amt)}</td></tr></table></div>`;
+  <div class="tbl"><table><tr><th>#</th><th class="l">Loan</th><th>Interest</th><th>EMI</th><th class="l">EMI date</th><th>Loan amount</th></tr>`;
+  L.forEach((l,i)=>{h+=`<tr><td>${i+1}</td><td class="l">${l.name}</td><td>${l.rate!=null?l.rate.toFixed(2)+"%":'<span class="mono">not known</span>'}</td><td><b>${inr(l.emi)}</b></td><td class="l">${l.day?ord(l.day):'<span class="mono">not added</span>'}</td><td>${inr(l.amount)}</td></tr>`});
+  h+=`<tr class="tot"><td></td><td class="l">Total</td><td></td><td>${inr(T.emi)}</td><td></td><td>${inr(T.amt)}</td></tr></table></div><p class="mono">Sorted by interest rate, highest first: pay these off first. Loans with unknown rate are at the bottom.</p>`;
   document.getElementById("app").innerHTML=h;
 }
 
