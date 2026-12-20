@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Private</title>
 <style>
 :root{--em:#0E5A43;--em2:#0A4433;--iv:#FAF7F0;--gold:#B8913A;--ink:#1D2420;--mut:#5E6A64;--line:#E6E0D2;--card:#fff;--warn:#9A5B12}
@@ -51,12 +52,13 @@ details summary{cursor:pointer;color:var(--em);font-weight:600;margin:26px 0 10p
     <p>Enter the password to open it.</p>
     <input id="pw" type="password" autofocus aria-label="Password">
     <button id="go" type="submit">Open</button>
+    <button type="button" onclick="location.href='/vloan/?r='+Date.now()" style="width:100%;margin-top:8px;background:transparent;color:var(--em);border:1px solid var(--em)">Refresh page</button>
     <div class="err" id="err"></div>
   </form>
 </div>
 <div id="app" class="wrap" hidden></div>
 <script>
-const BLOB={"s": "HpZAjUzs5wrTiysdWkLOWA==", "i": "SPzE6HJPCHk29Mpt", "c": "E8WrEc5g2yd2Nl/ETqwP2yUe7nVmpRVJAaoT8qBlr9LU8jY+nHUjof4KgmtIn1IK8Qic/PCTWgyXCnq5D6N6KlkZtQGKd1TpOsssCkRyhnBMb2XxKf4KSjmhhodbzgeu9P6VW3BdoMnyoAbfHOgntoAFN3uxANt3KvQ5yJ1hwJ3ZI/oPSwCNf93d6a/XFqCHQFtXGJG9V1kVZfcaUiZuxtoFhyQNb7PCohpIaD5oJonxPfRjUpOOkvAP/Amm7+k0a2ET8M+MNDj5aw4+G/jk0GRf+tWkl37T7o9TMbPBxSx7Serzs/7FhrHssStbeAwVfz2nUd0N2U5kFaEdSP20M1KmPjoplcqiRs8M1J5ktwMM6JzC9AN50Otrdur4OuYYSNHprW52t8tXs4LSRWUV4bjg6jp2GGzahwfHYn6X22NefQ2ZYbCEidwwiBiNx+zoC0P0mr3vVP6wkwIGPEjPzuJm5rvf9nsgB/Ijjp+El8UWXwpUfWIvmYdMMKB+cXBB9kN/dUFWHhw+jdoFPnUmQ+API8Flsx5OKvY0moXhbulj1WQ3HEGdtOA2nGDXgHUzwYPFJB9SeAAtXeAowBibg2E7glNqcA7C9Rloep24E26iQLaQcy3/mxVGLvDarvXEmV/cR9808vWhCNWASOgSpILUx3l3rsVP/7J1ve/HX4yPlXj+tTzfNFSYazN8xam+MHJ5deVPNdxlMSTAcqrVs3hwQn9sI/VUCqD+xa1pQb2YJhkVhlpKl+3Oj7qTCZiIbfiQEgIDuqnA1OJEA6i7A/2bkXzlbyC4qmQeWb6denRRxJJn2MjlJ90QImtkvSal1H710kGGHMulnWn77BtLDXDwj/5lu3J1TQ==", "n": 1000000};
+const BLOB={"s": "RTcSYcrTY3ZAj1EEvNIrnA==", "i": "Sm8B6cUqQNhSh2DR", "c": "43tUf+8mMR/stLxpTMiwpfk9uTkmDE3LAaivjt36MSbqp535j27zTJ/6lSlFwqYLE4CCEPi+W4mvGRiTTEfXBuJqc3DovrHFtTHQhlGcA/G3DUiSZDtQkzWi6izXc7e/DiVxKT6QS6vU8pvGUZsII8oHjIEH9lMQJ1o9kBPvsRk9F4wLsGX9zqkbEHKi4IeJYRRHuCvlDksKK2LFJnv/3QCZKvHKDnctesPKWzOqI43i/CDGQjvxPYMMY9tsewzfKSwBHxvIDgbD8s6qmNLCk/5AzDsQAPktArLylj9kcWG/jTDqeIeI5XtvTNtkhfCgiNU+KAGpxJTal66N43SCv2ZI5c4RtyqgbYydjGWL7f8c7b3FTcbWG3cwSLCconRg0L270mndr3nJUCC7aGdsRJ4XMj7Ne9EKD9on288tbXOPCs34aktmukJJdWRYwwm5UaHMt6mMccMmTbQ8O6Wgbl5du48cAuwHMW9JmokgD9Sr5wffFa96eB7IaM/ZjpcQsj9SgMDX1/r6Nny51CwJx9ON42zGRS1n37bWDOD+TF9/sCEqdAahHTIl/MzJzM6IV6g6vZh6Q4tjFVyYRB/DQglkCiHvc5mhmsPQpnoy6D6O8+M3fVSskj2HDvDSZc9THiPkir8MKEgec2iAYQClxXTHJSzH3bKljMMvZQEAcD/zl+ZaIg4DRw8gWctKyu4HLTGf7PKz+MHcmdv1S8weCSMtSV+8kaZDBRTRzgb9AGaPhFsqDlt1dd94J9ugFnnoHaNov2eMAvNlOx7MfAfGcyCNFsjoSQvFllZlpWWjTSqP3/gAlWc8YWaSn2eUzWb4JGdJ+4Xr1t9108KSeoTYUxLC0JOcsEAZVw==", "n": 1000000};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -75,7 +77,7 @@ function render(D){
   const T={emi:0,amt:0};L.forEach(l=>{T.emi+=l.emi;T.amt+=l.amount});
   const now=new Date(),today=now.getDate();
   const next=L.find(l=>l.day&&l.day>=today)||L.find(l=>l.day);
-  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><button onclick="location.reload()">Lock</button></header>
+  let h=`<header><div><h1>My loans</h1><small>Updated ${D.updated}</small></div><div style="display:flex;gap:8px"><button onclick="location.href='/vloan/?r='+Date.now()">Refresh</button><button onclick="location.reload()">Lock</button></div></header>
   <div class="cards">
    <div class="card"><div class="k">Total EMI every month</div><div class="v">${inr(T.emi)}</div><div class="s">${L.length} loans</div></div>
    <div class="card"><div class="k">Next EMI</div><div class="v">${next?ord(next.day):"—"}</div><div class="s">${next?next.name+" · "+inr(next.emi):"EMI dates not added yet"}</div></div>
