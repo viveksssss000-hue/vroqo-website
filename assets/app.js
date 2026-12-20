@@ -189,7 +189,20 @@ window.V = (function () {
   var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
   /* ---------- 1. header shadow once the page scrolls ---------- */
   var hd = $('.site-header');
-  if (hd) { var onS = function () { hd.classList.toggle('scrolled', scrollY > 8); var max = D.documentElement.scrollHeight - innerHeight; hd.style.setProperty('--sp', max > innerHeight * 1.5 ? Math.min(1, scrollY / max).toFixed(4) : 0); }; addEventListener('scroll', onS, { passive: true }); onS(); }
+  if (hd) {
+    /* page height is measured once (and again on load/resize), never inside the scroll handler */
+    var max = 0, vh = 0, tick = 0, was = null, sp0 = null;
+    var measure = function () { vh = innerHeight; max = D.documentElement.scrollHeight - vh; paint(); };
+    var paint = function () {
+      tick = 0; var y = scrollY, on = y > 8, sp = max > vh * 1.5 ? Math.min(1, y / max).toFixed(3) : '0';
+      if (on !== was) { was = on; hd.classList.toggle('scrolled', on); }
+      if (sp !== sp0) { sp0 = sp; hd.style.setProperty('--sp', sp); }
+    };
+    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true });
+    addEventListener('load', measure); addEventListener('resize', measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(D.body);
+    measure();
+  }
   /* ---------- phone menu ---------- */
   var mb = $('.hd-menu'), mm = $('#mmenu');
   if (mb && mm) {
@@ -349,16 +362,18 @@ window.V = (function () {
      and hides again near the closing call-to-action and the footer */
   var pill = document.querySelector('.fpill'), finder = document.querySelector('.hero .finder');
   if (!pill || !finder || !('IntersectionObserver' in window)) return;
-  var vis = {};
+  var vis = {}, above = false;
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { vis[e.target.dataset.fk] = e.isIntersecting; });
-    var above = finder.getBoundingClientRect().bottom < 0;
+    es.forEach(function (e) {
+      vis[e.target.dataset.fk] = e.isIntersecting;
+      if (e.target === finder) above = e.boundingClientRect.bottom < 1;
+    });
+    document.documentElement.classList.toggle('finder-on', !!vis.f);
     pill.classList.toggle('show', above && !vis.f && !vis.c && !vis.t);
   });
   finder.dataset.fk = 'f'; io.observe(finder);
   var cta = document.querySelector('.cta'); if (cta) { cta.dataset.fk = 'c'; io.observe(cta); }
   var ft = document.querySelector('.site-footer'); if (ft) { ft.dataset.fk = 't'; io.observe(ft); }
-  addEventListener('scroll', function () { if (finder.getBoundingClientRect().bottom >= 0) pill.classList.remove('show'); else if (!vis.f && !vis.c && !vis.t) pill.classList.add('show'); }, { passive: true });
 })(window.V);
 /* ==== 45-marquee.js ==== */
 /* Moving strips (homepage brands and popular cars).
@@ -439,7 +454,7 @@ window.V = (function () {
     if (CARS.some(function (x) { return x.url === location.pathname; })) remember(location.pathname);
     var bar = $('#buybar'), main = $('#buy-main');
     if (bar && main && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe(main);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('show', !e.isIntersecting); }); }).observe(main);
     }
   }
 })(window.V);
