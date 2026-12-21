@@ -652,6 +652,7 @@ html.chat-open .fpill{opacity:0;pointer-events:none}
   .wx-tabs label b{font-size:14px;white-space:nowrap}
   .wx-tabs label span{display:none}
 }
+@media (max-width:359px){.wx-tabs label{padding:12px 4px}.wx-tabs label b{font-size:12.5px}}
 
 /* 4. inside the blade (hotspots) */
 .st-blade{background:var(--paper);border:1px solid var(--line);padding:clamp(28px,5vw,64px)}
