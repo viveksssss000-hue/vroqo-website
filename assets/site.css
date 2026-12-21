@@ -647,9 +647,9 @@ html.chat-open .fpill{opacity:0;pointer-events:none}
 .wx>input:nth-of-type(3):checked~.wx-panes figure:nth-of-type(3){opacity:1;transform:none}
 @media (max-width:860px){
   .wx{grid-template-columns:1fr}
-  .wx-tabs{grid-template-columns:repeat(3,1fr);gap:6px;order:2}
-  .wx-tabs label{padding:12px 10px;text-align:center}
-  .wx-tabs label b{font-size:14px}
+  .wx-tabs{grid-template-columns:1fr 1fr 1.45fr;gap:6px;order:2}
+  .wx-tabs label{padding:12px 6px;text-align:center}
+  .wx-tabs label b{font-size:14px;white-space:nowrap}
   .wx-tabs label span{display:none}
 }
 
