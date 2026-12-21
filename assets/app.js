@@ -480,8 +480,27 @@ window.V = (function () {
     $('text', g).textContent = inch ? inch + '″' : '';
     g.classList.toggle('set', !!inch);
   }
+  /* desktop: results live in a sticky panel at the top of the right column */
+  var side = $('#zside'), sideE = $('#zsidee'), outs = ['#zout', '#zsout', '#zmout'].map(function (x) { return $(x); }), wide = matchMedia('(min-width:900px)');
+  var homes = outs.map(function (o) { return o && o.parentNode; }), nexts = outs.map(function (o) { return o && o.nextSibling; });
+  function place() {
+    outs.forEach(function (o, i) {
+      if (!o) return;
+      if (wide.matches && side) side.appendChild(o); else if (o.parentNode !== homes[i]) homes[i].insertBefore(o, nexts[i]);
+    });
+    sideRefresh();
+  }
+  function sideRefresh() {
+    if (!side) return;
+    var cur = { pair: outs[0], single: outs[1], measure: outs[2] }[pane];
+    outs.forEach(function (o) { if (o && wide.matches) o.style.display = o === cur ? '' : 'none'; else if (o) o.style.display = ''; });
+    sideE.hidden = !!(cur && cur.innerHTML.trim());
+  }
+  if (wide.addEventListener) wide.addEventListener('change', place);
   function buy(asin, label, sub) {
+    sideRefresh();
     if (!bar) return;
+    if (wide.matches) { bar.classList.remove('show'); return; }
     if (!asin) { bar.classList.remove('show'); return; }
     $('b', bar).textContent = label; $('span', bar).textContent = sub; $('a', bar).href = 'https://www.amazon.in/dp/' + asin; bar.classList.add('show');
   }
@@ -542,12 +561,13 @@ window.V = (function () {
   }
   function updMeasure() {
     var a = nearest(parseFloat($('#zmd').value)), b = nearest(parseFloat($('#zmp').value)), o = $('#zmout');
-    if (!a && !b) { o.innerHTML = ''; return; }
-    if ((a && a.bad) || (b && b.bad)) { o.innerHTML = '<p class="zwarn">That number is outside car wiper sizes (14″ to 26″). Check the unit above.</p>'; return; }
+    if (!a && !b) { o.innerHTML = ''; sideRefresh(); return; }
+    if ((a && a.bad) || (b && b.bad)) { o.innerHTML = '<p class="zwarn">That number is outside car wiper sizes (14″ to 26″). Check the unit above.</p>'; sideRefresh(); return; }
     var line = function (lbl, r) { return r ? '<li><span>' + lbl + '</span><b>' + r.z + '″</b><small>' + MM[r.z] + ' mm' + (r.between ? ' · between two sizes, so take the shorter one' : '') + '</small></li>' : ''; };
     var act = a && b ? '<button type="button" class="btn btn-dark" data-go-pair>See the ' + a.z + '″ + ' + b.z + '″ pair</button>'
       : '<button type="button" class="btn btn-dark" data-go-single="' + (a || b).z + '">See the ' + (a || b).z + '″ blade</button>';
     o.innerHTML = '<ul class="zres2">' + line('Driver side', a) + line('Passenger side', b) + '</ul>' + act;
+    sideRefresh();
     var gp = $('[data-go-pair]', o); if (gp) gp.onclick = function () { d = a.z; p = b.z; show('pair'); updPair(); setUrl(); };
     var gs = $('[data-go-single]', o); if (gs) gs.onclick = function () { s = gs.dataset.goSingle; show('single'); updSingle(); setUrl(); };
   }
@@ -567,6 +587,7 @@ window.V = (function () {
   if (ok(q.get('s'))) { s = q.get('s'); show('single'); }
   else if (q.get('m')) show('measure');
   else { d = ok(q.get('d')); p = d && ok(q.get('p')); show('pair'); }
+  place();
 })(window.V);
 /* ==== 80-hotspots.js ==== */
 (function (V) {
