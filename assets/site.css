@@ -243,7 +243,9 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 @media (min-width:1000px){
   /* computer: photo on the right, words on the left; the finder rises over the car */
   .hero-bg{left:38%}
-  .hero-bg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--em-950) 0%,rgba(10,51,38,.55) 14%,rgba(10,51,38,0) 34%),linear-gradient(0deg,rgba(10,51,38,.6) 0%,transparent 30%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(10,51,38,.6) 0%,transparent 30%)}
+  /* 22 Dec: the photo fades into the green background itself (mask), so there is no hard green edge */
+  .hero-bg{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 14%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 14%,#000 34%)}
   .hero-cw{display:grid;align-content:center;padding-bottom:calc(var(--peek) * .55)}
   .hero-copy{max-width:540px}
   .hero-in{display:flex;justify-content:flex-end}
