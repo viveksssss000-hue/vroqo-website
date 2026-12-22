@@ -1187,8 +1187,9 @@ html.v-arr .blade{animation:none}
 /* 22 Dec (user): on phones too the page scrolls as one piece (no still photo with the finder sliding over it),
    and the photo is shorter so the search box, company and model all show on the first screen. */
 @media (max-width:999px){
-  .hero-stage{position:relative;top:auto;height:auto;min-height:0}
+  .hero-stage{position:relative;top:auto;height:auto;min-height:0;overflow:visible}
+  .hero-cw{padding-bottom:12px} /* room for the tail of the y in "your car" (was clipped, 23 Dec) */
   .hero-bg img{max-height:min(56vw,24svh)}
   .hero-lede{display:none}
-  .hero-in{margin-top:0;padding-top:14px}
+  .hero-in{margin-top:0;padding-top:6px}
 }
