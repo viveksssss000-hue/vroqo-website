@@ -234,7 +234,7 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 /* ==== 20-home.css ==== */
 /* ---------- Hero: the photo holds still and the car finder slides up over it (user, 20 Dec) ----------
    .hero-stage is sticky for exactly as long as the finder needs to scroll over it; no JS. */
-.hero{position:relative;isolation:isolate;color:#fff;background:var(--em-950) radial-gradient(120% 90% at 0% 0%,#14573F 0%,#0A3326 55%,#072519 100%);--peek:168px}
+.hero{position:relative;isolation:isolate;color:#fff;--navy:#0F1F3D;background:var(--navy) radial-gradient(120% 90% at 0% 0%,#1F3A68 0%,#0F1F3D 55%,#0A1630 100%);--peek:168px}
 .hero-stage{position:sticky;top:var(--hd);z-index:0;height:calc(100svh - var(--hd));min-height:500px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:55% 50%;animation:heroZoom 14s var(--ease) both}
@@ -243,7 +243,7 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
 @media (min-width:1000px){
   /* computer: photo on the right, words on the left; the finder rises over the car */
   .hero-bg{left:38%}
-  .hero-bg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(10,51,38,.6) 0%,transparent 30%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(10,22,48,.6) 0%,transparent 30%)}
   /* 22 Dec: the photo fades into the green background itself (mask), so there is no hard green edge */
   .hero-bg{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 14%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 14%,#000 34%)}
   .hero-cw{display:grid;align-content:center;padding-bottom:calc(var(--peek) * .55)}
@@ -264,7 +264,7 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
   .hero-stage{display:flex;flex-direction:column}
   .hero-bg{position:relative;inset:auto;flex:0 0 auto}
   .hero-bg img{height:auto;aspect-ratio:3/2;max-height:min(66.7vw,36svh);object-fit:cover;object-position:50% 55%;animation:none}
-  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:3;background:linear-gradient(180deg,rgba(10,51,38,0),var(--em-950))}
+  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:3;background:linear-gradient(180deg,rgba(15,31,61,0),var(--navy))}
   .hero-cw{height:auto;padding-top:6px}
 }
 @media (max-width:999px) and (max-height:700px){.hero-lede{display:none}}
