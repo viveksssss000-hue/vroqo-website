@@ -248,6 +248,13 @@ html.v-intro .htag .hsp{animation:hspark .8s cubic-bezier(.2,.7,.2,1) 1.7s both}
   .hero-copy{max-width:540px}
   .hero-in{display:flex;justify-content:flex-end}
   .hero-in .finder{width:min(510px,100%);margin-right:clamp(0px,3vw,40px)}
+  /* 22 Dec (user): on computers the whole finder shows on the first screen and scrolls with the page
+     (no sliding card that hides under the header). Phones keep the slide-up. */
+  .hero-stage{position:relative;top:auto;min-height:max(560px,calc(100svh - var(--hd)))}
+  .hero-cw{padding-bottom:0}
+  .hero-in{margin-top:0;margin-inline:auto;width:100%;align-self:center;padding-block:24px}
+  .hero{display:grid}
+  .hero>.hero-stage,.hero>.hero-in{grid-area:1/1}
 }
 @media (max-width:999px){
   /* phones/tablets: photo on top, words under it (never on the car), finder peeks at the bottom */
@@ -1170,3 +1177,12 @@ html.v-arr .blade{animation:none}
 
 /* 10. Car search sheet: title and close button on one row (the section-heading rule was stacking them) */
 @media (max-width:640px){.sheet .sh{flex-direction:row;align-items:center}.sheet .x{width:44px;height:44px}}
+
+/* 22 Dec (user): on phones too the page scrolls as one piece (no still photo with the finder sliding over it),
+   and the photo is shorter so the search box, company and model all show on the first screen. */
+@media (max-width:999px){
+  .hero-stage{position:relative;top:auto;height:auto;min-height:0}
+  .hero-bg img{max-height:min(56vw,24svh)}
+  .hero-lede{display:none}
+  .hero-in{margin-top:0;padding-top:14px}
+}
