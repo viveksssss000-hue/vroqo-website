@@ -32,16 +32,16 @@
       pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ VROQO ਸਹਾਇਕ ਹਾਂ 👋 ਆਪਣੀ ਗੱਡੀ ਦਾ ਨਾਮ ਦੱਸੋ (ਜਿਵੇਂ \"Swift 2019\"), ਮੈਂ ਸਹੀ ਵਾਈਪਰ ਸਾਈਜ਼ ਤੇ ਕੀਮਤ ਦੱਸਾਂਗਾ।"
     },
     car: {
-      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair price ₹768 (MRP ₹1,398, 45% off).",
-      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair ka price ₹768 (MRP ₹1,398, 45% off).",
-      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• पैसेंजर साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹768 (MRP ₹1,398, 45% छूट)।",
-      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• பயணி பக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹768 (MRP ₹1,398, 45% தள்ளுபடி).",
-      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• ప్యాసెంజర్ వైపు: {p}″ ({pm} mm)\nజత ధర ₹768 (MRP ₹1,398, 45% తగ్గింపు).",
-      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಪ್ರಯಾಣಿಕರ ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ).",
-      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• പാസഞ്ചർ സൈഡ്: {p}″ ({pm} mm)\nജോഡി വില ₹768 (MRP ₹1,398, 45% കിഴിവ്).",
-      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• যাত্রী সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹768 (MRP ₹1,398, 45% ছাড়)।",
-      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• પેસેન્જર સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹768 (MRP ₹1,398, 45% છૂટ).",
-      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਯਾਤਰੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹768 (MRP ₹1,398, 45% ਛੋਟ)।"
+      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair price ₹779 (MRP ₹1,398, 44% off).",
+      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair ka price ₹779 (MRP ₹1,398, 44% off).",
+      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• पैसेंजर साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹779 (MRP ₹1,398, 44% छूट)।",
+      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• பயணி பக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹779 (MRP ₹1,398, 44% தள்ளுபடி).",
+      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• ప్యాసెంజర్ వైపు: {p}″ ({pm} mm)\nజత ధర ₹779 (MRP ₹1,398, 44% తగ్గింపు).",
+      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಪ್ರಯಾಣಿಕರ ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹779 (MRP ₹1,398, 44% ರಿಯಾಯಿತಿ).",
+      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• പാസഞ്ചർ സൈഡ്: {p}″ ({pm} mm)\nജോഡി വില ₹779 (MRP ₹1,398, 44% കിഴിവ്).",
+      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• যাত্রী সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹779 (MRP ₹1,398, 44% ছাড়)।",
+      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• પેસેન્જર સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹779 (MRP ₹1,398, 44% છૂટ).",
+      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਯਾਤਰੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹779 (MRP ₹1,398, 44% ਛੋਟ)।"
     },
     carSingle: {
       en: "{car} uses a single wiper: {d}″ ({dm} mm). Price ₹558 (MRP ₹699).",
@@ -61,11 +61,11 @@
       bn: "আপনার কোন {name}?", gu: "તમારી કઈ {name} છે?", pa: "ਤੁਹਾਡੀ ਕਿਹੜੀ {name} ਹੈ?"
     },
     pair: {
-      en: "{d}″ + {p}″ pair ({dm} mm + {pm} mm), set of 2 — ₹768 (MRP ₹1,398).", hn: "{d}″ + {p}″ ka pair ({dm} mm + {pm} mm), 2 wipers — ₹768 (MRP ₹1,398).",
-      hi: "{d}″ + {p}″ जोड़ी ({dm} mm + {pm} mm), 2 वाइपर — ₹768 (MRP ₹1,398)।", ta: "{d}″ + {p}″ ஜோடி ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398).",
-      te: "{d}″ + {p}″ జత ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398).", kn: "{d}″ + {p}″ ಜೋಡಿ ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398).",
-      ml: "{d}″ + {p}″ ജോഡി ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398).", bn: "{d}″ + {p}″ জোড়া ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398)।",
-      gu: "{d}″ + {p}″ જોડી ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398).", pa: "{d}″ + {p}″ ਜੋੜਾ ({dm} mm + {pm} mm) — ₹768 (MRP ₹1,398)।"
+      en: "{d}″ + {p}″ pair ({dm} mm + {pm} mm), set of 2 — ₹779 (MRP ₹1,398).", hn: "{d}″ + {p}″ ka pair ({dm} mm + {pm} mm), 2 wipers — ₹779 (MRP ₹1,398).",
+      hi: "{d}″ + {p}″ जोड़ी ({dm} mm + {pm} mm), 2 वाइपर — ₹779 (MRP ₹1,398)।", ta: "{d}″ + {p}″ ஜோடி ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398).",
+      te: "{d}″ + {p}″ జత ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398).", kn: "{d}″ + {p}″ ಜೋಡಿ ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398).",
+      ml: "{d}″ + {p}″ ജോഡി ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398).", bn: "{d}″ + {p}″ জোড়া ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398)।",
+      gu: "{d}″ + {p}″ જોડી ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398).", pa: "{d}″ + {p}″ ਜੋੜਾ ({dm} mm + {pm} mm) — ₹779 (MRP ₹1,398)।"
     },
     nopair: {
       en: "We don't have a {d}″ + {p}″ pair listed yet. You can buy two single blades (₹558 each), or WhatsApp us and we'll help.",
@@ -87,16 +87,16 @@
       gu: "{d}″ ({dm} mm) સિંગલ ફ્રેમલેસ વાઇપર — ₹558 (MRP ₹699).", pa: "{d}″ ({dm} mm) ਸਿੰਗਲ ਫ੍ਰੇਮਲੈੱਸ ਵਾਈਪਰ — ₹558 (MRP ₹699)।"
     },
     price: {
-      en: "Prices:\n• Pair for your car (set of 2): ₹768 (MRP ₹1,398, 45% off)\n• Single blade, any size 14″–26″: ₹558 (MRP ₹699)\nYou pay securely on Amazon.",
-      hn: "Price:\n• Aapki gaadi ka pair (2 wipers): ₹768 (MRP ₹1,398, 45% off)\n• Single blade, koi bhi size 14″–26″: ₹558 (MRP ₹699)\nPayment Amazon par safe hota hai.",
-      hi: "कीमत:\n• आपकी गाड़ी की जोड़ी (2 वाइपर): ₹768 (MRP ₹1,398, 45% छूट)\n• सिंगल ब्लेड, कोई भी साइज़ 14″–26″: ₹558 (MRP ₹699)\nभुगतान Amazon पर सुरक्षित।",
-      ta: "விலை:\n• உங்கள் காருக்கான ஜோடி: ₹768 (MRP ₹1,398, 45% தள்ளுபடி)\n• தனி வைப்பர் (14″–26″): ₹558 (MRP ₹699)\nAmazon-ல் பாதுகாப்பாக பணம் செலுத்தலாம்.",
-      te: "ధరలు:\n• మీ కారుకు జత: ₹768 (MRP ₹1,398, 45% తగ్గింపు)\n• సింగిల్ బ్లేడ్ (14″–26″): ₹558 (MRP ₹699)\nAmazon లో సురక్షితంగా చెల్లించండి.",
-      kn: "ಬೆಲೆಗಳು:\n• ನಿಮ್ಮ ಕಾರಿಗೆ ಜೋಡಿ: ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ)\n• ಸಿಂಗಲ್ ಬ್ಲೇಡ್ (14″–26″): ₹558 (MRP ₹699)\nAmazon ನಲ್ಲಿ ಸುರಕ್ಷಿತ ಪಾವತಿ.",
-      ml: "വില:\n• നിങ്ങളുടെ കാറിനുള്ള ജോഡി: ₹768 (MRP ₹1,398, 45% കിഴിവ്)\n• സിംഗിൾ ബ്ലേഡ് (14″–26″): ₹558 (MRP ₹699)\nAmazon-ൽ സുരക്ഷിതമായി പണമടയ്ക്കാം.",
-      bn: "দাম:\n• আপনার গাড়ির জোড়া: ₹768 (MRP ₹1,398, 45% ছাড়)\n• সিঙ্গেল ব্লেড (14″–26″): ₹558 (MRP ₹699)\nAmazon-এ নিরাপদে পেমেন্ট।",
-      gu: "કિંમત:\n• તમારી કાર માટે જોડી: ₹768 (MRP ₹1,398, 45% છૂટ)\n• સિંગલ બ્લેડ (14″–26″): ₹558 (MRP ₹699)\nAmazon પર સુરક્ષિત ચુકવણી.",
-      pa: "ਕੀਮਤ:\n• ਤੁਹਾਡੀ ਗੱਡੀ ਲਈ ਜੋੜਾ: ₹768 (MRP ₹1,398, 45% ਛੋਟ)\n• ਸਿੰਗਲ ਬਲੇਡ (14″–26″): ₹558 (MRP ₹699)\nAmazon ਤੇ ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ।"
+      en: "Prices:\n• Pair for your car (set of 2): ₹779 (MRP ₹1,398, 44% off)\n• Single blade, any size 14″–26″: ₹558 (MRP ₹699)\nYou pay securely on Amazon.",
+      hn: "Price:\n• Aapki gaadi ka pair (2 wipers): ₹779 (MRP ₹1,398, 44% off)\n• Single blade, koi bhi size 14″–26″: ₹558 (MRP ₹699)\nPayment Amazon par safe hota hai.",
+      hi: "कीमत:\n• आपकी गाड़ी की जोड़ी (2 वाइपर): ₹779 (MRP ₹1,398, 44% छूट)\n• सिंगल ब्लेड, कोई भी साइज़ 14″–26″: ₹558 (MRP ₹699)\nभुगतान Amazon पर सुरक्षित।",
+      ta: "விலை:\n• உங்கள் காருக்கான ஜோடி: ₹779 (MRP ₹1,398, 44% தள்ளுபடி)\n• தனி வைப்பர் (14″–26″): ₹558 (MRP ₹699)\nAmazon-ல் பாதுகாப்பாக பணம் செலுத்தலாம்.",
+      te: "ధరలు:\n• మీ కారుకు జత: ₹779 (MRP ₹1,398, 44% తగ్గింపు)\n• సింగిల్ బ్లేడ్ (14″–26″): ₹558 (MRP ₹699)\nAmazon లో సురక్షితంగా చెల్లించండి.",
+      kn: "ಬೆಲೆಗಳು:\n• ನಿಮ್ಮ ಕಾರಿಗೆ ಜೋಡಿ: ₹779 (MRP ₹1,398, 44% ರಿಯಾಯಿತಿ)\n• ಸಿಂಗಲ್ ಬ್ಲೇಡ್ (14″–26″): ₹558 (MRP ₹699)\nAmazon ನಲ್ಲಿ ಸುರಕ್ಷಿತ ಪಾವತಿ.",
+      ml: "വില:\n• നിങ്ങളുടെ കാറിനുള്ള ജോഡി: ₹779 (MRP ₹1,398, 44% കിഴിവ്)\n• സിംഗിൾ ബ്ലേഡ് (14″–26″): ₹558 (MRP ₹699)\nAmazon-ൽ സുരക്ഷിതമായി പണമടയ്ക്കാം.",
+      bn: "দাম:\n• আপনার গাড়ির জোড়া: ₹779 (MRP ₹1,398, 44% ছাড়)\n• সিঙ্গেল ব্লেড (14″–26″): ₹558 (MRP ₹699)\nAmazon-এ নিরাপদে পেমেন্ট।",
+      gu: "કિંમત:\n• તમારી કાર માટે જોડી: ₹779 (MRP ₹1,398, 44% છૂટ)\n• સિંગલ બ્લેડ (14″–26″): ₹558 (MRP ₹699)\nAmazon પર સુરક્ષિત ચુકવણી.",
+      pa: "ਕੀਮਤ:\n• ਤੁਹਾਡੀ ਗੱਡੀ ਲਈ ਜੋੜਾ: ₹779 (MRP ₹1,398, 44% ਛੋਟ)\n• ਸਿੰਗਲ ਬਲੇਡ (14″–26″): ₹558 (MRP ₹699)\nAmazon ਤੇ ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ।"
     },
     measure: {
       en: "How to measure: lift the wiper arm and measure the rubber blade end to end with a tape. 600 mm = 24″, 550 mm = 22″, 500 mm = 20″, 450 mm = 18″, 400 mm = 16″, 350 mm = 14″. The driver side (right) is usually the longer one. Easiest: just tell me your car name!",
@@ -310,7 +310,7 @@
     if (c.url && location.pathname !== c.url) btns.push({ t: BTN.view, href: c.url });
     var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
     var sideO = { en: 'Passenger side', hn: 'Passenger side', hi: 'पैसेंजर साइड', ta: 'பயணி பக்கம்', te: 'ప్యాసెంజర్ వైపు', kn: 'ಪ್ರಯಾಣಿಕರ ಬದಿ', ml: 'പാസഞ്ചർ സൈഡ്', bn: 'যাত্রী সাইড', gu: 'પેસેન્જર સાઇડ', pa: 'ਯਾਤਰੀ ਸਾਈਡ' };
-    var card = { img: c.img || '/assets/m/pair-set-2pc-main.webp', ws: c.ws, title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
+    var card = { img: c.img || '/assets/m/pair-set-2pc-main.webp', ws: c.ws, title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹779', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '44% off' };
     return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns, chips: FOLLOW() };
   }
   function answer(t) {

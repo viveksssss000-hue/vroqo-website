@@ -336,7 +336,7 @@ window.V = (function () {
       zp.onchange = function () {
         var m = VSP.filter(function (x) { return x[0] === zd.value && x[1] === zp.value; })[0]; states();
         if (!m) { zr.innerHTML = hint; return; }
-        zr.innerHTML = '<div class="zcard"><div><b>' + zd.value + '″ + ' + zp.value + '″ pair</b><span>' + MM[zd.value] + ' mm + ' + MM[zp.value] + ' mm · Set of 2</span></div><div class="zp"><b>₹768</b><s>₹1,398</s></div></div>' + amzBtn(m[2], 'Buy on Amazon');
+        zr.innerHTML = '<div class="zcard"><div><b>' + zd.value + '″ + ' + zp.value + '″ pair</b><span>' + MM[zd.value] + ' mm + ' + MM[zp.value] + ' mm · Set of 2</span></div><div class="zp"><b>₹779</b><s>₹1,398</s></div></div>' + amzBtn(m[2], 'Buy on Amazon');
       };
     }
     /* numbered circles turn into ticks once chosen */
@@ -465,7 +465,7 @@ window.V = (function () {
   /* ---------- shop by size: pair · one blade · measure ---------- */
   var SP = window.VSB, SG = window.VSG || {}, MM = window.VMM || V.MM; if (!SP || !$('#zd')) return;
   var d = null, p = null, s = null, bar = $('#buybar'), out = $('#zout'), read = $('#zread');
-  var PAIR = '₹768', PMRP = '₹1,398', SING = '₹558', SMRP = '₹699';
+  var PAIR = '₹779', PMRP = '₹1,398', SING = '₹558', SMRP = '₹699';
   var WA = 'https://wa.me/919625775563?text=';
   function find(a, b) { return SP.filter(function (x) { return x.d === a && x.p === b; })[0]; }
   function setUrl() {
@@ -524,8 +524,8 @@ window.V = (function () {
       var fits = m.c.length ? '<p class="zfits"><b>Fits</b> ' + m.c.map(function (c) { return '<a href="' + c[1] + '">' + esc(c[0]) + '</a>'; }).join(', ') + (m.n > m.c.length ? ' and ' + (m.n - m.c.length) + ' more' : '') + '</p>' : '';
       out.innerHTML = warn + '<div class="zcard"><img src="/assets/m/pair-set-2pc-main.webp" width="800" height="800" alt="VROQO ' + d + ' + ' + p + ' inch wiper pair" loading="lazy">'
         + '<div><b>' + d + '″ + ' + p + '″ wiper pair</b><span>Set of 2 · free windscreen cleaner tablets</span>'
-        + '<div class="price"><b>' + PAIR + '</b><s>' + PMRP + '</s><em>45% off</em></div></div></div>' + fits + amzBtn(m.a, 'Buy this pair on Amazon');
-      buy(m.a, d + '″ + ' + p + '″ wiper pair', PAIR + ' · 45% off');
+        + '<div class="price"><b>' + PAIR + '</b><s>' + PMRP + '</s><em>44% off</em></div></div></div>' + fits + amzBtn(m.a, 'Buy this pair on Amazon');
+      buy(m.a, d + '″ + ' + p + '″ wiper pair', PAIR + ' · 44% off');
     } else {
       out.innerHTML = warn + '<div class="znot"><p><b>' + d + '″ + ' + p + '″ isn’t a ready pair,</b> so buy the two blades singly (' + SING + ' each):</p>'
         + single(d) + single(p)
