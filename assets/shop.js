@@ -342,7 +342,7 @@
     var mine = load('vq_orders', []);
     root.innerHTML = '<div class="shop-done"><h1 class="h2">Track your order</h1><p>Enter the mobile number you ordered with, and your order number. <b>Forgot the order number?</b> Enter your delivery PIN code instead.</p>'
       + '<form class="co trk-f" novalidate><label class="fld half"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></label>'
-      + '<label class="fld half"><span>Order number or PIN code</span><input name="no" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="VQ1227-K7M4 or 110041" required></label>'
+      + '<label class="fld half"><span>Order number or PIN code</span><input name="no" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="VQ5551 or 110041" required></label>'
       + '<p class="co-err" role="alert" hidden></p><button class="btn btn-dark" type="submit">Track order</button></form><div class="trk-out"></div>'
       + (mine.length ? '<h2 class="shop-h">Orders placed on this device</h2><ul class="mine">' + mine.map(function (m) {
         return '<li><a href="/order/?no=' + encodeURIComponent(m.no) + '&t=' + encodeURIComponent(m.t) + '">' + esc(m.no) + '</a><span>' + esc(when(m.at)) + '</span></li>'; }).join('') + '</ul>' : '')
