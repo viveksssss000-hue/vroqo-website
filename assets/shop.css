@@ -101,3 +101,8 @@ body:has(.buybar.show) .cart-pill{bottom:calc(84px + env(safe-area-inset-bottom)
 @media (min-width:880px){.cart-pill{left:24px}body:has(.buybar.show) .cart-pill{bottom:18px}}
 html.open .cart-pill,html.chat-open .cart-pill{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:899px){html.finder-on .cart-pill{opacity:0;pointer-events:none}}
+/* phones: the cart is a small round button stacked above Ask AI in the bottom-right corner, so the two never stretch across the screen */
+@media (max-width:879px){.cart-pill{left:auto;right:12px;width:46px;height:46px;padding:0;justify-content:center;bottom:calc(70px + env(safe-area-inset-bottom))}
+  .cart-pill span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cart-pill i{left:auto;right:-4px;top:-5px}
+  body:has(.buybar.show) .cart-pill{bottom:calc(136px + env(safe-area-inset-bottom))}
+  body:has(.cart-pill.show) .cnudge{bottom:calc(128px + env(safe-area-inset-bottom))}body:has(.cart-pill.show):has(.buybar.show) .cnudge{bottom:calc(194px + env(safe-area-inset-bottom))}}

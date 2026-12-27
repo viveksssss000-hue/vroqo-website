@@ -987,7 +987,9 @@ body:has(.buybar.show) .cfab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .che{color:var(--muted);font-size:13.5px;text-align:center;padding:24px 8px}
 .sheet .none p{margin-bottom:16px}.sheet .none .btn-wa{display:inline-flex;margin-bottom:10px}.sheet .none .none-back{display:block}
 /* phones: compact round chat button so it never covers the finder tabs or text */
-@media (max-width:879px){.cfab{height:48px;padding:0 16px 0 13px;gap:7px;right:12px;font-size:14.5px}}
+@media (max-width:879px){.cfab{height:42px;padding:0 14px 0 11px;gap:6px;right:12px;font-size:13.5px}.cfab svg{width:19px;height:19px}.cfab::after{right:5px;top:5px;width:8px;height:8px}
+  html[data-page="checkout"] .cfab,html[data-page="cart"] .cfab{width:42px;padding:0;justify-content:center}html[data-page="checkout"] .cfab span,html[data-page="cart"] .cfab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:699px){.cbox{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:min(72vh,600px);border-radius:22px}}
 
 /* ---------- Ask AI additions ---------- */
 .cav svg{width:20px;height:20px;color:var(--em-950)}
