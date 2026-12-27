@@ -20,8 +20,8 @@
   /* ---------- texts ---------- */
   var T = {
     hello: {
-      en: "Hi! I'm Ask AI, VROQO's assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
-      hn: "Namaste! Main Ask AI hoon, VROQO ka assistant 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
+      en: "Hi! I'm VROQO's assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
+      hn: "Namaste! Main VROQO ka assistant hoon 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
       hi: "नमस्ते! मैं VROQO असिस्टेंट हूँ 👋 अपनी गाड़ी का नाम बताइए (जैसे \"Swift 2019\" या \"Creta\"), मैं सही वाइपर साइज़ और कीमत बता दूँगा।",
       ta: "வணக்கம்! நான் VROQO உதவியாளர் 👋 உங்கள் காரின் பெயரைச் சொல்லுங்கள் (எ.கா. \"Swift 2019\"), சரியான வைப்பர் அளவும் விலையும் சொல்கிறேன்.",
       te: "నమస్తే! నేను VROQO అసిస్టెంట్ 👋 మీ కారు పేరు చెప్పండి (ఉదా. \"Swift 2019\"), సరైన వైపర్ సైజు మరియు ధర చెబుతాను.",
@@ -378,7 +378,7 @@
 
   /* ---------- UI ---------- */
   var ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z" opacity=".75"/></svg>';
-  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask AI, the VROQO assistant'); fab.innerHTML = ICON + '<span>Ask AI</span>';
+  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'VROQO help assistant'); fab.innerHTML = ICON + '<span>Help</span>';
   document.body.appendChild(fab);
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -415,8 +415,8 @@
   }
   function open() {
     if (!box) {
-      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask AI, the VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Ask AI</b><span><i></i>VROQO assistant · instant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'VROQO help assistant');
+      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>VROQO Help</b><span><i></i>VROQO assistant · instant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
         '<div class="ctools"><button type="button" class="ctool" data-a="hist">🕘 Previous chats</button><button type="button" class="ctool" data-a="new">＋ New chat</button></div><div class="clog" aria-live="polite"></div>' +
         '<div class="csug" hidden></div><form class="cin"><input type="text" placeholder="Ask anything, or type your car…" aria-label="Message" autocomplete="off" enterkeyhint="send">' + (SR ? '<button type="button" class="cmic" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>' : '') + '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
@@ -477,7 +477,7 @@
     if (box && box.classList.contains('show')) return;
     if (document.documentElement.classList.contains('open')) return;
     var n = document.createElement('div'); n.className = 'cnudge'; n.setAttribute('role', 'status');
-    n.innerHTML = '<button type="button" class="cn-go">Not sure of your wiper size? <b>Ask AI</b></button><button type="button" class="cn-x" aria-label="Close">✕</button>';
+    n.innerHTML = '<button type="button" class="cn-go">Not sure of your wiper size? <b>Ask us</b></button><button type="button" class="cn-x" aria-label="Close">✕</button>';
     document.body.appendChild(n); setTimeout(function () { n.classList.add('show'); }, 30);
     var kill = function () { n.classList.remove('show'); setTimeout(function () { n.remove(); }, 300); };
     n.querySelector('.cn-go').onclick = function () { kill(); open(); };
