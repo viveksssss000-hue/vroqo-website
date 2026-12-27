@@ -35,6 +35,20 @@
   function badge() {
     var n = count();
     D.querySelectorAll('[data-cart-n]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
+    pill(n);
+  }
+  var BAG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+  /* a cart button that stays on screen while the cart has something in it */
+  var pEl;
+  function pill(n) {
+    var page = D.documentElement.dataset.page;
+    if (!D.body || page === 'cart' || page === 'checkout') return;
+    if (!n) { if (pEl) pEl.classList.remove('show'); return; }
+    if (!pEl) { pEl = D.createElement('a'); pEl.className = 'cart-pill'; pEl.href = '/cart/'; D.body.appendChild(pEl); }
+    var sum = 0; try { sum = total(cart()); } catch (e) {}
+    pEl.setAttribute('aria-label', 'View cart, ' + n + (n === 1 ? ' item' : ' items'));
+    pEl.innerHTML = BAG + '<i>' + n + '</i><span><b>View cart</b>' + (sum ? '<small>' + inr(sum) + '</small>' : '') + '</span>';
+    requestAnimationFrame(function () { pEl.classList.add('show'); });
   }
   function add(id) {
     if (!C[id]) return;
@@ -55,7 +69,6 @@
 
   /* ---------- buy buttons ---------- */
   var ARROW = '<svg class="ic ic-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var BAG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
   function ctaHtml(id, big) {
     return '<button type="button" class="btn btn-buy' + (big ? ' btn-lg' : '') + '" data-buy="' + esc(id) + '"><span>Buy now · ' + inr(C[id].p) + '</span>' + ARROW + '</button>'
       + '<button type="button" class="btn btn-line btn-add' + (big ? ' btn-lg' : '') + '" data-add="' + esc(id) + '">' + BAG + '<span>Add to cart</span></button>';

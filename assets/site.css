@@ -987,7 +987,7 @@ body:has(.buybar.show) .cfab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .che{color:var(--muted);font-size:13.5px;text-align:center;padding:24px 8px}
 .sheet .none p{margin-bottom:16px}.sheet .none .btn-wa{display:inline-flex;margin-bottom:10px}.sheet .none .none-back{display:block}
 /* phones: compact round chat button so it never covers the finder tabs or text */
-@media (max-width:879px){.cfab{width:50px;height:50px;padding:0;justify-content:center;right:12px}.cfab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cfab::after{right:4px;top:4px}}
+@media (max-width:879px){.cfab{height:48px;padding:0 16px 0 13px;gap:7px;right:12px;font-size:14.5px}}
 
 /* ---------- Ask AI additions ---------- */
 .cav svg{width:20px;height:20px;color:var(--em-950)}
