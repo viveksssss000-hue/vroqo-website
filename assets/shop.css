@@ -91,3 +91,4 @@
 .cpn input:focus{outline:0;border-color:var(--em-500)}
 .cpn .btn{height:44px;padding:0 18px;font-size:14px}
 .cpn-m{grid-column:1/-1;margin:0;font-size:13px;font-weight:600}.cpn-m.ok{color:var(--ok)}.cpn-m.bad{color:var(--bad)}.cpn-m:empty{display:none}
+.trk-one+.trk-one{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.trk-n{font-weight:600;margin:0 0 14px}

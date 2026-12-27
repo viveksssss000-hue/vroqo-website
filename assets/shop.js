@@ -311,7 +311,7 @@
             if (window.VSHOP_GADS) window.gtag('event', 'conversion', { send_to: window.VSHOP_GADS, value: o.amount, currency: 'INR', transaction_id: o.order_no }); } } catch (e) {}
         }
         root.innerHTML = '<div class="shop-done"><p class="kicker">Thank you, ' + esc(o.first_name) + '</p><h1 class="h2">Your order is confirmed</h1>'
-          + '<p class="ono">Order number <b>' + esc(o.order_no) + '</b></p><p>Save this number. You can check your order any time on the <a href="/track/">Track order</a> page with this number and your mobile number.</p>'
+          + '<p class="ono">Order number <b>' + esc(o.order_no) + '</b></p><p>Save this number or take a screenshot. You can check your order any time on the <a href="/track/">Track order</a> page with your mobile number and this number. If you lose it, your mobile number and delivery PIN code also work.</p>'
           + statusHtml(o) + help() + '<a class="btn btn-line" href="/">Continue shopping</a></div>';
         return true;
       }
@@ -340,9 +340,9 @@
 
   function trackPage(root) {
     var mine = load('vq_orders', []);
-    root.innerHTML = '<div class="shop-done"><h1 class="h2">Track your order</h1><p>Enter the order number from your confirmation page and the mobile number you ordered with.</p>'
-      + '<form class="co trk-f" novalidate><label class="fld half"><span>Order number</span><input name="no" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="VQ1227-K7M4" required></label>'
-      + '<label class="fld half"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></label>'
+    root.innerHTML = '<div class="shop-done"><h1 class="h2">Track your order</h1><p>Enter the mobile number you ordered with, and your order number. <b>Forgot the order number?</b> Enter your delivery PIN code instead.</p>'
+      + '<form class="co trk-f" novalidate><label class="fld half"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></label>'
+      + '<label class="fld half"><span>Order number or PIN code</span><input name="no" autocapitalize="characters" autocomplete="off" maxlength="14" placeholder="VQ1227-K7M4 or 110041" required></label>'
       + '<p class="co-err" role="alert" hidden></p><button class="btn btn-dark" type="submit">Track order</button></form><div class="trk-out"></div>'
       + (mine.length ? '<h2 class="shop-h">Orders placed on this device</h2><ul class="mine">' + mine.map(function (m) {
         return '<li><a href="/order/?no=' + encodeURIComponent(m.no) + '&t=' + encodeURIComponent(m.t) + '">' + esc(m.no) + '</a><span>' + esc(when(m.at)) + '</span></li>'; }).join('') + '</ul>' : '')
@@ -352,7 +352,9 @@
       ev.preventDefault(); err.hidden = true; out.innerHTML = '';
       api('/v1/track', { order_no: form.no.value, phone: form.phone.value }).then(function (o) {
         if (!o.ok) { err.textContent = o.message || 'Order not found.'; err.hidden = false; return; }
-        out.innerHTML = '<p class="ono">Order <b>' + esc(o.order_no) + '</b></p>' + statusHtml(o);
+        var list = o.orders && o.orders.length ? o.orders : [o];
+        out.innerHTML = (list.length > 1 ? '<p class="trk-n">We found ' + list.length + ' orders, newest first.</p>' : '') + list.map(function (x) {
+          return '<div class="trk-one"><p class="ono">Order <b>' + esc(x.order_no) + '</b></p>' + statusHtml(x) + '</div>'; }).join('');
       }).catch(function () { err.textContent = 'We could not reach the server. Check your internet and try again.'; err.hidden = false; });
     });
   }
