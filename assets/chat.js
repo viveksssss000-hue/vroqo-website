@@ -385,7 +385,7 @@
 
   /* ---------- UI ---------- */
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.7M12 16.4v.1"/></svg>';
-  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Help: ask the VROQO assistant'); fab.innerHTML = ICON + '<span>Help</span>';
+  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Help AI: ask the VROQO assistant'); fab.innerHTML = ICON + '<span>Help AI</span>';
   document.body.appendChild(fab);
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -423,7 +423,7 @@
   function open() {
     if (!box) {
       box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Help: the VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Help</b><span><i></i>VROQO assistant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Help AI</b><span><i></i>VROQO assistant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
         '<div class="ctools"><button type="button" class="ctool" data-a="hist">Previous chats</button><button type="button" class="ctool" data-a="new">New chat</button></div><div class="clog" aria-live="polite"></div>' +
         '<div class="csug" hidden></div><form class="cin"><input type="text" placeholder="Ask anything, or type your car…" aria-label="Message" autocomplete="off" enterkeyhint="send">' + (SR ? '<button type="button" class="cmic" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>' : '') + '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
