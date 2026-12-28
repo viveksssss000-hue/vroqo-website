@@ -257,7 +257,7 @@ window.V = (function () {
   var ft = document.querySelector('.site-footer'); if (ft) { ft.dataset.fk = 't'; io.observe(ft); }
 })(window.V);
 /* ==== 45-marquee.js ==== */
-/* Moving strips (homepage brands and popular cars).
+/* Moving strips (homepage car makers and popular cars), left to right.
    Steady glide; eases to a stop under the mouse or keyboard focus; can be dragged or swiped and keeps
    its momentum; pauses while off screen. Without JavaScript the strip is simply scrollable. */
 (function (V) {
@@ -266,14 +266,15 @@ window.V = (function () {
   V.$$('.marquee').forEach(function (box) {
     var t = V.$('.marquee-t', box); if (!t) return;
     var n = t.children.length;
-    [].slice.call(t.children).forEach(function (el) { var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); t.appendChild(c); });
+    var set = [].slice.call(t.children), copies = Math.ceil(Math.max(screen.width, innerWidth) / Math.max(t.scrollWidth, 1)) || 1;
+    while (copies--) set.forEach(function (el) { var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); t.appendChild(c); });
     box.classList.add('js');
     var sp = +box.dataset.speed || 40, half, an, rate = 1, hover = false, drag = null, moved = 0, raf = 0, seen = true;
     function build() {
       var keep = an && half ? (an.currentTime % (half / sp * 1000)) / (half / sp * 1000) : 0;
       half = t.children[n].offsetLeft - t.children[0].offsetLeft; if (!half) return;
       var d = half / sp * 1000; if (an) an.cancel();
-      an = t.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + -half + 'px,0,0)' }], { duration: d, iterations: Infinity, easing: 'linear' });
+      an = t.animate([{ transform: 'translate3d(' + -half + 'px,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: d, iterations: Infinity, easing: 'linear' });
       an.currentTime = d * 500 + keep * d; an.playbackRate = drag ? 0 : rate; if (!seen) an.pause();
     }
     function ease() {
@@ -289,14 +290,17 @@ window.V = (function () {
     box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; ease(); } });
     box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) { hover = false; ease(); } });
     box.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { hover = true; ease(); } });
-    box.addEventListener('focusout', function () { hover = false; ease(); });
+    box.addEventListener('focusout', function () { hover = false; box.scrollLeft = 0; ease(); });
+    /* photos: fetch the whole row once the page itself has loaded, so none slides in blank */
+    var pics = function () { V.$$('img[loading=lazy]', box).forEach(function (i) { i.loading = 'eager'; }); };
+    if (V.D.readyState === 'complete') pics(); else addEventListener('load', function () { setTimeout(pics, 300); });
     box.addEventListener('pointerdown', function (e) { if (e.button) return; cancelAnimationFrame(raf); drag = { x: e.clientX, t0: an.currentTime, v: 0, lx: e.clientX, lt: e.timeStamp, on: false }; moved = 0; an.playbackRate = 0; });
     addEventListener('pointermove', function (e) {
       if (!drag) return; var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); if (!drag.on && moved > 6) drag.on = true;
-      if (drag.on) an.currentTime = drag.t0 - dx / sp * 1000;
+      if (drag.on) an.currentTime = drag.t0 + dx / sp * 1000;
       var dt = e.timeStamp - drag.lt; if (dt > 0) { drag.v = .7 * (e.clientX - drag.lx) / dt * 1000 + .3 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
     });
-    function up(e) { if (!drag) return; var v = drag.on && e.timeStamp - drag.lt < 90 ? drag.v : 0; drag = null; hover = e.pointerType === 'mouse' && box.matches(':hover'); rate = Math.max(-40, Math.min(40, -v / sp)); ease(); }
+    function up(e) { if (!drag) return; var v = drag.on && e.timeStamp - drag.lt < 90 ? drag.v : 0; drag = null; hover = e.pointerType === 'mouse' && box.matches(':hover'); rate = Math.max(-40, Math.min(40, v / sp)); ease(); }
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     box.addEventListener('click', function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
     box.addEventListener('dragstart', function (e) { e.preventDefault(); });

@@ -219,14 +219,13 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
 
 /* hero: rain photo, headline on the sky, finder below the car */
 .hero{position:relative;overflow:hidden;background:var(--ink);color:var(--bg)}
-.hero-bg{position:absolute;inset:56px 0 auto;height:min(94vw,560px)}   /* starts lower, so the headline stays off the car */
+.hero-bg{position:absolute;inset:70px 0 auto;height:min(94vw,560px)}   /* starts lower, so the headline stays off the car */
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ink),rgba(21,24,26,.55) 16%,rgba(21,24,26,0) 38%,rgba(21,24,26,0) 72%,var(--ink))}
 .hero-in{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:min(52vw,360px);padding-block:var(--s-5)}
 .hero-head{text-align:center}
-.hero-price{margin-top:var(--s-2)}
-.hero-price b{font-weight:800}
-.hero-price s{color:inherit;opacity:.8}
+.hero-offer{display:inline-flex;align-items:center;gap:var(--s-2);margin-top:var(--s-3);font-size:var(--t-sm);font-weight:600}
+.hero-offer b{padding:var(--s-1) var(--s-3);border-radius:var(--r);background:var(--bg);color:var(--brand);font-weight:800}
 .hero-note{display:flex;justify-content:center;gap:var(--s-2);margin-top:var(--s-3);font-size:var(--t-sm)}
 .hero-note .ic{width:18px;height:18px;margin-top:2px;stroke-width:2.4}
 .hero .finder{margin-top:0;border:0;color:var(--ink)}
@@ -235,7 +234,7 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
   .hero-bg img{object-position:50% 6%}
   .hero-bg::after{background:linear-gradient(rgba(21,24,26,.72),rgba(21,24,26,.3) 34%,rgba(21,24,26,0) 52%,rgba(21,24,26,.1) 66%,rgba(21,24,26,.82))}
   .hero-in{min-height:clamp(560px,calc(100svh - 97px),860px);padding-block:var(--s-7) var(--s-6)}
-  .hero-price{font-size:var(--t-lg)}
+  .hero-offer{gap:var(--s-3);font-size:var(--t-lg)}
   .hero .finder{display:flex;align-items:flex-end;gap:var(--s-3);max-width:960px;margin-inline:auto;padding:var(--s-4)}
   .hero .finder-tabs{flex:0 0 220px}
   .hero .pane{display:flex;flex:1;flex-wrap:wrap;align-items:flex-end;gap:var(--s-3);min-width:0}
@@ -255,28 +254,32 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
   .trust span{font-size:var(--t-sm)}
 }
 
-/* popular cars: borderless cards, two across on phones, four on wide screens */
+/* pick your car: two lines gliding left to right, makers then cars */
 .trust + .section{padding-top:var(--s-5)}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5) var(--s-3)}
-.pcard{display:block;overflow:hidden;border:0}
-.pcard:nth-child(n+5){display:none}
+.marquee{overflow-x:auto;scrollbar-width:none;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.marquee:not(.js){touch-action:auto}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.js{overflow:hidden}
+.marquee-t{display:flex;width:max-content;will-change:transform}
+.marquee a{flex:none;margin-right:var(--s-3)}
+.makers a{display:flex;align-items:center;justify-content:center;gap:var(--s-3);min-width:148px;min-height:60px;padding:0 var(--s-4);border:1px solid var(--line);border-radius:var(--r);font-weight:600;transition:border-color var(--fast)}
+.makers a:hover{border-color:var(--ink)}
+.maker{display:grid;place-items:center;width:28px;height:28px}   /* literal brand colours are set in the SVG */
+.maker svg{width:100%;height:100%}
+.cars{margin-top:var(--s-4)}
+.pcard{display:block;width:180px;border:0;border-radius:0}
 .pc-img{overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);border-radius:var(--r)}
 .pc-img img{width:100%;height:100%;object-fit:contain;transition:transform var(--med)}
 .pcard:hover .pc-img img{transform:scale(1.03)}
-.pc-body{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 var(--s-2);padding-top:var(--s-3)}
+.pc-body{display:grid;padding-top:var(--s-3)}
 .pc-body b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:800}
-.pc-body b,.pc-body .yr{grid-column:1/-1}
 .pc-body span{font-size:var(--t-sm);color:var(--muted)}
-.pc-body strong{font-weight:800}
 @media (min-width:900px){
-  .pgrid{grid-template-columns:repeat(4,1fr);gap:var(--s-6) var(--s-4)}
-  .pcard:nth-child(n+5){display:block}
+  .marquee a{margin-right:var(--s-4)}
+  .makers a{min-width:176px;min-height:72px}
+  .cars{margin-top:var(--s-5)}
+  .pcard{width:264px}
 }
-
-/* car makers: still chips with each maker's mark (literal brand colours are set in the SVG) */
-.maker{display:grid;place-items:center;width:20px;height:20px}
-.maker svg{width:100%;height:100%}
-.makers .chips a{padding:0 var(--s-3)}
 
 /* full-width photo panel: one headline, four facts */
 .panel{position:relative;overflow:hidden;margin-top:var(--sec);background:var(--ink);color:var(--bg)}
@@ -784,7 +787,7 @@ html.chat-open .buybar{transform:translateY(100%);visibility:hidden}
 .che{padding:var(--s-5) var(--s-2);text-align:center}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-bg,.buybar,.cbox,.cfab{transition:none}.cb.typing i{animation:none}}
 /* ==== 70-motion.css ==== */
-/* Motion. Nothing moves on its own; the only kept effects are the page-to-page cross-fade with the car
+/* Motion. Only the two homepage lines (js/src/45-marquee.js) move on their own; the other effects are the page-to-page cross-fade with the car
    photo glide (here) and the logo intro on landing (75-transitions.css). People who ask for less motion get none. */
 
 /* Page change (browsers with cross-document View Transitions): a short cross-fade; the header stays still. */
