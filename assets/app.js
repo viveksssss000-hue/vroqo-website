@@ -249,7 +249,9 @@ window.V = (function () {
     } catch (e) { }
   }
   function reset() { sb.value = ''; fill(''); sd.value = ''; fillP(''); recent(); }
-  reset(); addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
+  /* a company picked before this script had loaded (slow phone) is kept, and its models are filled in */
+  if (sb.value) { fill(sb.value); fillP(''); recent(); } else reset();
+  addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
 })(window.V);
 /* ==== 41-finder-help.js ==== */
 (function (V) {
