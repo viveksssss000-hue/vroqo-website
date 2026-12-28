@@ -198,21 +198,46 @@ window.V = (function () {
   })();
 })(window.V);
 /* ==== 40-finder.js ==== */
-/* Homepage finder: car company -> car model -> open that car's page. Also shows the car you looked at last. */
+/* Homepage finder. By car: company -> model -> that car's page. By size: driver -> passenger -> that pair on /size/.
+   Nothing opens until the button is pressed; pressing it early opens the field that is still empty. */
 (function (V) {
   'use strict';
-  var CARS = V.CARS, $ = V.$, esc = V.esc;
-  var sb = $('#s-brand'), sm = $('#s-model');
+  var CARS = V.CARS, $ = V.$, $$ = V.$$, esc = V.esc, MM = V.MM, SP = window.VSP || [];
+  var sb = $('#s-brand'), sm = $('#s-model'), sd = $('#s-d'), sp = $('#s-p');
   if (!sb || !sm) return;
+  var FIRST = '<option value="">Select</option>';
+  function open(el) { try { el.focus({ preventScroll: true }); if (el.showPicker) el.showPicker(); } catch (e) { } }
+  function next(el) { setTimeout(function () { open(el); }, 60); }
+  function inch(z) { return '<option value="' + z + '">' + z + '\u2033 \u00b7 ' + MM[z] + ' mm</option>'; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (x, y) { return y - x; }); }
+
+  /* tabs */
+  $$('.finder-tabs button').forEach(function (b) {
+    b.onclick = function () {
+      $$('.finder-tabs button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+      $$('.finder .pane').forEach(function (x) { x.hidden = x.dataset.p !== b.dataset.t; });
+    };
+  });
+
+  /* by car */
   function fill(b) {
-    sm.innerHTML = '<option value="">Select</option>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return '<option value="' + c.url + '">' + esc(c.m) + '</option>'; }).join('');
+    sm.innerHTML = FIRST + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return '<option value="' + c.url + '">' + esc(c.m) + '</option>'; }).join('');
     sm.disabled = !b;
   }
-  sb.onchange = function () {
-    fill(sb.value); if (V.warm) V.warm(sb.value);
-    if (sb.value) setTimeout(function () { try { sm.focus({ preventScroll: true }); if (sm.showPicker) sm.showPicker(); } catch (e) { } }, 60);
+  sb.onchange = function () { fill(sb.value); if (V.warm) V.warm(sb.value); if (sb.value) next(sm); };
+  $('#go-car').onclick = function () { if (sm.value) V.go(sm.value); else open(sb.value ? sm : sb); };
+
+  /* by size: the passenger list holds only lengths that come as a pair with the driver side */
+  function fillP(d) {
+    sp.innerHTML = FIRST + uniq(SP.filter(function (x) { return x[0] === d; }).map(function (x) { return x[1]; })).map(inch).join('') + (d ? '<option value="other">Another size</option>' : '');
+    sp.disabled = !d;
+  }
+  sd.innerHTML = FIRST + uniq(SP.map(function (x) { return x[0]; })).map(inch).join('');
+  sd.onchange = function () { fillP(sd.value); if (sd.value) next(sp); };
+  $('#go-size').onclick = function () {
+    if (sd.value && sp.value) location.href = '/size/?d=' + sd.value + (sp.value === 'other' ? '' : '&p=' + sp.value); else open(sd.value ? sp : sd);
   };
-  sm.onchange = function () { if (sm.value) V.go(sm.value); };
+
   function recent() {
     var rv = $('#recent'); if (!rv) return;
     try {
@@ -223,7 +248,7 @@ window.V = (function () {
       rv.hidden = false;
     } catch (e) { }
   }
-  function reset() { sb.value = ''; fill(''); recent(); }
+  function reset() { sb.value = ''; fill(''); sd.value = ''; fillP(''); recent(); }
   reset(); addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
 })(window.V);
 /* ==== 41-finder-help.js ==== */
@@ -362,9 +387,8 @@ window.V = (function () {
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
   }
   function blade(id, inch) {
-    var g = $('#' + id); g.style.setProperty('--L', inch ? (inch * 7.4).toFixed(1) : 0);
-    $('text', g).textContent = inch ? inch + '″' : '';
-    g.classList.toggle('set', !!inch);
+    var g = $('#' + id); g.classList.toggle('set', !!inch);
+    $('dd', g).innerHTML = inch ? inch + '″ <small>' + MM[inch] + ' mm</small>' : '–';
   }
   /* desktop: results live in a sticky panel at the top of the right column */
   var side = $('#zside'), sideE = $('#zsidee'), outs = ['#zout', '#zsout', '#zmout'].map(function (x) { return $(x); }), wide = matchMedia('(min-width:900px)');
@@ -399,12 +423,12 @@ window.V = (function () {
     $$('.zc', $('#zd')).forEach(function (b) { var on = b.dataset.d === d; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $$('.zc', $('#zp')).forEach(function (b) {
       var on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-      b.classList.toggle('pk', !!(d && find(d, b.dataset.p)));
+      b.classList.toggle('na', !!(d && !find(d, b.dataset.p)));
     });
     blade('zbd', d); blade('zbp', p);
     if (!d) { read.textContent = 'Pick the driver side first. It is usually the longer blade.'; out.innerHTML = ''; buy(null); return; }
-    if (!p) { read.textContent = 'Driver side ' + d + '″ (' + MM[d] + ' mm). Now pick the passenger side.'; out.innerHTML = '<p class="zhint2">Sizes with a green dot come as a ready pair for ' + d + '″.</p>'; buy(null); return; }
-    read.textContent = d + '″ driver + ' + p + '″ passenger · ' + MM[d] + ' mm + ' + MM[p] + ' mm';
+    if (!p) { read.textContent = 'Now pick the passenger side. Grey sizes are sold as two single blades.'; out.innerHTML = ''; buy(null); return; }
+    read.textContent = find(d, p) ? 'Available as a ready pair.' : 'Sold as two single blades.';
     var m = find(d, p), warn = +p > +d ? '<p class="zwarn">Your passenger side is longer than the driver side. That is unusual, so please measure again or ask us.</p>' : '';
     if (m) {
       var fits = m.c.length ? '<p class="zfits"><b>Fits</b> ' + m.c.map(function (c) { return '<a href="' + c[1] + '">' + esc(c[0]) + '</a>'; }).join(', ') + (m.n > m.c.length ? ' and ' + (m.n - m.c.length) + ' more' : '') + '</p>' : '';
