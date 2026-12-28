@@ -334,6 +334,23 @@ window.V = (function () {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) an.play(); else an.pause(); }, { rootMargin: '120px' }).observe(box);
   });
 })(window.V);
+/* ==== 47-video.js ==== */
+/* Product video: pauses when most of it is scrolled off screen or the tab is hidden.
+   It stays paused, so sound never starts by itself; the customer taps play to carry on. */
+(function () {
+  'use strict';
+  var vs = [].slice.call(document.querySelectorAll('video'));
+  if (!vs.length) return;
+  function full(v) { return document.fullscreenElement === v || v.webkitDisplayingFullscreen; }
+  function stop(v) { if (!v.paused && !full(v)) v.pause(); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.intersectionRatio < 0.4) stop(e.target); });
+    }, { threshold: [0, 0.4] });
+    vs.forEach(function (v) { io.observe(v); });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) vs.forEach(stop); });
+})();
 /* ==== 50-gallery.js ==== */
 (function (V) {
   'use strict';
