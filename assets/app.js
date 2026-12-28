@@ -335,21 +335,35 @@ window.V = (function () {
   });
 })(window.V);
 /* ==== 47-video.js ==== */
-/* Product video: pauses when most of it is scrolled off screen or the tab is hidden.
-   It stays paused, so sound never starts by itself; the customer taps play to carry on. */
+/* Product video: plays by itself, without sound, when half of it is on screen (browsers block
+   self-starting sound), and pauses when it is scrolled away or the tab is hidden.
+   If the customer pauses it, or it has finished, it does not start again by itself.
+   Data saver and "reduce motion" phones: it waits for a tap. */
 (function () {
   'use strict';
   var vs = [].slice.call(document.querySelectorAll('video'));
-  if (!vs.length) return;
+  if (!vs.length || !('IntersectionObserver' in window)) return;
+  var c = navigator.connection || {};
+  var auto = !(c.saveData || /2g/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches);
   function full(v) { return document.fullscreenElement === v || v.webkitDisplayingFullscreen; }
-  function stop(v) { if (!v.paused && !full(v)) v.pause(); }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.intersectionRatio < 0.4) stop(e.target); });
-    }, { threshold: [0, 0.4] });
-    vs.forEach(function (v) { io.observe(v); });
-  }
-  document.addEventListener('visibilitychange', function () { if (document.hidden) vs.forEach(stop); });
+  vs.forEach(function (v) {
+    var seen = false, ours = false, held = false;
+    if (auto) v.muted = true;
+    function stop() { if (!v.paused && !full(v)) { ours = true; v.pause(); } }
+    function start() {
+      if (!auto || held || v.ended || !v.paused || document.hidden) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { if (seen && !v.muted) { v.muted = true; v.play().catch(function () { }); } });
+    }
+    v.addEventListener('pause', function () { if (ours) ours = false; else if (!v.ended) held = true; });
+    v.addEventListener('play', function () { held = false; });
+    new IntersectionObserver(function (es) {
+      var r = es[es.length - 1].intersectionRatio;
+      if (r >= 0.5) { if (!seen) { seen = true; start(); } }
+      else if (r < 0.4) { seen = false; stop(); }
+    }, { threshold: [0, 0.4, 0.5] }).observe(v);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (seen) start(); });
+  });
 })();
 /* ==== 50-gallery.js ==== */
 (function (V) {
