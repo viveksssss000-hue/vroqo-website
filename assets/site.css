@@ -403,7 +403,7 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
 .blades b{font-size:var(--t-lg);font-weight:800}
 .blades em{min-width:56px;font-style:normal;font-size:var(--t-xs);color:var(--muted);text-align:right}
 .blade-track{grid-column:1/-1;margin-top:var(--s-1)}
-.blade{height:auto;mix-blend-mode:multiply;clip-path:polygon(0 9%,32% 9%,32% 0,100% 0,100% 100%,0 100%)}
+.blade{height:auto;mix-blend-mode:multiply}
 
 .highlights{margin-top:var(--s-4)}
 .fitchk{display:flex;align-items:flex-start;gap:var(--s-2);margin-top:var(--s-3);padding:var(--s-3);border:1px solid var(--line);border-radius:var(--r);font-size:var(--t-sm);transition:border-color var(--fast)}
@@ -440,7 +440,7 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
 .inbox .note{max-width:62ch;margin-top:var(--s-3);font-size:var(--t-sm);color:var(--muted)}
 /* ==== 41-video.css ==== */
 /* The product film on car pages (vroqo/story.py video()). Tall cut on phones, wide cut from 760px. */
-.pvid-v{width:100%;height:auto;border-radius:var(--r);background:#091B14}
+.pvid-v{margin-top:var(--s-4);width:100%;height:auto;border-radius:var(--r);background:#091B14}
 .pvid-p{max-width:360px;margin-inline:auto}
 .pvid-l{display:none}
 @media (min-width:760px){.pvid-p{display:none}.pvid-l{display:block}}
@@ -702,6 +702,7 @@ html.chat-open .buybar{transform:translateY(100%);visibility:hidden}
 /* phones: Help waits while the page's own buy buttons are on screen, then sits just above the buy bar;
    the shop pages get the icon alone so it stays clear of totals and the pay button */
 @media (max-width:899px){
+  html:is([data-page="cars"],[data-page="size"]) .cfab{display:none}   /* it covered prices and size buttons; WhatsApp is in the menu */
   body:has(#buy-main):not(:has(.buybar.show)) .cfab{opacity:0;visibility:hidden;pointer-events:none}
   body:has(.buybar.show) .cfab{bottom:calc(76px + env(safe-area-inset-bottom))}
   html:is([data-page="home"],[data-page="size"],[data-page="car"],[data-page="cart"],[data-page="checkout"],[data-page="order"],[data-page="track"]) .cfab{width:44px;padding:0;justify-content:center}
