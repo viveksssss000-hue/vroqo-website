@@ -438,6 +438,12 @@ body:has(.buybar.show) .site-footer{padding-bottom:96px}   /* room for the stick
 }
 .inbox .ticks{margin-top:var(--s-3)}
 .inbox .note{max-width:62ch;margin-top:var(--s-3);font-size:var(--t-sm);color:var(--muted)}
+/* ==== 41-video.css ==== */
+/* The product film on car pages (vroqo/story.py video()). Tall cut on phones, wide cut from 760px. */
+.pvid-v{width:100%;height:auto;border-radius:var(--r);background:#091B14}
+.pvid-p{max-width:360px;margin-inline:auto}
+.pvid-l{display:none}
+@media (min-width:760px){.pvid-p{display:none}.pvid-l{display:block}}
 /* ==== 50-catalog.css ==== */
 /* Page head, the all-cars directory (/cars/), model choosers (/swift/ ...) and shop by size (/size/).
    Only tokens from 00-tokens.css; cards, chips, buttons and details come from 03 and 04. */
