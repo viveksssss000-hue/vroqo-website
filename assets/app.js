@@ -14,18 +14,18 @@ window.V = (function () {
     sizeTxt: function (c) { return c.single ? c.d + '″ single blade' : c.d + '″ + ' + c.p + '″'; },
     car: function (url) { return V.CARS.filter(function (c) { return c.url === url; })[0]; },
     remember: function (url) { try { localStorage.setItem('vroqo_car', url); } catch (e) { } },
-    /* open a car page: the smooth photo transition when available (15-car-transition.js), else a normal load */
+    /* open a car page; 15-car-transition.js lets the tapped photo glide into the page where the browser can */
     go: function (url, src) { V.remember(url); if (V.warp) V.warp(url, src); else location.href = url; }
   };
   V.AMZ_SVG = '<svg class="amzi" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><text x="20" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#fff">a</text><path d="M9 28.5c7 4.2 15.5 4.3 22 .6" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/><path d="M27.6 27.2l4 1.8-2.4 3.6" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   V.GO_SVG = '<svg class="ic ic-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  V.amzBtn = function (asin, label) { return '<a class="btn btn-amz btn-lg" href="https://www.amazon.in/dp/' + asin + '" target="_blank" rel="noopener" aria-label="' + label + '">' + V.AMZ_SVG + '<span>' + label + '</span>' + V.GO_SVG + '</a>'; };
+  V.amzBtn = function (asin, label) { return '<a class="btn btn-line btn-amz btn-lg" href="https://www.amazon.in/dp/' + asin + '" target="_blank" rel="noopener" aria-label="' + label + '">' + V.AMZ_SVG + '<span>' + label + '</span>' + V.GO_SVG + '</a>'; };
   return V;
 })();
 /* ==== 10-intro.js ==== */
-/* Every page load: the logo drives in from the left and brakes, kicking up gold dust, and the
-   'PREMIUM CAR WIPERS' tag is wiped in (css/12-header-tag.css). The <head> script adds html.v-intro
-   (skipped only for reduced motion). The drive itself is CSS (css/75-transitions.css); this draws the dust. */
+/* Landing on the site (first page of a visit, or a reload): the logo drives in from the left and brakes,
+   kicking up gold dust. The <head> script adds html.v-intro for that load only (never for reduced motion).
+   The drive itself is CSS (css/75-transitions.css); this file draws the dust. */
 (function (V) {
   'use strict';
   var D = V.D;
@@ -54,111 +54,31 @@ window.V = (function () {
   });
 })(window.V);
 /* ==== 15-car-transition.js ==== */
-/* Opening a car page smoothly.
-   1. A copy of the car page's top (header, breadcrumb, gallery, title) fades in over the current page.
-   2. The photo you tapped flies into the gallery spot; the car's own photo sharpens in.
-   3. The real page is fetched meanwhile; its price, buttons and thumbnails slide into the copy.
-   4. The browser then opens the real page, which looks exactly the same, so the hand-over is invisible.
-   Falls back to a normal page load when anything is missing (old browser, reduced motion). */
+/* Opening a car page: the photo you tapped glides into the car page's gallery.
+   This is the browser's own page-to-page View Transition (turned on in <head>): the tapped photo and
+   the first gallery photo share the name "carphoto" (css/75-transitions.css). Nothing is copied or laid over
+   the page, so there is nothing to get stuck. Browsers without it, and reduced motion, load the page normally. */
 (function (V) {
   'use strict';
-  var D = V.D, R = V.R, $ = V.$, esc = V.esc;
-  var EZ = 'cubic-bezier(.3,.1,.1,1)', SO = 'cubic-bezier(.2,.7,.2,1)', T = 580;
-  var tiny = function (u) { return u.replace('/assets/m/cars/', '/assets/t/cars/'); };
-  var visible = function (x) { if (!x) return 0; var r = x.getBoundingClientRect(); return r.width > 20 && r.bottom > 90 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20 ? r.width : 0; };
-  var wait = function (ms) { return new Promise(function (z) { setTimeout(z, ms); }); };
+  var D = V.D, tiny = function (u) { return u.replace('/assets/m/cars/', '/assets/t/cars/'); };
+  function clear() { V.$$('[data-glide]').forEach(function (x) { x.style.viewTransitionName = ''; x.removeAttribute('data-glide'); }); }
+  function mark(img) { clear(); if (img && !V.RM && 'viewTransitionName' in img.style) { img.style.viewTransitionName = 'carphoto'; img.setAttribute('data-glide', ''); } }
 
-  function photo(car, u) {
-    var im = '<img src="' + u + '" width="800" height="800" alt="">';
-    return car.ws ? '<span class="wsw" style="--wx:' + car.ws[0] + '%;--wy:' + car.ws[1] + '%">' + im + '<i class="wsm">VROQO</i></span>' : im;
-  }
+  /* used by the finder and the car search (no photo to glide: a normal page change) */
+  V.warp = function (url, src) { mark(src || null); location.href = url; };
 
-  function skeleton(car) {
-    var name = car.b + ' ' + car.m, model = car.m.replace(/\s*\(.*\)/, ''), brandSlug = car.url.split('/')[2];
-    var tick = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-    var swap = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
-    return '<main><section class="pdp container"><nav class="crumbs"><a>Home</a><i>/</i><a>All cars</a><i>/</i><a>' + esc(car.b) + '</a><i>/</i><span>' + esc(model) + '</span></nav>' +
-      '<div class="pdp-grid"><div class="gal"><div class="gal-main"><div class="gtrack"><div class="slide">' + (car.img ? photo(car, tiny(car.img)) : '') + '</div></div><span class="gcount" hidden></span></div><div class="gthumbs"></div></div>' +
-      '<div class="pdp-info"><p class="kicker">' + esc(car.b) + ' · Frameless wiper ' + (car.single ? 'blade' : 'pair') + '</p><h1 class="h1-pdp">' + esc(name) + ' wiper blades</h1>' +
-      '<div class="pdp-meta"><span class="fitpill">' + tick + 'Exact fit · ' + V.sizeTxt(car) + '</span><button type="button" class="linkbtn" tabindex="-1">' + swap + 'Wrong car? Change</button></div></div></div></section></main>';
-  }
-
-  V.warp = function (url, src) {
-    var car = V.car(url), hd = $('.site-header'), an = $('.announce');
-    if (window.__vgo) return;
-    if (!car || !hd || !D.body.animate || !window.fetch || !window.Promise || V.RM) { location.href = url; return; }
-    window.__vgo = 1;
-    try { sessionStorage.setItem('vwarp', '1'); } catch (e) { }
-    if (!car.img || !visible(src)) src = null;
-    var t0 = performance.now(), run = [], fly = null;
-    var add = function (el, k, o) { o.fill = 'both'; var a = el.animate(k, o); run.push(a); return a; };
-
-    var o = D.createElement('div'); o.id = 'vgo'; o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<div class="vgo-in">' + (an ? an.outerHTML : '') + '</div>';
-    var h2 = hd.cloneNode(true); h2.classList.remove('scrolled'); o.firstChild.appendChild(h2);
-    o.firstChild.insertAdjacentHTML('beforeend', skeleton(car));
-    D.body.appendChild(o); R.classList.add('v-go');
-
-    var slide = $('.slide', o), slideImg = $('.slide img', o), to = slide.getBoundingClientRect();
-    add(o, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    [].forEach.call(o.querySelectorAll('.crumbs,.pdp-info>*'), function (x, i) { add(x, [{ opacity: 0, transform: 'translate3d(0,12px,0)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 130 + i * 45, easing: SO }); });
-
-    if (src) {
-      var r = src.getBoundingClientRect(), w = Math.min(r.width, r.height), x = r.left + (r.width - w) / 2, y = r.top + (r.height - w) / 2, sc = w / to.width;
-      fly = D.createElement('div'); fly.id = 'vfly';
-      fly.style.cssText = 'left:' + to.left + 'px;top:' + to.top + 'px;width:' + to.width + 'px;height:' + to.height + 'px';
-      fly.innerHTML = photo(car, tiny(car.img)); D.body.appendChild(fly);
-      slide.style.visibility = 'hidden'; src.style.visibility = 'hidden';
-      add(fly, [{ transform: 'translate3d(' + (x - to.left) + 'px,' + (y - to.top) + 'px,0) scale(' + sc + ')', borderRadius: '18px' }, { transform: 'translate3d(0,0,0) scale(1)', borderRadius: '30px' }], { duration: T, easing: EZ });
-    } else if (slideImg) add(slide, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: EZ });
-
-    /* the sharp photo replaces the tiny one as soon as it has loaded */
-    var sharp = new Promise(function (res) {
-      if (!car.img) return res();
-      var big = new Image(); big.onerror = res;
-      big.onload = function () { (big.decode ? big.decode() : Promise.resolve()).catch(function () { }).then(function () { if (slideImg) slideImg.src = car.img; if (fly) $('img', fly).src = car.img; res(); }); };
-      big.src = car.img;
-    });
-
-    /* the real page: its details fill in, and the browser then opens it from cache */
-    var page = fetch(url, { credentials: 'same-origin' }).then(function (q) { return q.ok ? q.text() : ''; }).then(function (t) {
-      if (!t) return;
-      var d = new DOMParser().parseFromString(t, 'text/html'), th = d.querySelector('.pdp .gthumbs'), info = d.querySelector('.pdp .pdp-info'), cnt = d.querySelector('.pdp .gcount');
-      if (!th || !info) return;
-      var oth = $('.gthumbs', o), oinfo = $('.pdp-info', o), had = oinfo.children.length;
-      oth.innerHTML = th.innerHTML;
-      [].slice.call(info.children).slice(had).forEach(function (n) { oinfo.appendChild(D.importNode(n, true)); });
-      if (cnt) { var oc = $('.gcount', o); oc.textContent = cnt.textContent; oc.hidden = false; }
-      [oth, oinfo].forEach(function (z) { [].forEach.call(z.querySelectorAll('[id]'), function (q) { q.removeAttribute('id'); }); [].forEach.call(z.querySelectorAll('img'), function (q) { q.loading = 'eager'; }); });
-      var st = Math.max(0, 230 - (performance.now() - t0));
-      [oth].concat([].slice.call(oinfo.children, had)).forEach(function (x, i) { add(x, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: st + i * 45, easing: SO }); });
-    }).catch(function () { });
-
-    var landed = wait(T + 30).then(function () { if (fly) { slide.style.visibility = ''; requestAnimationFrame(function () { requestAnimationFrame(function () { if (fly) fly.remove(); }); }); } });
-    landed.then(function () { return Promise.race([Promise.all([page, sharp]).then(function () { return Promise.all(run.map(function (a) { return a.finished; })); }), wait(1100)]); })
-      .then(function () { return wait(40); }).then(function () { location.href = url; });
-
-    window.__vgoClear = function () {
-      window.__vgo = 0; R.classList.remove('v-go'); o.remove(); if (fly) fly.remove(); if (src) src.style.visibility = '';
-      run.forEach(function (a) { try { a.cancel(); } catch (e) { } });
-    };
-    setTimeout(function () { if (window.__vgo && D.visibilityState === 'visible') window.__vgoClear(); }, 12000);
-  };
-
-  /* coming back with the Back button: remove the copy */
-  addEventListener('pageshow', function (e) { if (e.persisted && window.__vgoClear) window.__vgoClear(); });
-  try { sessionStorage.removeItem('vwarp'); } catch (e) { }
-  setTimeout(function () { R.classList.remove('v-arr'); }, 900);
-
-  /* company chosen: fetch that company's tiny photos now, so the next tap is instant */
-  V.warm = function (b) { V.CARS.forEach(function (c) { if (c.b === b && c.img) new Image().src = tiny(c.img); }); };
-
-  /* links to car pages anywhere on the site use the smooth transition */
+  /* any link to a car page: name its photo, then let the browser follow the link as usual */
   D.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.defaultPrevented) return;
     var h = a.getAttribute('href') || ''; if (!/^\/cars\/[^\/#]+\/[^\/#]+\/$/.test(h) || !V.car(h)) return;
-    e.preventDefault(); var img = a.querySelector('img'); V.go(h, img);
+    V.remember(h); mark(a.querySelector('img'));
   });
+
+  /* back on this page with the Back button: after the photo has glided home, forget the name */
+  addEventListener('pageshow', function (e) { if (e.persisted) setTimeout(clear, 600); });
+
+  /* company chosen: fetch that company's small photos now, so the car page opens quickly */
+  V.warm = function (b) { V.CARS.forEach(function (c) { if (c.b === b && c.img) new Image().src = tiny(c.img); }); };
 })(window.V);
 /* ==== 16-hero-wipe.js ==== */
 (function (V) {
@@ -184,34 +104,17 @@ window.V = (function () {
   set(0); requestAnimationFrame(step);
 })(window.V);
 /* ==== 20-header.js ==== */
+/* Phone menu: the button opens and closes the #mmenu panel. */
 (function (V) {
   'use strict';
-  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
-  /* ---------- 1. header shadow once the page scrolls ---------- */
-  var hd = $('.site-header');
-  if (hd) {
-    /* page height is measured once (and again on load/resize), never inside the scroll handler */
-    var max = 0, vh = 0, tick = 0, was = null, sp0 = null;
-    var measure = function () { vh = innerHeight; max = D.documentElement.scrollHeight - vh; paint(); };
-    var paint = function () {
-      tick = 0; var y = scrollY, on = y > 8, sp = max > vh * 1.5 ? Math.min(1, y / max).toFixed(3) : '0';
-      if (on !== was) { was = on; hd.classList.toggle('scrolled', on); }
-      if (sp !== sp0) { sp0 = sp; hd.style.setProperty('--sp', sp); }
-    };
-    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(paint); }, { passive: true });
-    addEventListener('load', measure); addEventListener('resize', measure);
-    if (window.ResizeObserver) new ResizeObserver(measure).observe(D.body);
-    measure();
-  }
-  /* ---------- phone menu ---------- */
-  var mb = $('.hd-menu'), mm = $('#mmenu');
-  if (mb && mm) {
-    var set = function (on) { mb.setAttribute('aria-expanded', on ? 'true' : 'false'); mm.hidden = !on; };
-    mb.addEventListener('click', function () { set(mm.hidden); });
-    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mm.hidden) { set(false); mb.focus(); } });
-    D.addEventListener('click', function (e) { if (!mm.hidden && !e.target.closest('.site-header')) set(false); });
-    addEventListener('resize', function () { if (innerWidth > 899 && !mm.hidden) set(false); });
-  }
+  var D = V.D, mb = V.$('.hd-menu'), mm = V.$('#mmenu');
+  if (!mb || !mm) return;
+  var set = function (on) { mb.setAttribute('aria-expanded', on ? 'true' : 'false'); mm.hidden = !on; };
+  mb.addEventListener('click', function () { set(mm.hidden); });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mm.hidden) { set(false); mb.focus(); } });
+  D.addEventListener('click', function (e) { if (!mm.hidden && (!e.target.closest('.site-header') || e.target.closest('[data-pick]'))) set(false); });
+  addEventListener('resize', function () { if (innerWidth > 899 && !mm.hidden) set(false); });
+  addEventListener('pageshow', function (e) { if (e.persisted) set(false); });
 })(window.V);
 /* ==== 30-picker.js ==== */
 (function (V) {
@@ -226,7 +129,7 @@ window.V = (function () {
     var inp = $('input', sh), list = $('.body', sh), title = $('h3', sh), cur = null, opener = null;
     var brands = []; CARS.forEach(function (c) { if (brands.indexOf(c.b) < 0) brands.push(c.b); }); brands.sort();
     function opt(c, withBrand) { return '<button type="button" class="opt" data-i="' + CARS.indexOf(c) + '">' + esc((withBrand ? short(c.b) + ' ' : '') + c.m) + '<span>' + sizeTxt(c) + '</span></button>'; }
-    function showBrands() { cur = null; title.textContent = 'Choose your car company'; list.innerHTML = brands.map(function (b) { var n = CARS.filter(function (c) { return c.b === b; }).length; return '<button type="button" class="opt" data-b="' + esc(b) + '">' + esc(b) + '<span>' + n + ' models &rsaquo;</span></button>'; }).join(''); }
+    function showBrands() { cur = null; title.textContent = 'Choose your car company'; list.innerHTML = brands.map(function (b) { var n = CARS.filter(function (c) { return c.b === b; }).length; return '<button type="button" class="opt" data-b="' + esc(b) + '">' + esc(b) + '<span>' + n + (n === 1 ? ' model' : ' models') + ' &rsaquo;</span></button>'; }).join(''); }
     function showModels(b) { cur = b; title.textContent = b + ': choose model'; list.innerHTML = '<button type="button" class="back">&larr; All companies</button>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return opt(c, false); }).join(''); list.scrollTop = 0; }
     /* forgiving search: exact text first, then typos ("swfit", "cretta"), joined words ("wagonr"), short names */
     function lev(a, b) {
@@ -295,55 +198,33 @@ window.V = (function () {
   })();
 })(window.V);
 /* ==== 40-finder.js ==== */
+/* Homepage finder: car company -> car model -> open that car's page. Also shows the car you looked at last. */
 (function (V) {
   'use strict';
-  var D = V.D, R = V.R, CARS = V.CARS, MM = V.MM, RM = V.RM, $ = V.$, $$ = V.$$, esc = V.esc, short = V.short, sizeTxt = V.sizeTxt, amzBtn = V.amzBtn, remember = V.remember, go = V.go;
-  /* ---------- 3. homepage finder ---------- */
-  (function () {
-    var tabs = $$('.finder-tabs button');
-    tabs.forEach(function (t) {
-      t.onclick = function () {
-        tabs.forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); });
-        $$('.finder .pane').forEach(function (p) { p.hidden = p.dataset.p !== t.dataset.t; });
-      };
-    });
-    var sb = $('#s-brand'), sm = $('#s-model');
-    if (sb) {
-      var fill = function (b) { sm.innerHTML = '<option value="">Select</option>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return '<option value="' + c.url + '">' + esc(c.m) + '</option>'; }).join(''); sm.disabled = !b; };
-      sb.onchange = function () { fill(sb.value); states(); if (V.warm) V.warm(sb.value); if (sb.value) setTimeout(function () { try { sm.focus({ preventScroll: true }); if (sm.showPicker) sm.showPicker(); } catch (e) { } }, 60); };
-      sm.onchange = function () { states(); if (sm.value) go(sm.value); };
-      var reset = function () { sb.value = ''; fill(''); states(); recent(); };
-      reset(); addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
-    }
-    function recent() {
-      var rv = $('#recent'); if (!rv) return;
-      try {
-        var u = localStorage.getItem('vroqo_car'), c = CARS.filter(function (x) { return x.url === u; })[0];
-        if (!c) return;
-        rv.innerHTML = '<a href="' + c.url + '">' + (c.img ? '<span class="bmi' + (c.plain ? ' pl' : '') + '"><img src="' + c.img + '" width="1600" height="1600" alt=""></span>' : '') + '<span class="rvt"><small>Recently viewed</small><b>' + esc(short(c.b) + ' ' + c.m) + '</b></span><i aria-hidden="true">&rsaquo;</i></a>';
-        rv.hidden = false;
-      } catch (e) { }
-    }
-    /* size tab: driver -> passenger -> Amazon */
-    var zd = $('#z-d'), zp = $('#z-p'), zr = $('#z-res'), hint = zr ? zr.innerHTML : '', VSP = window.VSP || window.VSPALL || [];
-    if (zd) {
-      zd.value = '';
-      zd.onchange = function () {
-        var d = zd.value;
-        zp.innerHTML = '<option value="">Select</option>' + VSP.filter(function (x) { return x[0] === d; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return '<option value="' + x[1] + '">' + x[1] + '″</option>'; }).join('');
-        zp.disabled = !d; zr.innerHTML = hint; states();
-      };
-      zp.onchange = function () {
-        var m = VSP.filter(function (x) { return x[0] === zd.value && x[1] === zp.value; })[0]; states();
-        if (!m) { zr.innerHTML = hint; return; }
-        zr.innerHTML = '<div class="zcard"><div><b>' + zd.value + '″ + ' + zp.value + '″ pair</b><span>' + MM[zd.value] + ' mm + ' + MM[zp.value] + ' mm · Set of 2</span></div><div class="zp"><b>₹768</b><s>₹1,398</s></div></div>' + amzBtn(m[2], 'Buy on Amazon');
-      };
-    }
-    /* numbered circles turn into ticks once chosen */
-    function states() { $$('.sel').forEach(function (l) { var s = $('select', l); l.classList.toggle('done', !!s.value); l.classList.toggle('off', s.disabled); }); }
-    $$('.sel select').forEach(function (s) { s.addEventListener('change', states); });
-    states();
-  })();
+  var CARS = V.CARS, $ = V.$, esc = V.esc;
+  var sb = $('#s-brand'), sm = $('#s-model');
+  if (!sb || !sm) return;
+  function fill(b) {
+    sm.innerHTML = '<option value="">Select</option>' + CARS.filter(function (c) { return c.b === b; }).map(function (c) { return '<option value="' + c.url + '">' + esc(c.m) + '</option>'; }).join('');
+    sm.disabled = !b;
+  }
+  sb.onchange = function () {
+    fill(sb.value); if (V.warm) V.warm(sb.value);
+    if (sb.value) setTimeout(function () { try { sm.focus({ preventScroll: true }); if (sm.showPicker) sm.showPicker(); } catch (e) { } }, 60);
+  };
+  sm.onchange = function () { if (sm.value) V.go(sm.value); };
+  function recent() {
+    var rv = $('#recent'); if (!rv) return;
+    try {
+      var u = localStorage.getItem('vroqo_car'), c = CARS.filter(function (x) { return x.url === u; })[0];
+      if (!c) return;
+      rv.innerHTML = '<a href="' + c.url + '">' + (c.img ? '<img src="' + c.img.replace('/assets/m/cars/', '/assets/t/cars/') + '" width="240" height="240" alt="">' : '')
+        + '<span><small>Recently viewed</small><b>' + esc(V.short(c.b) + ' ' + c.m) + '</b></span><i aria-hidden="true">&rsaquo;</i></a>';
+      rv.hidden = false;
+    } catch (e) { }
+  }
+  function reset() { sb.value = ''; fill(''); recent(); }
+  reset(); addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
 })(window.V);
 /* ==== 41-finder-help.js ==== */
 (function (V) {
@@ -433,6 +314,7 @@ window.V = (function () {
     function upd() {
       i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
       th.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+      g.classList.toggle('moved', i > 0);   /* css/70-motion.css: only the first photo takes part in the page-change glide */
       if (cnt) cnt.textContent = (i + 1) + '/' + n;
       if (prev) prev.disabled = i <= 0; if (next) next.disabled = i >= n - 1;
       var a = th[i]; if (a && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollTo({ left: a.offsetLeft - a.parentNode.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
@@ -454,7 +336,7 @@ window.V = (function () {
     if (CARS.some(function (x) { return x.url === location.pathname; })) remember(location.pathname);
     var bar = $('#buybar'), main = $('#buy-main');
     if (bar && main && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('show', !e.isIntersecting); }); }).observe(main);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('show', e.intersectionRatio < .98); }); }, { threshold: [0, .5, .98, 1] }).observe(main);
     }
   }
 })(window.V);
@@ -506,7 +388,7 @@ window.V = (function () {
   }
   function single(z, wide) {
     return '<div class="zsrow"><span><b>' + z + '″ single blade</b><small>' + MM[z] + ' mm · ' + SING + '</small></span>'
-      + '<a class="btn btn-amz' + (wide ? ' btn-lg' : '') + '" href="https://www.amazon.in/dp/' + SG[z] + '" target="_blank" rel="noopener">Buy ' + z + '″ on Amazon</a></div>';
+      + '<a class="btn btn-line btn-amz' + (wide ? ' btn-lg' : '') + '" href="https://www.amazon.in/dp/' + SG[z] + '" target="_blank" rel="noopener">Buy ' + z + '″ on Amazon</a></div>';
   }
   /* ---- pair ---- */
   function updPair() {
@@ -517,15 +399,15 @@ window.V = (function () {
     });
     blade('zbd', d); blade('zbp', p);
     if (!d) { read.textContent = 'Pick the driver side first. It is usually the longer blade.'; out.innerHTML = ''; buy(null); return; }
-    if (!p) { read.textContent = 'Driver side ' + d + '″ (' + MM[d] + ' mm). Now pick the passenger side.'; out.innerHTML = '<p class="zhint2">Sizes with a gold dot come as a ready pair for ' + d + '″.</p>'; buy(null); return; }
+    if (!p) { read.textContent = 'Driver side ' + d + '″ (' + MM[d] + ' mm). Now pick the passenger side.'; out.innerHTML = '<p class="zhint2">Sizes with a green dot come as a ready pair for ' + d + '″.</p>'; buy(null); return; }
     read.textContent = d + '″ driver + ' + p + '″ passenger · ' + MM[d] + ' mm + ' + MM[p] + ' mm';
     var m = find(d, p), warn = +p > +d ? '<p class="zwarn">Your passenger side is longer than the driver side. That is unusual, so please measure again or ask us.</p>' : '';
     if (m) {
       var fits = m.c.length ? '<p class="zfits"><b>Fits</b> ' + m.c.map(function (c) { return '<a href="' + c[1] + '">' + esc(c[0]) + '</a>'; }).join(', ') + (m.n > m.c.length ? ' and ' + (m.n - m.c.length) + ' more' : '') + '</p>' : '';
       out.innerHTML = warn + '<div class="zcard"><img src="/assets/m/pair-set-2pc-main.webp" width="800" height="800" alt="VROQO ' + d + ' + ' + p + ' inch wiper pair" loading="lazy">'
         + '<div><b>' + d + '″ + ' + p + '″ wiper pair</b><span>Set of 2 · free windscreen cleaner tablets</span>'
-        + '<div class="price"><b>' + PAIR + '</b><s>' + PMRP + '</s><em>45% off</em></div></div></div>' + fits + amzBtn(m.a, 'Buy this pair on Amazon');
-      buy(m.a, d + '″ + ' + p + '″ wiper pair', PAIR + ' · 45% off');
+        + '<div class="price"><b>' + PAIR + '</b><s>' + PMRP + '</s></div></div></div>' + fits + amzBtn(m.a, 'Buy this pair on Amazon');
+      buy(m.a, d + '″ + ' + p + '″ wiper pair', PAIR);
     } else {
       out.innerHTML = warn + '<div class="znot"><p><b>' + d + '″ + ' + p + '″ isn’t a ready pair,</b> so buy the two blades singly (' + SING + ' each):</p>'
         + single(d) + single(p)
@@ -545,8 +427,8 @@ window.V = (function () {
     $$('.zc', $('#zs')).forEach(function (b) { var on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     if (!s) { $('#zsout').innerHTML = '<p class="zhint2">Pick a length to see the blade.</p>'; buy(null); return; }
     $('#zsout').innerHTML = '<div class="zcard"><img src="/assets/m/vroqo-frameless-wiper-main.webp" width="800" height="800" alt="VROQO ' + s + ' inch frameless wiper blade" loading="lazy">'
-      + '<div><b>' + s + '″ single blade</b><span>' + MM[s] + ' mm · 1 blade, connector fitted</span><div class="price"><b>' + SING + '</b><s>' + SMRP + '</s><em>20% off</em></div></div></div>' + amzBtn(SG[s], 'Buy on Amazon');
-    buy(SG[s], s + '″ single wiper blade', SING + ' · 20% off');
+      + '<div><b>' + s + '″ single blade</b><span>' + MM[s] + ' mm · 1 blade, connector fitted</span><div class="price"><b>' + SING + '</b><s>' + SMRP + '</s></div></div></div>' + amzBtn(SG[s], 'Buy on Amazon');
+    buy(SG[s], s + '″ single wiper blade', SING);
   }
   $('#zs').onclick = function (e) { var b = e.target.closest('.zc'); if (!b) return; s = b.dataset.s; updSingle(); setUrl(); };
   /* ---- measure ---- */
@@ -564,8 +446,8 @@ window.V = (function () {
     if (!a && !b) { o.innerHTML = ''; sideRefresh(); return; }
     if ((a && a.bad) || (b && b.bad)) { o.innerHTML = '<p class="zwarn">That number is outside car wiper sizes (14″ to 26″). Check the unit above.</p>'; sideRefresh(); return; }
     var line = function (lbl, r) { return r ? '<li><span>' + lbl + '</span><b>' + r.z + '″</b><small>' + MM[r.z] + ' mm' + (r.between ? ' · between two sizes, so take the shorter one' : '') + '</small></li>' : ''; };
-    var act = a && b ? '<button type="button" class="btn btn-dark" data-go-pair>See the ' + a.z + '″ + ' + b.z + '″ pair</button>'
-      : '<button type="button" class="btn btn-dark" data-go-single="' + (a || b).z + '">See the ' + (a || b).z + '″ blade</button>';
+    var act = a && b ? '<button type="button" class="btn btn-primary" data-go-pair>See the ' + a.z + '″ + ' + b.z + '″ pair</button>'
+      : '<button type="button" class="btn btn-primary" data-go-single="' + (a || b).z + '">See the ' + (a || b).z + '″ blade</button>';
     o.innerHTML = '<ul class="zres2">' + line('Driver side', a) + line('Passenger side', b) + '</ul>' + act;
     sideRefresh();
     var gp = $('[data-go-pair]', o); if (gp) gp.onclick = function () { d = a.z; p = b.z; show('pair'); updPair(); setUrl(); };

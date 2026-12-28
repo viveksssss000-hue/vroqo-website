@@ -1,4 +1,4 @@
-/* Ask AI (VROQO assistant) — built-in multilingual helper (no server). Data: window.CARS, window.VSPALL, window.VSG */
+/* Help (VROQO assistant) — built-in multilingual helper (no server). Data: window.CARS, window.VSPALL, window.VSG */
 (function () {
   var WA = 'https://wa.me/919625775563?text=';
   var MM = { "14": 350, "16": 400, "18": 450, "19": 475, "20": 500, "21": 525, "22": 550, "24": 600, "26": 650 };
@@ -20,8 +20,8 @@
   /* ---------- texts ---------- */
   var T = {
     hello: {
-      en: "Hi! I'm Ask AI, VROQO's assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
-      hn: "Namaste! Main Ask AI hoon, VROQO ka assistant 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
+      en: "Hi! I'm VROQO's assistant 👋 Tell me your car (e.g. \"Swift 2019\" or \"Creta\") and I'll give you the exact wiper sizes and price.",
+      hn: "Namaste! Main VROQO ka assistant hoon 👋 Apni gaadi ka naam batao (jaise \"Swift 2019\" ya \"Creta\"), main exact wiper size aur price bata dunga.",
       hi: "नमस्ते! मैं VROQO असिस्टेंट हूँ 👋 अपनी गाड़ी का नाम बताइए (जैसे \"Swift 2019\" या \"Creta\"), मैं सही वाइपर साइज़ और कीमत बता दूँगा।",
       ta: "வணக்கம்! நான் VROQO உதவியாளர் 👋 உங்கள் காரின் பெயரைச் சொல்லுங்கள் (எ.கா. \"Swift 2019\"), சரியான வைப்பர் அளவும் விலையும் சொல்கிறேன்.",
       te: "నమస్తే! నేను VROQO అసిస్టెంట్ 👋 మీ కారు పేరు చెప్పండి (ఉదా. \"Swift 2019\"), సరైన వైపర్ సైజు మరియు ధర చెబుతాను.",
@@ -32,16 +32,16 @@
       pa: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ VROQO ਸਹਾਇਕ ਹਾਂ 👋 ਆਪਣੀ ਗੱਡੀ ਦਾ ਨਾਮ ਦੱਸੋ (ਜਿਵੇਂ \"Swift 2019\"), ਮੈਂ ਸਹੀ ਵਾਈਪਰ ਸਾਈਜ਼ ਤੇ ਕੀਮਤ ਦੱਸਾਂਗਾ।"
     },
     car: {
-      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair price ₹768 (MRP ₹1,398, 45% off).",
-      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair ka price ₹768 (MRP ₹1,398, 45% off).",
-      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• पैसेंजर साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹768 (MRP ₹1,398, 45% छूट)।",
-      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• பயணி பக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹768 (MRP ₹1,398, 45% தள்ளுபடி).",
-      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• ప్యాసెంజర్ వైపు: {p}″ ({pm} mm)\nజత ధర ₹768 (MRP ₹1,398, 45% తగ్గింపు).",
-      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಪ್ರಯಾಣಿಕರ ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ).",
-      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• പാസഞ്ചർ സൈഡ്: {p}″ ({pm} mm)\nജോഡി വില ₹768 (MRP ₹1,398, 45% കിഴിവ്).",
-      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• যাত্রী সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹768 (MRP ₹1,398, 45% ছাড়)।",
-      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• પેસેન્જર સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹768 (MRP ₹1,398, 45% છૂટ).",
-      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਯਾਤਰੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹768 (MRP ₹1,398, 45% ਛੋਟ)।"
+      en: "Wipers for {car}:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair price ₹768 (MRP ₹1,398).",
+      hn: "{car} ke liye wipers:\n• Driver side (right): {d}″ ({dm} mm)\n• Passenger side (left): {p}″ ({pm} mm)\nPair ka price ₹768 (MRP ₹1,398).",
+      hi: "{car} के लिए वाइपर:\n• ड्राइवर साइड (दायाँ): {d}″ ({dm} mm)\n• पैसेंजर साइड (बायाँ): {p}″ ({pm} mm)\nजोड़ी की कीमत ₹768 (MRP ₹1,398)।",
+      ta: "{car} காருக்கான வைப்பர்கள்:\n• டிரைவர் பக்கம்: {d}″ ({dm} mm)\n• பயணி பக்கம்: {p}″ ({pm} mm)\nஜோடி விலை ₹768 (MRP ₹1,398).",
+      te: "{car} కోసం వైపర్లు:\n• డ్రైవర్ వైపు: {d}″ ({dm} mm)\n• ప్యాసెంజర్ వైపు: {p}″ ({pm} mm)\nజత ధర ₹768 (MRP ₹1,398).",
+      kn: "{car} ಕಾರಿಗೆ ವೈಪರ್‌ಗಳು:\n• ಚಾಲಕನ ಬದಿ: {d}″ ({dm} mm)\n• ಪ್ರಯಾಣಿಕರ ಬದಿ: {p}″ ({pm} mm)\nಜೋಡಿ ಬೆಲೆ ₹768 (MRP ₹1,398).",
+      ml: "{car} കാറിനുള്ള വൈപ്പറുകൾ:\n• ഡ്രൈവർ സൈഡ്: {d}″ ({dm} mm)\n• പാസഞ്ചർ സൈഡ്: {p}″ ({pm} mm)\nജോഡി വില ₹768 (MRP ₹1,398).",
+      bn: "{car}-এর ওয়াইপার:\n• ড্রাইভার সাইড: {d}″ ({dm} mm)\n• যাত্রী সাইড: {p}″ ({pm} mm)\nজোড়ার দাম ₹768 (MRP ₹1,398)।",
+      gu: "{car} માટે વાઇપર:\n• ડ્રાઇવર સાઇડ: {d}″ ({dm} mm)\n• પેસેન્જર સાઇડ: {p}″ ({pm} mm)\nજોડીની કિંમત ₹768 (MRP ₹1,398).",
+      pa: "{car} ਲਈ ਵਾਈਪਰ:\n• ਡਰਾਈਵਰ ਸਾਈਡ: {d}″ ({dm} mm)\n• ਯਾਤਰੀ ਸਾਈਡ: {p}″ ({pm} mm)\nਜੋੜੇ ਦੀ ਕੀਮਤ ₹768 (MRP ₹1,398)।"
     },
     carSingle: {
       en: "{car} uses a single wiper: {d}″ ({dm} mm). Price ₹558 (MRP ₹699).",
@@ -87,16 +87,16 @@
       gu: "{d}″ ({dm} mm) સિંગલ ફ્રેમલેસ વાઇપર — ₹558 (MRP ₹699).", pa: "{d}″ ({dm} mm) ਸਿੰਗਲ ਫ੍ਰੇਮਲੈੱਸ ਵਾਈਪਰ — ₹558 (MRP ₹699)।"
     },
     price: {
-      en: "Prices:\n• Pair for your car (set of 2): ₹768 (MRP ₹1,398, 45% off)\n• Single blade, any size 14″–26″: ₹558 (MRP ₹699)\nYou pay securely on Amazon.",
-      hn: "Price:\n• Aapki gaadi ka pair (2 wipers): ₹768 (MRP ₹1,398, 45% off)\n• Single blade, koi bhi size 14″–26″: ₹558 (MRP ₹699)\nPayment Amazon par safe hota hai.",
-      hi: "कीमत:\n• आपकी गाड़ी की जोड़ी (2 वाइपर): ₹768 (MRP ₹1,398, 45% छूट)\n• सिंगल ब्लेड, कोई भी साइज़ 14″–26″: ₹558 (MRP ₹699)\nभुगतान Amazon पर सुरक्षित।",
-      ta: "விலை:\n• உங்கள் காருக்கான ஜோடி: ₹768 (MRP ₹1,398, 45% தள்ளுபடி)\n• தனி வைப்பர் (14″–26″): ₹558 (MRP ₹699)\nAmazon-ல் பாதுகாப்பாக பணம் செலுத்தலாம்.",
-      te: "ధరలు:\n• మీ కారుకు జత: ₹768 (MRP ₹1,398, 45% తగ్గింపు)\n• సింగిల్ బ్లేడ్ (14″–26″): ₹558 (MRP ₹699)\nAmazon లో సురక్షితంగా చెల్లించండి.",
-      kn: "ಬೆಲೆಗಳು:\n• ನಿಮ್ಮ ಕಾರಿಗೆ ಜೋಡಿ: ₹768 (MRP ₹1,398, 45% ರಿಯಾಯಿತಿ)\n• ಸಿಂಗಲ್ ಬ್ಲೇಡ್ (14″–26″): ₹558 (MRP ₹699)\nAmazon ನಲ್ಲಿ ಸುರಕ್ಷಿತ ಪಾವತಿ.",
-      ml: "വില:\n• നിങ്ങളുടെ കാറിനുള്ള ജോഡി: ₹768 (MRP ₹1,398, 45% കിഴിവ്)\n• സിംഗിൾ ബ്ലേഡ് (14″–26″): ₹558 (MRP ₹699)\nAmazon-ൽ സുരക്ഷിതമായി പണമടയ്ക്കാം.",
-      bn: "দাম:\n• আপনার গাড়ির জোড়া: ₹768 (MRP ₹1,398, 45% ছাড়)\n• সিঙ্গেল ব্লেড (14″–26″): ₹558 (MRP ₹699)\nAmazon-এ নিরাপদে পেমেন্ট।",
-      gu: "કિંમત:\n• તમારી કાર માટે જોડી: ₹768 (MRP ₹1,398, 45% છૂટ)\n• સિંગલ બ્લેડ (14″–26″): ₹558 (MRP ₹699)\nAmazon પર સુરક્ષિત ચુકવણી.",
-      pa: "ਕੀਮਤ:\n• ਤੁਹਾਡੀ ਗੱਡੀ ਲਈ ਜੋੜਾ: ₹768 (MRP ₹1,398, 45% ਛੋਟ)\n• ਸਿੰਗਲ ਬਲੇਡ (14″–26″): ₹558 (MRP ₹699)\nAmazon ਤੇ ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ।"
+      en: "Prices:\n• Pair for your car (set of 2): ₹768 (MRP ₹1,398)\n• Single blade, any size 14″–26″: ₹558 (MRP ₹699)\nFree delivery. Pay here by UPI or card.",
+      hn: "Price:\n• Aapki gaadi ka pair (2 wipers): ₹768 (MRP ₹1,398)\n• Single blade, koi bhi size 14″–26″: ₹558 (MRP ₹699)\nDelivery free hai. Yahin UPI ya card se pay karo.",
+      hi: "कीमत:\n• आपकी गाड़ी की जोड़ी (2 वाइपर): ₹768 (MRP ₹1,398)\n• सिंगल ब्लेड, कोई भी साइज़ 14″–26″: ₹558 (MRP ₹699)\nडिलीवरी मुफ़्त। यहीं UPI या कार्ड से भुगतान करें।",
+      ta: "விலை:\n• உங்கள் காருக்கான ஜோடி: ₹768 (MRP ₹1,398)\n• தனி வைப்பர் (14″–26″): ₹558 (MRP ₹699)\nடெலிவரி இலவசம். இங்கேயே UPI அல்லது கார்டு மூலம் பணம் செலுத்தலாம்.",
+      te: "ధరలు:\n• మీ కారుకు జత: ₹768 (MRP ₹1,398)\n• సింగిల్ బ్లేడ్ (14″–26″): ₹558 (MRP ₹699)\nడెలివరీ ఉచితం. ఇక్కడే UPI లేదా కార్డ్‌తో చెల్లించండి.",
+      kn: "ಬೆಲೆಗಳು:\n• ನಿಮ್ಮ ಕಾರಿಗೆ ಜೋಡಿ: ₹768 (MRP ₹1,398)\n• ಸಿಂಗಲ್ ಬ್ಲೇಡ್ (14″–26″): ₹558 (MRP ₹699)\nಡೆಲಿವರಿ ಉಚಿತ. ಇಲ್ಲಿಯೇ UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಪಾವತಿಸಿ.",
+      ml: "വില:\n• നിങ്ങളുടെ കാറിനുള്ള ജോഡി: ₹768 (MRP ₹1,398)\n• സിംഗിൾ ബ്ലേഡ് (14″–26″): ₹558 (MRP ₹699)\nഡെലിവറി സൗജന്യം. ഇവിടെത്തന്നെ UPI അല്ലെങ്കിൽ കാർഡ് വഴി പണമടയ്ക്കാം.",
+      bn: "দাম:\n• আপনার গাড়ির জোড়া: ₹768 (MRP ₹1,398)\n• সিঙ্গেল ব্লেড (14″–26″): ₹558 (MRP ₹699)\nডেলিভারি ফ্রি। এখানেই UPI বা কার্ডে পেমেন্ট করুন।",
+      gu: "કિંમત:\n• તમારી કાર માટે જોડી: ₹768 (MRP ₹1,398)\n• સિંગલ બ્લેડ (14″–26″): ₹558 (MRP ₹699)\nડિલિવરી મફત. અહીં જ UPI અથવા કાર્ડથી ચુકવણી કરો.",
+      pa: "ਕੀਮਤ:\n• ਤੁਹਾਡੀ ਗੱਡੀ ਲਈ ਜੋੜਾ: ₹768 (MRP ₹1,398)\n• ਸਿੰਗਲ ਬਲੇਡ (14″–26″): ₹558 (MRP ₹699)\nਡਿਲੀਵਰੀ ਮੁਫ਼ਤ। ਇੱਥੇ ਹੀ UPI ਜਾਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ।"
     },
     measure: {
       en: "How to measure: lift the wiper arm and measure the rubber blade end to end with a tape. 600 mm = 24″, 550 mm = 22″, 500 mm = 20″, 450 mm = 18″, 400 mm = 16″, 350 mm = 14″. The driver side (right) is usually the longer one. Easiest: just tell me your car name!",
@@ -123,40 +123,40 @@
       pa: "ਲਗਾਉਣ ਵਿੱਚ ਸਿਰਫ਼ 1 ਮਿੰਟ, ਕੋਈ ਟੂਲ ਨਹੀਂ:\n1. ਆਰਮ ਚੁੱਕੋ, ਕਲਿੱਪ ਦਬਾ ਕੇ ਪੁਰਾਣਾ ਬਲੇਡ ਕੱਢੋ।\n2. ਨਵੇਂ ਰਬੜ ਤੋਂ ਪਤਲੀ ਸੁਰੱਖਿਆ ਪੱਟੀ ਹਟਾਓ।\n3. 'ਕਲਿੱਕ' ਹੋਣ ਤੱਕ ਹੁੱਕ ਤੇ ਚੜ੍ਹਾਓ।\n4. ਇੱਕ ਵਾਰ ਵਾਈਪਰ ਚਲਾ ਕੇ ਵੇਖੋ।\nU-hook / J-hook ਆਰਮ ਤੇ ਫਿੱਟ ਹੁੰਦਾ ਹੈ।"
     },
     returns: {
-      en: "Returns are easy: everything is sold on Amazon.in, so you can return or replace from Your Orders on Amazon within the return window shown on the product page. Refund goes to your original payment method. Wrong size? WhatsApp us first — we'll help.",
-      hn: "Return bahut aasaan hai: sab kuch Amazon.in par bikta hai, to Amazon ke 'Your Orders' se return/replace kar sakte ho (product page par jo return window dikhti hai uske andar). Refund original payment method mein aata hai. Size galat lage to pehle WhatsApp karo.",
-      hi: "रिटर्न आसान है: सब कुछ Amazon.in पर बिकता है, इसलिए Amazon के 'Your Orders' से रिटर्न/रिप्लेस कर सकते हैं (प्रोडक्ट पेज पर दिखाई गई अवधि में)। रिफंड मूल भुगतान माध्यम में आता है।",
-      ta: "திருப்பி அனுப்புவது எளிது: எல்லாம் Amazon.in-ல் விற்கப்படுகிறது; Amazon 'Your Orders'-ல் இருந்து திருப்பி அனுப்பலாம் / மாற்றலாம். பணம் அசல் கட்டண முறைக்கே திரும்பும்.",
-      te: "రిటర్న్ సులభం: అన్నీ Amazon.in లో అమ్ముతాం, కాబట్టి Amazon 'Your Orders' నుండి రిటర్న్/రీప్లేస్ చేయవచ్చు. రీఫండ్ అసలు చెల్లింపు పద్ధతికే వస్తుంది.",
-      kn: "ಹಿಂತಿರುಗಿಸುವುದು ಸುಲಭ: ಎಲ್ಲವೂ Amazon.in ನಲ್ಲಿ ಮಾರಾಟ; Amazon 'Your Orders' ನಿಂದ ರಿಟರ್ನ್/ರಿಪ್ಲೇಸ್ ಮಾಡಬಹುದು. ಹಣ ಮೂಲ ಪಾವತಿ ವಿಧಾನಕ್ಕೆ ಮರಳುತ್ತದೆ.",
-      ml: "തിരികെ നൽകൽ എളുപ്പം: എല്ലാം Amazon.in-ൽ ആണ്; Amazon 'Your Orders'-ൽ നിന്ന് റിട്ടേൺ/റീപ്ലേസ് ചെയ്യാം. പണം യഥാർത്ഥ പേയ്‌മെന്റ് രീതിയിലേക്ക് തിരികെ വരും.",
-      bn: "রিটার্ন সহজ: সবকিছু Amazon.in-এ বিক্রি হয়, তাই Amazon 'Your Orders' থেকে রিটার্ন/রিপ্লেস করতে পারেন। টাকা আসল পেমেন্ট মাধ্যমে ফেরত যায়।",
-      gu: "રિટર્ન સરળ છે: બધું Amazon.in પર વેચાય છે, તેથી Amazon 'Your Orders' માંથી રિટર્ન/રિપ્લેસ કરી શકો. રિફંડ મૂળ પેમેન્ટ પદ્ધતિમાં આવે છે.",
-      pa: "ਵਾਪਸੀ ਆਸਾਨ ਹੈ: ਸਭ ਕੁਝ Amazon.in ਤੇ ਵਿਕਦਾ ਹੈ, ਇਸ ਲਈ Amazon 'Your Orders' ਤੋਂ ਵਾਪਸ/ਬਦਲ ਸਕਦੇ ਹੋ। ਰਿਫੰਡ ਅਸਲ ਭੁਗਤਾਨ ਤਰੀਕੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।"
+      en: "Ordered here on vroqo.in: if the size is wrong, or the parcel is damaged, tell us on WhatsApp within 48 hours of delivery with your order number and a photo. We replace a wrong size with the right one. Ordered on Amazon? Use Your Orders on Amazon.",
+      hn: "vroqo.in par order kiya hai: size galat ho ya parcel damaged ho, to delivery ke 48 ghante ke andar order number aur photo ke saath WhatsApp karo. Galat size hum sahi size se badal denge. Amazon par order kiya hai to Amazon ke Your Orders mein jao.",
+      hi: "vroqo.in पर ऑर्डर किया है: साइज़ गलत हो या पार्सल खराब हो, तो डिलीवरी के 48 घंटे के अंदर ऑर्डर नंबर और फोटो के साथ WhatsApp करें। गलत साइज़ हम सही साइज़ से बदल देंगे। Amazon पर ऑर्डर किया है तो Amazon के Your Orders में जाएँ।",
+      ta: "vroqo.in-ல் ஆர்டர் செய்திருந்தால்: அளவு தவறாக இருந்தால், டெலிவரி ஆன 48 மணி நேரத்திற்குள் ஆர்டர் எண் மற்றும் புகைப்படத்துடன் WhatsApp செய்யுங்கள். சரியான அளவை மாற்றித் தருவோம். Amazon ஆர்டருக்கு Amazon Your Orders-ஐப் பார்க்கவும்.",
+      te: "vroqo.in లో ఆర్డర్ చేస్తే: సైజు తప్పుగా ఉంటే, డెలివరీ అయిన 48 గంటల్లోపు ఆర్డర్ నంబర్, ఫోటోతో WhatsApp చేయండి. సరైన సైజుతో మార్చి ఇస్తాం. Amazon ఆర్డర్ అయితే Amazon Your Orders చూడండి.",
+      kn: "vroqo.in ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿದ್ದರೆ: ಸೈಜ್ ತಪ್ಪಾಗಿದ್ದರೆ, ಡೆಲಿವರಿಯಾದ 48 ಗಂಟೆಯೊಳಗೆ ಆರ್ಡರ್ ಸಂಖ್ಯೆ ಮತ್ತು ಫೋಟೋ ಜೊತೆ WhatsApp ಮಾಡಿ. ಸರಿಯಾದ ಸೈಜ್ ಬದಲಿಸಿ ಕೊಡುತ್ತೇವೆ. Amazon ಆರ್ಡರ್ ಆದರೆ Amazon Your Orders ನೋಡಿ.",
+      ml: "vroqo.in-ൽ ഓർഡർ ചെയ്തതാണെങ്കിൽ: സൈസ് തെറ്റാണെങ്കിൽ, ഡെലിവറി കഴിഞ്ഞ് 48 മണിക്കൂറിനുള്ളിൽ ഓർഡർ നമ്പറും ഫോട്ടോയും സഹിതം WhatsApp ചെയ്യൂ. ശരിയായ സൈസ് മാറ്റിത്തരും. Amazon ഓർഡറിന് Amazon Your Orders നോക്കുക.",
+      bn: "vroqo.in-এ অর্ডার করলে: সাইজ ভুল হলে ডেলিভারির 48 ঘণ্টার মধ্যে অর্ডার নম্বর ও ছবি সহ WhatsApp করুন। আমরা সঠিক সাইজ বদলে দেব। Amazon-এ অর্ডার করলে Amazon Your Orders দেখুন।",
+      gu: "vroqo.in પર ઓર્ડર કર્યો હોય તો: સાઇઝ ખોટી હોય તો ડિલિવરીના 48 કલાકમાં ઓર્ડર નંબર અને ફોટો સાથે WhatsApp કરો. અમે સાચી સાઇઝ બદલી આપીશું. Amazon ઓર્ડર માટે Amazon Your Orders જુઓ.",
+      pa: "vroqo.in ਤੇ ਆਰਡਰ ਕੀਤਾ ਹੈ ਤਾਂ: ਸਾਈਜ਼ ਗਲਤ ਹੋਵੇ ਤਾਂ ਡਿਲੀਵਰੀ ਦੇ 48 ਘੰਟਿਆਂ ਅੰਦਰ ਆਰਡਰ ਨੰਬਰ ਅਤੇ ਫੋਟੋ ਨਾਲ WhatsApp ਕਰੋ। ਅਸੀਂ ਸਹੀ ਸਾਈਜ਼ ਬਦਲ ਦੇਵਾਂਗੇ। Amazon ਆਰਡਰ ਲਈ Amazon Your Orders ਵੇਖੋ।"
     },
     delivery: {
-      en: "Orders are packed and dispatched within 1–2 business days. Amazon shows the exact delivery date for your PIN code at checkout. Payment options (UPI, cards, and Cash on Delivery where available) are shown by Amazon at checkout.",
-      hn: "Order 1–2 working days mein dispatch ho jata hai. Aapke PIN code ki exact delivery date Amazon checkout par dikhata hai. Payment options (UPI, card, aur jahan available ho wahan COD) Amazon checkout par milte hain.",
-      hi: "ऑर्डर 1–2 कार्य दिवस में डिस्पैच होता है। आपके PIN कोड की सही डिलीवरी तारीख Amazon चेकआउट पर दिखती है। भुगतान विकल्प (UPI, कार्ड, और जहाँ उपलब्ध हो COD) Amazon पर मिलते हैं।",
-      ta: "ஆர்டர் 1–2 வேலை நாட்களில் அனுப்பப்படும். உங்கள் PIN கோடுக்கான டெலிவரி தேதி Amazon checkout-ல் தெரியும். UPI, கார்டு, கிடைக்கும் இடங்களில் COD.",
-      te: "ఆర్డర్ 1–2 పని దినాల్లో పంపుతాం. మీ PIN కోడ్‌కు డెలివరీ తేదీ Amazon checkout లో కనిపిస్తుంది. UPI, కార్డ్, అందుబాటులో ఉంటే COD.",
-      kn: "ಆರ್ಡರ್ 1–2 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ PIN ಕೋಡ್‌ಗೆ ಡೆಲಿವರಿ ದಿನಾಂಕ Amazon checkout ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. UPI, ಕಾರ್ಡ್, ಲಭ್ಯವಿದ್ದರೆ COD.",
-      ml: "ഓർഡർ 1–2 പ്രവൃത്തി ദിവസത്തിനുള്ളിൽ അയയ്ക്കും. നിങ്ങളുടെ PIN കോഡിന്റെ ഡെലിവറി തീയതി Amazon checkout-ൽ കാണാം. UPI, കാർഡ്, ലഭ്യമെങ്കിൽ COD.",
-      bn: "অর্ডার 1–2 কর্মদিবসে পাঠানো হয়। আপনার PIN কোডের ডেলিভারি তারিখ Amazon checkout-এ দেখা যায়। UPI, কার্ড, যেখানে পাওয়া যায় COD।",
-      gu: "ઓર્ડર 1–2 કામકાજના દિવસમાં મોકલાય છે. તમારા PIN કોડની ડિલિવરી તારીખ Amazon checkout પર દેખાય છે. UPI, કાર્ડ, ઉપલબ્ધ હોય ત્યાં COD.",
-      pa: "ਆਰਡਰ 1–2 ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੇ PIN ਕੋਡ ਦੀ ਡਿਲੀਵਰੀ ਤਾਰੀਖ Amazon checkout ਤੇ ਦਿਖਦੀ ਹੈ। UPI, ਕਾਰਡ, ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ COD।"
+      en: "Delivery is free and takes up to 6 working days, anywhere in India. Pay here by UPI or card. Want cash on delivery? Buy the same wipers from our Amazon store.",
+      hn: "Delivery free hai aur 6 working days ke andar ho jati hai, poore India mein. Yahin UPI ya card se pay karo. Cash on delivery chahiye to yahi wipers hamare Amazon store se lo.",
+      hi: "डिलीवरी मुफ़्त है और 6 कार्य दिवस के अंदर हो जाती है, पूरे भारत में। यहीं UPI या कार्ड से भुगतान करें। कैश ऑन डिलीवरी चाहिए तो यही वाइपर हमारे Amazon स्टोर से लें।",
+      ta: "டெலிவரி இலவசம்; இந்தியா முழுவதும் 6 வேலை நாட்களுக்குள் கிடைக்கும். இங்கே UPI அல்லது கார்டு மூலம் செலுத்தலாம். Cash on delivery வேண்டுமென்றால் எங்கள் Amazon ஸ்டோரில் வாங்கலாம்.",
+      te: "డెలివరీ ఉచితం; భారతదేశం అంతటా 6 పని దినాల్లోపు వస్తుంది. ఇక్కడే UPI లేదా కార్డ్‌తో చెల్లించండి. Cash on delivery కావాలంటే మా Amazon స్టోర్‌లో కొనండి.",
+      kn: "ಡೆಲಿವರಿ ಉಚಿತ; ಭಾರತದಾದ್ಯಂತ 6 ಕೆಲಸದ ದಿನಗಳೊಳಗೆ ತಲುಪುತ್ತದೆ. ಇಲ್ಲಿಯೇ UPI ಅಥವಾ ಕಾರ್ಡ್ ಮೂಲಕ ಪಾವತಿಸಿ. Cash on delivery ಬೇಕಿದ್ದರೆ ನಮ್ಮ Amazon ಸ್ಟೋರ್‌ನಲ್ಲಿ ಖರೀದಿಸಿ.",
+      ml: "ഡെലിവറി സൗജന്യം; ഇന്ത്യയിൽ എവിടെയും 6 പ്രവൃത്തി ദിവസത്തിനുള്ളിൽ കിട്ടും. ഇവിടെ UPI അല്ലെങ്കിൽ കാർഡ് വഴി പണമടയ്ക്കാം. Cash on delivery വേണമെങ്കിൽ ഞങ്ങളുടെ Amazon സ്റ്റോറിൽ നിന്ന് വാങ്ങാം.",
+      bn: "ডেলিভারি ফ্রি; সারা ভারতে 6 কর্মদিবসের মধ্যে পৌঁছায়। এখানেই UPI বা কার্ডে পেমেন্ট করুন। Cash on delivery চাইলে আমাদের Amazon স্টোর থেকে কিনুন।",
+      gu: "ડિલિવરી મફત; આખા ભારતમાં 6 કામકાજના દિવસમાં મળે છે. અહીં જ UPI અથવા કાર્ડથી ચુકવણી કરો. Cash on delivery જોઈએ તો અમારા Amazon સ્ટોરમાંથી ખરીદો.",
+      pa: "ਡਿਲੀਵਰੀ ਮੁਫ਼ਤ; ਪੂਰੇ ਭਾਰਤ ਵਿੱਚ 6 ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਅੰਦਰ ਮਿਲਦੀ ਹੈ। ਇੱਥੇ ਹੀ UPI ਜਾਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ। Cash on delivery ਚਾਹੀਦੀ ਹੈ ਤਾਂ ਸਾਡੇ Amazon ਸਟੋਰ ਤੋਂ ਖਰੀਦੋ।"
     },
     order: {
-      en: "To track your order, open the Amazon app → Your Orders → select the VROQO item. You'll see live tracking there. Need help with an order? WhatsApp us with your order ID.",
-      hn: "Order track karne ke liye Amazon app kholo → Your Orders → VROQO item select karo. Wahan live tracking dikhegi. Help chahiye to order ID ke saath WhatsApp karo.",
-      hi: "ऑर्डर ट्रैक करने के लिए Amazon ऐप खोलें → Your Orders → VROQO आइटम चुनें। मदद चाहिए तो ऑर्डर ID के साथ WhatsApp करें।",
-      ta: "ஆர்டரை டிராக் செய்ய Amazon app → Your Orders → VROQO பொருளைத் தேர்ந்தெடுக்கவும். உதவிக்கு ஆர்டர் ID-யுடன் WhatsApp செய்யுங்கள்.",
-      te: "ఆర్డర్ ట్రాక్ చేయడానికి Amazon app → Your Orders → VROQO ఐటమ్ ఎంచుకోండి. సహాయం కోసం ఆర్డర్ ID తో WhatsApp చేయండి.",
-      kn: "ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಲು Amazon app → Your Orders → VROQO ಐಟಂ ಆಯ್ಕೆಮಾಡಿ. ಸಹಾಯಕ್ಕೆ ಆರ್ಡರ್ ID ಜೊತೆ WhatsApp ಮಾಡಿ.",
-      ml: "ഓർഡർ ട്രാക്ക് ചെയ്യാൻ Amazon app → Your Orders → VROQO ഐറ്റം തിരഞ്ഞെടുക്കുക. സഹായത്തിന് ഓർഡർ ID സഹിതം WhatsApp ചെയ്യൂ.",
-      bn: "অর্ডার ট্র্যাক করতে Amazon app → Your Orders → VROQO আইটেম বেছে নিন। সাহায্যের জন্য অর্ডার ID সহ WhatsApp করুন।",
-      gu: "ઓર્ડર ટ્રૅક કરવા Amazon app → Your Orders → VROQO આઇટમ પસંદ કરો. મદદ માટે ઓર્ડર ID સાથે WhatsApp કરો.",
-      pa: "ਆਰਡਰ ਟ੍ਰੈਕ ਕਰਨ ਲਈ Amazon app → Your Orders → VROQO ਆਈਟਮ ਚੁਣੋ। ਮਦਦ ਲਈ ਆਰਡਰ ID ਨਾਲ WhatsApp ਕਰੋ।"
+      en: "Ordered here on vroqo.in: open Track order and enter your mobile number and order number. Ordered on Amazon: open Your Orders in the Amazon app. Stuck? WhatsApp us your order number.",
+      hn: "vroqo.in par order kiya hai: Track order kholo aur mobile number + order number daalo. Amazon par order kiya hai: Amazon app mein Your Orders kholo. Help chahiye to order number WhatsApp karo.",
+      hi: "vroqo.in पर ऑर्डर किया है: Track order खोलें और मोबाइल नंबर व ऑर्डर नंबर डालें। Amazon पर किया है: Amazon ऐप में Your Orders खोलें। मदद चाहिए तो ऑर्डर नंबर WhatsApp करें।",
+      ta: "vroqo.in ஆர்டர்: Track order-ஐத் திறந்து மொபைல் எண், ஆர்டர் எண் கொடுக்கவும். Amazon ஆர்டர்: Amazon app → Your Orders. உதவிக்கு ஆர்டர் எண்ணுடன் WhatsApp செய்யுங்கள்.",
+      te: "vroqo.in ఆర్డర్: Track order తెరిచి మొబైల్ నంబర్, ఆర్డర్ నంబర్ ఇవ్వండి. Amazon ఆర్డర్: Amazon app → Your Orders. సహాయం కోసం ఆర్డర్ నంబర్‌తో WhatsApp చేయండి.",
+      kn: "vroqo.in ಆರ್ಡರ್: Track order ತೆರೆದು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ಆರ್ಡರ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ. Amazon ಆರ್ಡರ್: Amazon app → Your Orders. ಸಹಾಯಕ್ಕೆ ಆರ್ಡರ್ ಸಂಖ್ಯೆ ಜೊತೆ WhatsApp ಮಾಡಿ.",
+      ml: "vroqo.in ഓർഡർ: Track order തുറന്ന് മൊബൈൽ നമ്പറും ഓർഡർ നമ്പറും നൽകുക. Amazon ഓർഡർ: Amazon app → Your Orders. സഹായത്തിന് ഓർഡർ നമ്പർ സഹിതം WhatsApp ചെയ്യൂ.",
+      bn: "vroqo.in অর্ডার: Track order খুলে মোবাইল নম্বর ও অর্ডার নম্বর দিন। Amazon অর্ডার: Amazon app → Your Orders। সাহায্যের জন্য অর্ডার নম্বর সহ WhatsApp করুন।",
+      gu: "vroqo.in ઓર્ડર: Track order ખોલીને મોબાઇલ નંબર અને ઓર્ડર નંબર નાખો. Amazon ઓર્ડર: Amazon app → Your Orders. મદદ માટે ઓર્ડર નંબર સાથે WhatsApp કરો.",
+      pa: "vroqo.in ਆਰਡਰ: Track order ਖੋਲ੍ਹੋ ਅਤੇ ਮੋਬਾਈਲ ਨੰਬਰ ਤੇ ਆਰਡਰ ਨੰਬਰ ਪਾਓ। Amazon ਆਰਡਰ: Amazon app → Your Orders। ਮਦਦ ਲਈ ਆਰਡਰ ਨੰਬਰ ਨਾਲ WhatsApp ਕਰੋ।"
     },
     quality: {
       en: "VROQO frameless blades have a curved one-piece spine that presses the rubber evenly along the whole glass — so you get a clean, streak-free and quiet wipe, even in heavy monsoon rain. No metal joints to rust or clog with dust, and they stay pressed to the glass at highway speed. Change wipers every 6–12 months, or sooner if they streak or squeak.",
@@ -229,6 +229,13 @@
       pa: "ਮੈਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ: ਤੁਹਾਡੀ ਗੱਡੀ ਦਾ ਵਾਈਪਰ ਸਾਈਜ਼, ਕੀਮਤ, ਜੋੜਾ, ਸਿੰਗਲ ਬਲੇਡ, ਲਗਾਉਣਾ, ਮਾਪਣਾ, ਵਾਪਸੀ ਤੇ ਡਿਲੀਵਰੀ। ਗੱਡੀ ਦਾ ਨਾਮ ਲਿਖੋ, ਜਿਵੇਂ \"Nexon\"।"
     }
   };
+  /* Direct checkout: an Amazon ASIN -> the same item in our own shop (shop-catalog.js). shop.js handles [data-buy]. */
+  function buyBtns(asin) {
+    var S = window.VSHOP || {}, id = null, k;
+    for (k in S) if (S[k].a === asin) { id = k; break; }
+    var amz = { t: id ? 'Cash on delivery? Amazon' : BTN.buy, href: AMZ(asin), amz: 1 };
+    return id ? [{ t: 'Buy now', buy: id }, amz] : [amz];
+  }
   var BTN = { buy: 'Buy on Amazon', view: 'See details', wa: 'Talk to a human (WhatsApp)', size: 'Pair by size' };
   function tx(key, vars, lg) { var s = (T[key][lg || lang] || T[key].en); for (var k in (vars || {})) s = s.split('{' + k + '}').join(vars[k]); return s; }
 
@@ -306,12 +313,12 @@
   /* ---------- reply builder ---------- */
   function carReply(e, lg) {
     var c = e.c, v = { car: e.label, d: c.d, p: c.p, dm: MM[c.d], pm: MM[c.p] };
-    var btns = [{ t: BTN.buy, href: AMZ(c.a), amz: 1 }];
+    var btns = buyBtns(c.a);
     if (c.url && location.pathname !== c.url) btns.push({ t: BTN.view, href: c.url });
     var sideD = { en: 'Driver side', hn: 'Driver side', hi: 'ड्राइवर साइड', ta: 'டிரைவர் பக்கம்', te: 'డ్రైవర్ వైపు', kn: 'ಚಾಲಕನ ಬದಿ', ml: 'ഡ്രൈവർ സൈഡ്', bn: 'ড্রাইভার সাইড', gu: 'ડ્રાઇવર સાઇડ', pa: 'ਡਰਾਈਵਰ ਸਾਈਡ' };
     var sideO = { en: 'Passenger side', hn: 'Passenger side', hi: 'पैसेंजर साइड', ta: 'பயணி பக்கம்', te: 'ప్యాసెంజర్ వైపు', kn: 'ಪ್ರಯಾಣಿಕರ ಬದಿ', ml: 'പാസഞ്ചർ സൈഡ്', bn: 'যাত্রী সাইড', gu: 'પેસેન્જર સાઇડ', pa: 'ਯਾਤਰੀ ਸਾਈਡ' };
-    var card = { img: c.img || '/assets/m/pair-set-2pc-main.webp', ws: c.ws, title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398', off: c.single ? '20% off' : '45% off' };
-    return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, ' ✓'), card: card, btns: btns, chips: FOLLOW() };
+    var card = { img: c.img || '/assets/m/pair-set-2pc-main.webp', ws: c.ws, title: e.label, rows: c.single ? [['Single', c.d + '″', MM[c.d] + ' mm']] : [['L · ' + (sideO[lg] || sideO.en), c.p + '″', MM[c.p] + ' mm'], ['R · ' + (sideD[lg] || sideD.en), c.d + '″', MM[c.d] + ' mm']], ck: c.ck, price: c.single ? '₹558' : '₹768', mrp: c.single ? '₹699' : '₹1,398' };
+    return { text: tx(c.single ? 'carSingle' : 'car', v, lg).split('\n')[0].replace(/:$/, c.ck ? '' : ' ✓') + (c.ck ? '\nDifferent lists give different sizes for this car. Please measure your old blades before you order.' : ''), card: card, btns: btns, chips: FOLLOW() };
   }
   function answer(t) {
     var lg = detect(t); lang = lg;
@@ -328,18 +335,18 @@
       var a = Math.max(+sz[0], +sz[1]) + '', b = Math.min(+sz[0], +sz[1]) + '';
       var pr = (window.VSPALL || []).filter(function (x) { return x[0] === a && x[1] === b; })[0];
       var v = { d: a, p: b, dm: MM[a], pm: MM[b] };
-      if (pr) return { text: tx('pair', v, lg), btns: [{ t: BTN.buy, href: AMZ(pr[2]), amz: 1 }] };
+      if (pr) return { text: tx('pair', v, lg), btns: buyBtns(pr[2]) };
       return { text: tx('nopair', v, lg), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, I need ' + a + '+' + b + ' inch wipers'), wa: 1 }] };
     }
     if (sz.length === 1 && (KW.single.test(t) || /\b(inch|blade|wiper|"|″)\b/i.test(t) || norm(t).length <= 9)) {
       var s1 = sz[0], asin = (window.VSG || {})[s1];
-      if (asin) return { text: tx('single', { d: s1, dm: MM[s1] }, lg), btns: [{ t: BTN.buy, href: AMZ(asin), amz: 1 }] };
+      if (asin) return { text: tx('single', { d: s1, dm: MM[s1] }, lg), btns: buyBtns(asin) };
     }
     var order = ['human', 'order', 'returns', 'delivery', 'fit', 'measure', 'side', 'price', 'quality', 'single', 'hello'];
     for (var i = 0; i < order.length; i++) {
       var k = order[i]; if (!KW[k].test(t)) continue;
       if (k === 'human') return { text: tx('human', { num: '+91 96257 75563' }, lg), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, I need help'), wa: 1 }] };
-      if (k === 'order') return { text: tx('order', 0, lg), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, help with my order. Order ID: '), wa: 1 }] };
+      if (k === 'order') return { text: tx('order', 0, lg), btns: [{ t: 'Track order', href: '/track/' }, { t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, help with my order. Order ID: '), wa: 1 }] };
       if (k === 'single') return { text: tx('price', 0, lg), chips: SIZES.map(function (s) { return { t: s + '″ single', q: s + ' inch single' }; }) };
       if (k === 'hello') return { text: tx('hello', 0, lg), chips: QUICK() };
       return { text: tx(k, 0, lg), chips: k === 'measure' ? [{ t: BTN.size, href: '/size/' }] : null };
@@ -348,7 +355,7 @@
     return { text: tx('fallback', 0, lg), chips: QUICK(), btns: [{ t: BTN.wa, href: WA + encodeURIComponent('Hi VROQO, ' + t.slice(0, 200)), wa: 1 }] };
   }
   function FOLLOW() {
-    return [{ t: '🔧 How to fit', q: 'how to fit' }, { t: '🚚 Delivery', q: 'delivery' }, { t: '↩️ Returns', q: 'returns' }, { t: '🚗 Another car', q: '__car' }];
+    return [{ t: 'How to fit', q: 'how to fit' }, { t: 'Delivery', q: 'delivery' }, { t: 'Returns', q: 'returns' }, { t: 'Another car', q: '__car' }];
   }
   /* greeting: knows the car page you are on, or the car you looked at last time */
   function greetMsg() {
@@ -372,25 +379,25 @@
     return out;
   }
   function QUICK() {
-    return [{ t: '🚗 Find my wiper size', q: '__car' }, { t: '💰 Price', q: 'price' }, { t: '🔧 How to fit', q: 'how to fit' },
-      { t: '📏 How to measure', q: 'how to measure' }, { t: '↩️ Returns', q: 'returns' }, { t: '🚚 Delivery', q: 'delivery' }, { t: '💬 Talk to a human', q: 'talk to human' }];
+    return [{ t: 'Find my wiper size', q: '__car' }, { t: 'Price', q: 'price' }, { t: 'How to fit', q: 'how to fit' },
+      { t: 'How to measure', q: 'how to measure' }, { t: 'Returns', q: 'returns' }, { t: 'Delivery', q: 'delivery' }, { t: 'Talk to a human', q: 'talk to human' }];
   }
 
   /* ---------- UI ---------- */
-  var ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z" opacity=".75"/></svg>';
-  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Ask AI, the VROQO assistant'); fab.innerHTML = ICON + '<span>Ask AI</span>';
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.7M12 16.4v.1"/></svg>';
+  var fab = document.createElement('button'); fab.className = 'cfab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Help: ask the VROQO assistant'); fab.innerHTML = ICON + '<span>Help</span>';
   document.body.appendChild(fab);
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var box = null, log = null, inp = null, hist = [];
-  try { hist = JSON.parse(sessionStorage.getItem('vroqo_chat') || '[]'); } catch (e) { hist = []; }
-  function save() { try { sessionStorage.setItem('vroqo_chat', JSON.stringify(hist.slice(-40))); } catch (e) { } }
+  try { hist = JSON.parse(sessionStorage.getItem('vroqo_chat2') || '[]'); } catch (e) { hist = []; }
+  function save() { try { sessionStorage.setItem('vroqo_chat2', JSON.stringify(hist.slice(-40))); } catch (e) { } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function render(m, animate) {
     var d = document.createElement('div'); d.className = 'cm ' + (m.me ? 'me' : 'bot') + (animate ? ' in' : '');
     var h = '<div class="cb">' + esc(m.text).replace(/\n/g, '<br>') + '</div>';
-    if (m.card) { var k = m.card; h += '<div class="ccard"><div class="ccimg">' + (k.ws ? '<span class="wsw" style="--wx:' + k.ws[0] + '%;--wy:' + k.ws[1] + '%">' : '') + '<img src="' + esc(k.img) + '" width="800" height="800" alt="' + esc(k.title) + '" loading="lazy">' + (k.ws ? '<i class="wsm" aria-hidden="true">VROQO</i></span>' : '') + '<span class="ccok">✓ Exact fit</span></div><div class="ccb"><b>' + esc(k.title) + '</b>' + '<div class="ccrs">' + k.rows.map(function (r) { return '<div class="ccr"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div><div class="ccp"><strong>' + esc(k.price) + '</strong><s>' + esc(k.mrp) + '</s><em>' + esc(k.off) + '</em></div></div></div>'; }
-    if (m.btns && m.btns.length) h += '<div class="cbtns">' + m.btns.map(function (b) { return '<a class="cbtn' + (b.amz ? ' amz' : '') + (b.wa ? ' wa' : '') + '" href="' + esc(b.href) + '"' + (/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(b.t) + '</a>'; }).join('') + '</div>';
+    if (m.card) { var k = m.card; h += '<div class="ccard"><div class="ccimg">' + (k.ws ? '<span class="wsw" style="--wx:' + k.ws[0] + '%;--wy:' + k.ws[1] + '%">' : '') + '<img src="' + esc(k.img) + '" width="800" height="800" alt="' + esc(k.title) + '" loading="lazy">' + (k.ws ? '<i class="wsm" aria-hidden="true">VROQO</i></span>' : '') + (k.ck ? '' : '<span class="ccok">✓ Exact fit</span>') + '</div><div class="ccb"><b>' + esc(k.title) + '</b>' + '<div class="ccrs">' + k.rows.map(function (r) { return '<div class="ccr"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong><em>' + esc(r[2]) + '</em></div>'; }).join('') + '</div><div class="ccp"><strong>' + esc(k.price) + '</strong><s>' + esc(k.mrp) + '</s></div></div></div>'; }
+    if (m.btns && m.btns.length) h += '<div class="cbtns">' + m.btns.map(function (b) { return b.buy ? '<button type="button" class="cbtn buy" data-buy="' + esc(b.buy) + '">' + esc(b.t) + '</button>' : '<a class="cbtn' + (b.amz ? ' amz' : '') + (b.wa ? ' wa' : '') + '" href="' + esc(b.href) + '"' + (/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(b.t) + '</a>'; }).join('') + '</div>';
     if (m.chips && m.chips.length) h += '<div class="cchips">' + m.chips.map(function (c) { return c.href ? '<a class="cchip" href="' + esc(c.href) + '">' + esc(c.t) + '</a>' : '<button type="button" class="cchip" data-q="' + esc(c.q) + '">' + esc(c.t) + '</button>'; }).join('') + '</div>';
     d.innerHTML = h; log.appendChild(d); log.scrollTop = log.scrollHeight;
     if (animate && !m.me && !RMQ && m.text.length > 12) {
@@ -415,9 +422,9 @@
   }
   function open() {
     if (!box) {
-      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask AI, the VROQO assistant');
-      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Ask AI</b><span><i></i>VROQO assistant · instant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
-        '<div class="ctools"><button type="button" class="ctool" data-a="hist">🕘 Previous chats</button><button type="button" class="ctool" data-a="new">＋ New chat</button></div><div class="clog" aria-live="polite"></div>' +
+      box = document.createElement('div'); box.className = 'cbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Help: the VROQO assistant');
+      box.innerHTML = '<div class="chd"><div class="cav">' + ICON + '</div><div class="cht"><b>Help</b><span><i></i>VROQO assistant · any Indian language</span></div><button type="button" class="ccl" aria-label="Close chat">✕</button></div>' +
+        '<div class="ctools"><button type="button" class="ctool" data-a="hist">Previous chats</button><button type="button" class="ctool" data-a="new">New chat</button></div><div class="clog" aria-live="polite"></div>' +
         '<div class="csug" hidden></div><form class="cin"><input type="text" placeholder="Ask anything, or type your car…" aria-label="Message" autocomplete="off" enterkeyhint="send">' + (SR ? '<button type="button" class="cmic" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>' : '') + '<button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></form>';
       document.body.appendChild(box); log = box.querySelector('.clog'); inp = box.querySelector('input');
       box.querySelector('.ccl').onclick = close;
@@ -451,23 +458,23 @@
   }
 
   /* ---------- new chat + history (local to this phone) ---------- */
-  function archive() { try { if (!hist.some(function (m) { return m.me })) return; var A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); A.unshift({ ts: Date.now(), msgs: hist.slice(-40) }); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A.slice(0, 15))); } catch (e) { } }
+  function archive() { try { if (!hist.some(function (m) { return m.me })) return; var A = JSON.parse(localStorage.getItem('vroqo_chat_hist2') || '[]'); A.unshift({ ts: Date.now(), msgs: hist.slice(-40) }); localStorage.setItem('vroqo_chat_hist2', JSON.stringify(A.slice(0, 15))); } catch (e) { } }
   function greet() { var g = greetMsg(); hist = [g]; save(); log.innerHTML = ''; render(g, true); }
   function toast(msg, act, fn) { var o = box.querySelector('.ctoast'); if (o) o.remove(); var t = document.createElement('div'); t.className = 'ctoast'; t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button type="button">' + esc(act) + '</button>' : ''); box.appendChild(t); if (act) t.querySelector('button').onclick = function () { fn(); t.remove(); }; setTimeout(function () { t.classList.add('show') }, 10); setTimeout(function () { t.remove() }, 6000); }
   function newChat() {
     var had = hist.some(function (m) { return m.me }); var prev = hist.slice();
     archive(); greet();
-    if (had) toast('New chat started', 'Undo', function () { try { var A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); A.shift(); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A)); } catch (e) { } hist = prev; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); });
+    if (had) toast('New chat started', 'Undo', function () { try { var A = JSON.parse(localStorage.getItem('vroqo_chat_hist2') || '[]'); A.shift(); localStorage.setItem('vroqo_chat_hist2', JSON.stringify(A)); } catch (e) { } hist = prev; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); });
     inp.focus();
   }
   function showHist() {
-    var A = []; try { A = JSON.parse(localStorage.getItem('vroqo_chat_hist') || '[]'); } catch (e) { }
+    var A = []; try { A = JSON.parse(localStorage.getItem('vroqo_chat_hist2') || '[]'); } catch (e) { }
     var p = document.createElement('div'); p.className = 'chist';
     var fmt = function (ts) { var d = new Date(ts); return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); };
     p.innerHTML = '<div class="chh"><b>Previous chats</b><button type="button" aria-label="Close history">✕</button></div>' + (A.length ? A.map(function (c, i) { var first = (c.msgs.filter(function (m) { return m.me })[0] || {}).text || 'Chat'; return '<button type="button" class="chi" data-i="' + i + '"><b>' + esc(first.slice(0, 48)) + '</b><span>' + fmt(c.ts) + ' · ' + c.msgs.length + ' messages</span></button>'; }).join('') : '<p class="che">No previous chats yet. When you start a new chat, the old one is saved here.</p>');
     box.appendChild(p); setTimeout(function () { p.classList.add('show') }, 10);
     p.querySelector('.chh button').onclick = function () { p.remove() };
-    p.querySelectorAll('.chi').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'), c = A[i]; A.splice(i, 1); localStorage.setItem('vroqo_chat_hist', JSON.stringify(A)); archive(); hist = c.msgs; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); p.remove(); toast('Chat restored'); }; });
+    p.querySelectorAll('.chi').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'), c = A[i]; A.splice(i, 1); localStorage.setItem('vroqo_chat_hist2', JSON.stringify(A)); archive(); hist = c.msgs; save(); log.innerHTML = ''; hist.forEach(function (m) { render(m, false) }); p.remove(); toast('Chat restored'); }; });
   }
   function close() { box.classList.remove('show'); fab.classList.remove('hide'); document.documentElement.classList.remove('chat-open'); }
   fab.onclick = open;
@@ -477,7 +484,7 @@
     if (box && box.classList.contains('show')) return;
     if (document.documentElement.classList.contains('open')) return;
     var n = document.createElement('div'); n.className = 'cnudge'; n.setAttribute('role', 'status');
-    n.innerHTML = '<button type="button" class="cn-go">Not sure of your wiper size? <b>Ask AI</b></button><button type="button" class="cn-x" aria-label="Close">✕</button>';
+    n.innerHTML = '<button type="button" class="cn-go">Not sure of your wiper size? <b>Get help</b></button><button type="button" class="cn-x" aria-label="Close">✕</button>';
     document.body.appendChild(n); setTimeout(function () { n.classList.add('show'); }, 30);
     var kill = function () { n.classList.remove('show'); setTimeout(function () { n.remove(); }, 300); };
     n.querySelector('.cn-go').onclick = function () { kill(); open(); };
