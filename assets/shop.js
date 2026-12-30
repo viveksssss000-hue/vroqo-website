@@ -222,6 +222,7 @@
     if (direct) bindQty(root, lines, function () { if (cp && lines.length) applyCoupon(cp.coupon); else drawSide(); });
     drawSide();
     px('InitiateCheckout', { content_ids: lines.map(function (l) { return l.id; }), content_type: 'product', value: total(lines) / 100, currency: 'INR', num_items: lines.length });
+    try { if (window.gtag && window.VSHOP_GADSC) window.gtag('event', 'conversion', { send_to: window.VSHOP_GADSC, value: total(lines) / 100, currency: 'INR' }); } catch (e) {}
 
     var FIELDS = ['name', 'phone', 'email', 'pincode', 'addr1', 'city', 'state'];
     var RULES = {   /* the same rules and words as the shop service (shop/app.py) */
