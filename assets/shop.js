@@ -22,10 +22,16 @@
       var q = new URLSearchParams(location.search), s = {};
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (n) { if (q.get(n)) s[n] = q.get(n).slice(0, 80); });
       if (q.get('fbclid')) s.click = 'meta'; else if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) s.click = 'google';
-      if (Object.keys(s).length) sessionStorage.setItem('vq_src', JSON.stringify(s));
+      if (s.click === 'meta') s.fbc = 'fb.1.' + Date.now() + '.' + q.get('fbclid');
+      if (Object.keys(s).length) save('vq_src', { at: Date.now(), s: s });   /* the latest ad wins; kept 7 days, like Meta's own click window */
     } catch (e) {}
   })();
-  function source() { try { return JSON.parse(sessionStorage.getItem('vq_src')) || {}; } catch (e) { return {}; } }
+  function cookie(n) { var m = D.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function source() {
+    var r = load('vq_src', {}), s = r.s && Date.now() - r.at < 7 * 864e5 ? r.s : {};
+    try { if (cookie('_fbp')) s.fbp = cookie('_fbp'); if (cookie('_fbc')) s.fbc = cookie('_fbc'); } catch (e) {}
+    return s;
+  }
 
   /* ---------- cart ---------- */
   function cart() { return load('vq_cart', []).filter(function (l) { return C[l.id] && l.qty >= 1; }).slice(0, MAXL); }
@@ -312,6 +318,7 @@
         save('vq_addr', { phone: b.customer.phone, name: b.customer.name, email: b.customer.email, pincode: b.address.pincode, city: b.address.city,
           addr1: b.address.addr1, addr2: b.address.addr2, state: b.address.state });
         var mine = load('vq_orders', []); mine.unshift({ no: o.order_no, t: o.token, at: Date.now() }); save('vq_orders', mine.slice(0, 10));
+        px('AddPaymentInfo', { content_ids: b.items.map(function (l) { return l.id; }), content_type: 'product', value: o.amount, currency: 'INR' });
         pending = { key: key, o: o }; lock(false); open(o);
       }).catch(function () { lock(false); fail(null, 'We could not reach the payment service. Nothing has been charged. Check your internet and try again.'); });
     });
@@ -356,7 +363,8 @@
     function draw(o) {
       if (o.paid) {
         if (q.get('c')) setCart([]);
-        if (!LS.getItem('vq_px_' + o.order_no)) {
+        /* a sale is reported once, never for the owner's test orders, and not when an old order link is opened again */
+        if (!o.test && Date.now() - new Date(o.paid_at) < 864e5 && !LS.getItem('vq_px_' + o.order_no)) {
           try { LS.setItem('vq_px_' + o.order_no, '1'); } catch (e) {}
           px('Purchase', { value: o.amount, currency: 'INR', content_type: 'product', content_ids: o.items.map(function (i) { return i.id; }), num_items: o.items.length }, { eventID: o.order_no });
           try { if (window.gtag) { window.gtag('event', 'purchase', { transaction_id: o.order_no, value: o.amount, currency: 'INR' });
@@ -414,6 +422,8 @@
 
   function start() {
     badge(); watch();
+    var cta = $('.shop-cta[data-id]'), it = cta && C[cta.dataset.id];   /* a car page: tell Meta which wipers were looked at */
+    if (it) px('ViewContent', { content_ids: [cta.dataset.id], content_name: it.n, content_type: 'product', value: it.p / 100, currency: 'INR' });
     var root = $('#shop-root'), mode = D.documentElement.dataset.page;
     if (!root) return;
     ({ cart: cartPage, checkout: checkoutPage, order: orderPage, track: trackPage }[mode] || function () {})(root);
